@@ -1,0 +1,485 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #fff;
+    color: #444;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* APRESENTAÇÃO */
+.apresentacao {
+    background: linear-gradient(135deg, #A9CFA0, #F8D5E0);
+    padding: 85px 20px;
+    text-align: center;
+    color: #185B35;
+}
+
+.apresentacao h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.apresentacao p {
+    font-size: 17px;
+}
+
+/* SOBRE */
+.sobre {
+    padding: 75px 0;
+}
+
+.sobre-conteudo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.sobre-texto {
+    flex: 1;
+}
+
+.sobre h2,
+.funcionamento h2,
+.objetivo h2,
+.equipe h2 {
+    color: #185B35;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.sobre-texto p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.sobre-imagem {
+    flex: 1;
+    background: #F8D5E0;
+    border-radius: 25px;
+    padding: 55px 20px;
+    text-align: center;
+    color: #185B35;
+}
+
+.sobre-imagem i {
+    font-size: 75px;
+    margin-bottom: 20px;
+}
+
+.sobre-imagem h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+/* FUNCIONAMENTO */
+.funcionamento {
+    padding: 75px 0;
+    background: #DDECCF;
+    text-align: center;
+}
+
+.descricao {
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 20px;
+    transition: 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card i {
+    font-size: 42px;
+    color: #E88EAD;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    color: #185B35;
+    margin-bottom: 12px;
+}
+
+/* OBJETIVO */
+.objetivo {
+    padding: 75px 0;
+    text-align: center;
+}
+
+.objetivo p {
+    max-width: 800px;
+    margin: auto;
+    line-height: 1.9;
+}
+
+/* PROJETO */
+.projeto {
+    background: #F8D5E0;
+    padding: 75px 20px;
+    text-align: center;
+}
+
+.projeto-conteudo {
+    max-width: 850px;
+    margin: auto;
+}
+
+.projeto i {
+    font-size: 55px;
+    color: #185B35;
+    margin-bottom: 20px;
+}
+
+.projeto h2 {
+    color: #185B35;
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+
+.projeto p {
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+/* EQUIPE */
+.equipe {
+    padding: 75px 0;
+    background: #fff;
+    text-align: center;
+}
+
+.equipe-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.equipe-card {
+    background: #F8D5E0;
+    padding: 25px 15px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.equipe-card:hover {
+    transform: translateY(-8px);
+    background: #DDECCF;
+}
+
+.equipe-card img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid white;
+    margin-bottom: 15px;
+}
+
+.equipe-card h3 {
+    color: #185B35;
+    font-size: 17px;
+    margin-bottom: 15px;
+}
+
+.github {
+    display: inline-block;
+    background: #185B35;
+    color: white;
+    text-decoration: none;
+    padding: 9px 20px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.github:hover {
+    background: #E88EAD;
+    color: #185B35;
+}
+
+/* MENSAGEM FINAL */
+.mensagem-final {
+    background: linear-gradient(135deg, #DDECCF, #F8D5E0);
+    padding: 65px 20px;
+    text-align: center;
+    color: #185B35;
+}
+
+.mensagem-final i {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.mensagem-final h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+    .equipe-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sobre-conteudo {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .apresentacao h1 {
+        font-size: 30px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .equipe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre h2,
+    .funcionamento h2,
+    .objetivo h2,
+    .equipe h2 {
+        font-size: 25px;
+    }
+}
+
+.card,
+.equipe-card {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.card.aparecer,
+.equipe-card.aparecer {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== PÁGINA SOBRE NÓS - DOABEM ===== */
+
+.sobre-container {
+    width: 90%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+.sobre-banner {
+    padding: 75px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, #DDECCF, #F8D5E0);
+    color: #185B35;
+}
+
+.sobre-banner h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.sobre-banner p {
+    font-size: 19px;
+}
+
+.sobre-funcionamento {
+    padding: 65px 0;
+    background: #fff;
+}
+
+.sobre-funcionamento h2,
+.sobre-nos h2,
+.sobre-equipe h2 {
+    color: #185B35;
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.sobre-funcionamento p,
+.sobre-nos-texto p {
+    line-height: 1.9;
+    font-size: 16px;
+    text-align: justify;
+    margin-bottom: 20px;
+}
+
+.sobre-nos {
+    padding: 70px 0;
+    background: #DDECCF;
+}
+
+.sobre-nos-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+}
+
+.sobre-nos-texto {
+    flex: 1;
+}
+
+.sobre-nos-texto h2 {
+    text-align: left;
+}
+
+.sobre-nos-imagem {
+    flex: 1;
+    background: #F8D5E0;
+    padding: 35px;
+    border-radius: 25px;
+    text-align: center;
+    color: #185B35;
+}
+
+.sobre-nos-imagem img {
+    width: 170px;
+    max-width: 100%;
+    object-fit: contain;
+    margin-bottom: 20px;
+}
+
+.sobre-nos-imagem h3 {
+    margin-bottom: 12px;
+}
+
+.sobre-nos-imagem p {
+    line-height: 1.7;
+}
+
+.sobre-equipe {
+    padding: 70px 0;
+    text-align: center;
+}
+
+.equipe-descricao {
+    margin-bottom: 35px;
+    line-height: 1.7;
+}
+
+.sobre-equipe-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.sobre-equipe-card {
+    background: #F8D5E0;
+    border-radius: 20px;
+    padding: 25px 15px;
+    transition: 0.3s;
+}
+
+.sobre-equipe-card:hover {
+    transform: translateY(-8px);
+    background: #DDECCF;
+}
+
+.sobre-equipe-card img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid white;
+    margin-bottom: 15px;
+}
+
+.sobre-equipe-card h3 {
+    color: #185B35;
+    margin-bottom: 15px;
+}
+
+.sobre-equipe-card a {
+    display: inline-block;
+    background: #185B35;
+    color: white;
+    text-decoration: none;
+    padding: 9px 22px;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.sobre-equipe-card a:hover {
+    background: #E88EAD;
+    color: #185B35;
+}
+
+.sobre-final {
+    padding: 60px 20px;
+    text-align: center;
+    color: #185B35;
+    background: linear-gradient(135deg, #DDECCF, #F8D5E0);
+}
+
+.sobre-final h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    line-height: 1.5;
+}
+
+@media (max-width: 900px) {
+    .sobre-equipe-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sobre-nos-conteudo {
+        flex-direction: column;
+    }
+
+    .sobre-nos-texto h2 {
+        text-align: center;
+    }
+}
+
+@media (max-width: 550px) {
+    .sobre-banner h1 {
+        font-size: 32px;
+    }
+
+    .sobre-equipe-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sobre-funcionamento h2,
+    .sobre-nos h2,
+    .sobre-equipe h2 {
+        font-size: 25px;
+    }
+
+    .sobre-funcionamento p,
+    .sobre-nos-texto p {
+        text-align: left;
+        font-size: 15px;
+    }
+}
