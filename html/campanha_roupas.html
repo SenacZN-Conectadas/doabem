@@ -1,0 +1,305 @@
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Doa Bem</title>
+<link rel="stylesheet" href="../css/estilo_index.css" />
+<script src="../js/script_index.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+rel="stylesheet" />
+</head>
+
+
+<body>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<header class="topbar">
+
+<a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+
+<img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+
+<span>Doa Bem</span>
+
+</a>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+
+☰
+
+</button>
+
+<nav id="mainNav">
+
+<a href="../index.html">Início</a>
+
+<a href="campanhas.html">Campanhas</a>
+
+<a href="como_funciona.html">Como funciona</a>
+
+<a href="sobre_nos.html">Sobre Nós</a>
+
+<span id="navUser" class="nav-user"></span>
+
+<a href="cadastro.html" class="btn btn-outline btn-small" id="loginNav">
+
+Cadastrar
+
+</a>
+
+<button class="btn btn-primary btn-small hidden" id="logoutNav">
+
+Sair
+
+</button>
+
+</nav>
+
+</header>
+
+
+
+<main id="app">
+
+<link rel="stylesheet" href="../css/campanha_roupas.css" />
+<script src="../js/campanha_roupa.js" defer></script>
+
+<section class="camp-roupas-wrapper">
+  <div class="camp-roupas-hero">
+    <span class="camp-roupas-badge">Campanha Solidária</span>
+    <h1>Campanha de Roupas</h1>
+    <p>
+      A Campanha de Roupas do <strong>Doa Bem</strong> conecta pessoas dispostas a ajudar com
+      iniciativas que arrecadam e distribuem vestuário, calçados e agasalhos para famílias em
+      situação de vulnerabilidade. Cada peça em bom estado leva dignidade e conforto.
+    </p>
+  </div>
+
+  <div class="camp-roupas-filtros" role="group" aria-label="Filtrar instituições">
+    <button type="button" class="camp-filtro-btn is-active" data-filtro="todas">Todas (3)</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="roupas">Roupas / Agasalhos</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="financeira">Doação financeira</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="favoritas">Salvas</button>
+  </div>
+
+  <div class="camp-roupas-info">
+    <article class="camp-roupas-box">
+      <h2>O que é a campanha?</h2>
+      <p>
+        É uma iniciativa contínua de arrecadação e direcionamento de peças de vestuário. Reunimos
+        em um só lugar organizações de confiança para que você saiba onde, como e o que doar.
+      </p>
+    </article>
+
+    <article class="camp-roupas-box">
+      <h2>O que você pode doar</h2>
+      <ul>
+        <li>Camisetas, calças, vestidos e conjuntos</li>
+        <li>Casacos, moletons, mantas e cobertores</li>
+        <li>Roupas infantis e uniformes escolares</li>
+        <li>Calçados limpos e em bom estado</li>
+      </ul>
+    </article>
+
+    <article class="camp-roupas-box">
+      <h2>Como funciona</h2>
+      <p>
+        Escolha uma das instituições abaixo, clique em <strong>Conhecer instituição</strong> para
+        conferir os detalhes e salve suas preferidas para consultar depois.
+      </p>
+    </article>
+  </div>
+
+  <div class="camp-roupas-sec-title">
+    <h2>Instituições que recebem e doam roupas</h2>
+    <p>Conheça três organizações atuantes em campanhas de vestuário</p>
+  </div>
+
+  <div class="camp-roupas-grid">
+    <!-- Instituição 1 -->
+    <article class="camp-roupas-card" data-inst-id="exercito-salvacao-roupas" data-tipo="roupas,financeira">
+      <div>
+        <img
+          class="camp-roupas-img"
+          src="https://prefeitura.maceio.cloud/imagens/WhatsApp-Image-2022-06-09-at-14.27.35.jpeg"
+          alt="Peças de roupa e agasalhos organizados para campanha solidária"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-roupas-card-top">
+          <span class="camp-roupas-card-tag">Vestuário</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="exercito-salvacao-roupas" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Exército de Salvação (Bazar e Doações)</h3>
+        <p>
+          Organização com atuação social que recebe roupas, calçados e itens de uso doméstico para
+          apoiar famílias em vulnerabilidade e manter projetos comunitários.
+        </p>
+        <div class="camp-roupas-meta">
+          <strong>Atuação:</strong> Nacional<br />
+          <strong>Tipo de doação:</strong> Roupas, calçados e contribuição financeira
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-roupas-btn"
+        data-conhecer="exercito-salvacao-roupas"
+        data-nome="Exército de Salvação (Bazar e Doações)"
+        data-resumo="Recebe vestuário e itens de apoio social para famílias em vulnerabilidade. Encaminhamento será ligado à página da equipe."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+
+    <!-- Instituição 2 -->
+    <article class="camp-roupas-card" data-inst-id="campanha-agasalho-local" data-tipo="roupas">
+      <div>
+        <img
+          class="camp-roupas-img"
+          src="https://piracicaba.sp.gov.br/wp-content/uploads/2025/07/O-Fundo-Social-de-Solidariedade-recebeu-a-doacao-de-2385-kg-de-roupas-de-inverno-arrecadadas-pelos-funcionarios-da-empresa-CJ-do-Brasil.jpg"
+          alt="Fardos e caixas de roupas arrecadadas em campanha do agasalho"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-roupas-card-top">
+          <span class="camp-roupas-card-tag">Agasalhos</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="campanha-agasalho-local" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Fundos Sociais e Campanha do Agasalho</h3>
+        <p>
+          Redes de assistência e mobilização comunitária que realizam triagem e repasse de roupas
+          adultas, infantis e cobertores para comunidades carentes.
+        </p>
+        <div class="camp-roupas-meta">
+          <strong>Atuação:</strong> Regional / Municipal<br />
+          <strong>Tipo de doação:</strong> Roupas de inverno, meia-estação e cobertores
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-roupas-btn"
+        data-conhecer="campanha-agasalho-local"
+        data-nome="Fundos Sociais e Campanha do Agasalho"
+        data-resumo="Coordena triagem e distribuição de roupas e agasalhos para famílias cadastradas. Encaminhamento será ligado à página da equipe."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+
+    <!-- Instituição 3 -->
+    <article class="camp-roupas-card" data-inst-id="cabide-solidario-rn" data-tipo="roupas,financeira">
+      <div>
+        <img
+          class="camp-roupas-img"
+          src="https://crmpi.org.br/images/noticias/arte-campnatal.roupa.jpg"
+          alt="Artes e peças de vestuário destinadas a doação solidária"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-roupas-card-top">
+          <span class="camp-roupas-card-tag">Comunitário</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="cabide-solidario-rn" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Projetos Cabide Solidário</h3>
+        <p>
+          Iniciativas locais de economia solidária que disponibilizam roupas gratuitas ou a preços
+          acessíveis para moradores de bairros periféricos.
+        </p>
+        <div class="camp-roupas-meta">
+          <strong>Atuação:</strong> Comunidades locais<br />
+          <strong>Tipo de doação:</strong> Peças higienizadas e apoio logístico
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-roupas-btn"
+        data-conhecer="cabide-solidario-rn"
+        data-nome="Projetos Cabide Solidário"
+        data-resumo="Facilita o acesso a roupas em bom estado por meio de pontos comunitários. Encaminhamento será ligado à página da equipe."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+  </div>
+
+  <div class="camp-roupas-cta">
+    <h2>Quer ajudar de outra forma?</h2>
+    <p>
+      Explore outras campanhas do Doa Bem ou cadastre-se na plataforma para acompanhar
+      iniciativas de alimentação, ração animal e apoio a crianças.
+    </p>
+    <a href="campanhas.html" class="camp-roupas-btn">Ver todas as campanhas</a>
+  </div>
+</section>
+
+<div
+  class="camp-modal-backdrop"
+  id="campModalBackdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="campModalTitulo"
+>
+  <div class="camp-modal">
+    <h3 id="campModalTitulo">Instituição</h3>
+    <p id="campModalResumo"></p>
+    <div class="camp-modal-aviso">
+      Encaminhamento pendente: quando a página da instituição ficar pronta, basta adicionar a rota
+      em <code>ROTAS_INSTITUICOES</code> no JS.
+    </div>
+    <button type="button" class="camp-roupas-btn" id="campModalFechar">Fechar</button>
+  </div>
+</div>
+
+
+
+<h1>Campanha de Roupas</h1>
+
+
+
+
+
+</main>
+
+
+
+<footer class="footer">
+
+<div class="footer-brand">
+
+<a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+
+<img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+
+<span>Doa Bem</span>
+
+</a>
+
+<strong>Doa Bem</strong>
+
+<p>
+
+Tecnologia que conecta pessoas. Solidariedade que transforma vidas.
+
+</p>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>© 2026 Doa Bem</span><span>Feito com ♡ e tecnologia.</span>
+
+</div>
+
+</footer>
+
+</body>
+
+
+
+</html>

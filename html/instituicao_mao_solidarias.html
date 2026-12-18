@@ -1,67 +1,178 @@
 <!doctype html>
 <html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mãos Solidárias RN | Doa Bem</title>
+    <link rel="stylesheet" href="../css/estilo_index.css" />
+    <link rel="stylesheet" href="../css/maos_solidarias.css" />
+    <script src="../js/script_index.js" defer></script>
+    <script src="../js/script_maos_solidaria.js" defer></script>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Doa Bem</title>
-  <link rel="stylesheet" href="../css/estilo_index.css" />
-  <script src="../js/script_index.js" defer></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
-    rel="stylesheet" />
-</head>
-
-<body>
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-  <header class="topbar">
-    <a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
-      <img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
-      <span>Doa Bem</span>
-    </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
-      ☰
-    </button>
-    <nav id="mainNav">
-      <a href="../index.html">Início</a>
-      <a href="campanhas.html">Campanhas</a>
-      <a href="como_funciona.html">Como funciona</a>
-      <a href="sobre_nos.html">Sobre Nós</a>
-      <span id="navUser" class="nav-user"></span>
-      <a href="cadastro.html" class="btn btn-outline btn-small" id="loginNav">
-        Cadastrar
-      </a>
-      <button class="btn btn-primary btn-small hidden" id="logoutNav">
-        Sair
-      </button>
-    </nav>
-  </header>
-
-  <main id="app">
-    <!-- seu código aqui -->
-
-    <h1>Instituição Mão Solidária</h1>
-
-
-  </main>
-
-  <footer class="footer">
-    <div class="footer-brand">
+    <header class="topbar">
       <a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
         <img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
         <span>Doa Bem</span>
       </a>
-      <strong>Doa Bem</strong>
-      <p>
-        Tecnologia que conecta pessoas. Solidariedade que transforma vidas.
-      </p>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 Doa Bem</span><span>Feito com ♡ e tecnologia.</span>
-    </div>
-  </footer>
-</body>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+      <nav id="mainNav">
+        <a href="../index.html">Início</a>
+        <a href="campanhas.html">Campanhas</a>
+        <a href="como_funciona.html">Como funciona</a>
+        <a href="sobre_nos.html">Sobre Nós</a>
+        <span id="navUser" class="nav-user"></span>
+        <a href="cadastro.html" class="btn btn-outline btn-small" id="loginNav">Cadastrar</a>
+        <button class="btn btn-primary btn-small hidden" id="logoutNav">Sair</button>
+      </nav>
+    </header>
 
+    <main id="app" class="inst-container">
+      <!-- Cabeçalho da Instituição -->
+      <section class="inst-hero">
+        <span class="inst-badge">Natal / RN • Segurança Alimentar &amp; Educação</span>
+        <h1>Mãos Solidárias RN</h1>
+        <p>
+          Movimento popular que atua no combate à fome, na garantia da segurança alimentar
+          e na alfabetização de jovens e adultos em comunidades periféricas de Natal.
+        </p>
+        <div class="inst-actions">
+          <a href="#como-ajudar" class="btn btn-primary">Quero Ajudar Agora</a>
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            Ver Instagram (@maos.solidarias.rn)
+          </a>
+        </div>
+      </section>
+
+      <!-- Indicadores de Impacto -->
+      <section class="inst-stats" aria-label="Impacto social">
+        <div class="stat-card">
+          <span class="stat-number">~20 mil</span>
+          <span class="stat-label">Refeições saudáveis distribuídas em marmitas</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">1.500</span>
+          <span class="stat-label">Pessoas atendidas mensalmente na Redinha</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">Zona Norte &amp; Sul</span>
+          <span class="stat-label">Atuação na Redinha, Ponta Negra e Pium</span>
+        </div>
+      </section>
+
+      <!-- Eixos de Atuação -->
+      <section>
+        <h2 class="section-title">Frentes de Atuação</h2>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <h3>🍲 Cozinha Popular Solidária Kamila Ambrósio</h3>
+            <p>
+              Localizada no bairro da Redinha (Zona Norte), prepara e distribui
+              marmitas com alimentos saudáveis e nutritivos, garantindo dignidade
+              e combate direto à insegurança alimentar.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <h3>📚 Educação Popular e Alfabetização</h3>
+            <p>
+              Promove turmas de alfabetização de jovens e adultos em territórios
+              periféricos da Zona Sul de Natal, com núcleos ativos na Vila de
+              Ponta Negra e em Pium.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Campanha em Destaque -->
+      <section class="campaign-banner" id="como-ajudar">
+        <h1>Localização</h1>
+        <div class="campaign-details">
+          <p id="enderecoColeta">
+            Cozinha Popular Solidária Kamila Ambrósio<br />
+            Rua do Maruim, 174 – Redinha, Natal/RN
+          </p>
+          <div class="campaign-map">
+            <iframe
+              title="Mapa do ponto de coleta - Rua do Maruim, 174, Redinha, Natal/RN"
+              src="https://www.google.com/maps?q=Rua%20do%20Maruim%20174%2C%20Redinha%2C%20Natal%2C%20RN&amp;output=embed"
+              width="100%"
+              height="220"
+              style="border:0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- Canais Oficiais e Contatos -->
+      <section>
+        <h2 class="section-title">Canais Oficiais e Contatos</h2>
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h4>Redes Sociais e E-mail</h4>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              📸 Instagram: @maos.solidarias.rn
+            </a>
+            <div class="copy-row">
+              <a href="mailto:maos.solidarias.rn@gmail.com">
+                ✉️ E-mail: maos.solidarias.rn@gmail.com
+              </a>
+          
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <h4>Coordenação Zona Sul (Turmas)</h4>
+            <p><strong>Responsável:</strong> Rafael</p>
+            <div class="copy-row">
+              <a
+                href="https://wa.me"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                📞 WhatsApp: (84) 98826-8961
+              </a>
+   
+            </div>
+          </div>
+        </div>
+
+
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+          <img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+          <span>Doa Bem</span>
+        </a>
+        <strong>Doa Bem</strong>
+        <p>Tecnologia que conecta pessoas. Solidariedade que transforma vidas.</p>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Doa Bem</span><span>Feito com ♡ e tecnologia.</span>
+      </div>
+    </footer>
+  </body>
 </html>

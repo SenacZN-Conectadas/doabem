@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GACC-RN | Doa Bem</title>
+    <link rel="stylesheet" href="../css/estilo_index.css" />
+    <link rel="stylesheet" href="../css/gacc_rn.css" />
+    <script src="../js/script_index.js" defer></script>
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link
+      href="https://googleapis.com"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <header class="topbar">
+      <a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+        <img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+        <span>Doa Bem</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+      <nav id="mainNav">
+        <a href="../index.html">Início</a>
+        <a href="campanhas.html">Campanhas</a>
+        <a href="como_funciona.html">Como funciona</a>
+        <a href="sobre_nos.html">Sobre Nós</a>
+        <span id="navUser" class="nav-user"></span>
+        <a href="cadastro.html" class="btn btn-outline btn-small" id="loginNav">Cadastrar</a>
+        <button class="btn btn-primary btn-small hidden" id="logoutNav">Sair</button>
+      </nav>
+    </header>
+
+    <main id="app" class="inst-container">
+      <!-- Cabeçalho da Instituição -->
+      <section class="inst-hero">
+        <span class="inst-badge">Natal / RN • Saúde &amp; Acolhimento Infantil</span>
+        <h1>GACC-RN</h1>
+        <p>
+          O Grupo de Apoio à Criança com Câncer do Rio Grande do Norte é uma entidade sem fins
+          lucrativos em Natal que acolhe e apoia crianças e adolescentes em tratamento oncológico
+          e hematológico, junto com suas famílias.
+        </p>
+      </section>
+
+      <!-- Indicadores de Impacto -->
+      <section class="inst-stats" aria-label="Destaques da instituição">
+        <div class="stat-card">
+          <span class="stat-number">Desde 1988</span>
+          <span class="stat-label">Mais de três décadas de atuação no estado</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">Apoio Integral</span>
+          <span class="stat-label">Suporte social, psicológico e nutricional</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">Capital &amp; Interior</span>
+          <span class="stat-label">Acolhimento completo para pacientes e famílias</span>
+        </div>
+      </section>
+
+      <!-- O que faz em Natal/RN -->
+      <section>
+        <h2 class="section-title">O que faz em Natal/RN</h2>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <h3>🤝 Assistência e Acolhimento</h3>
+            <p>
+              Oferece suporte social, psicológico e nutricional, além de alimentação e hospedagem
+              para famílias (inclusive vindas do interior do RN) durante todo o tratamento.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <h3>🎨 Ações Educativas e Culturais</h3>
+            <p>
+              Desenvolve atividades lúdicas e projetos de acompanhamento escolar e cultural para
+              tornar a rotina hospitalar e de recuperação mais leve.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Como Ajudar -->
+      <section>
+        <h2 class="section-title">Como Ajudar</h2>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <h3>💛 Doações e Insumos</h3>
+            <p>
+              Contribuições financeiras (via PIX), doação de alimentos não perecíveis ou insumos
+              básicos para manutenção da casa de apoio.
+            </p>
+          </article>
+
+          <article class="pillar-card">
+            <h3>🌟 Voluntariado e Parcerias</h3>
+            <p>
+              Atuação como voluntário nas atividades da instituição ou realização de parcerias
+              empresariais e campanhas solidárias.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- Endereço, Horário e Contato -->
+      <section>
+        <h2 class="section-title">Endereço, Horário e Contato</h2>
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h4>Localização e Funcionamento</h4>
+            <p>
+              <strong>📍 Endereço:</strong> Av. Marechal Floriano Peixoto, 383 — Tirol, Natal/RN
+              (CEP 59020-500)
+            </p>
+            <p><strong>🕒 Atendimento:</strong> Segunda a sexta, das 8h às 17h</p>
+          </div>
+
+          <div class="contact-box">
+            <h4>Canais Oficiais e Doação</h4>
+            <p><strong>🔑 Chave PIX:</strong> gacc@gaccrn.org.br</p>
+            <a href="tel:+558440066800">📞 Telefone: (84) 4006-6800</a>
+            <a
+              href="https://wa.me"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              💬 WhatsApp: (84) 9 9849-0120
+            </a>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              📸 Instagram: @gacc.rn
+            </a>
+            <a
+              href="https://gaccrn.org.br"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              🌐 Portal Oficial: gaccrn.org.br
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+          <img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+          <span>Doa Bem</span>
+        </a>
+        <strong>Doa Bem</strong>
+        <p>Tecnologia que conecta pessoas. Solidariedade que transforma vidas.</p>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Doa Bem</span><span>Feito com ♡ e tecnologia.</span>
+      </div>
+    </footer>
+  </body>
+</html>
