@@ -4,9 +4,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Doa Bem</title>
+  <title>Campanhas — Doa Bem</title>
   <link rel="stylesheet" href="../css/estilo_index.css" />
+  <link rel="stylesheet" href="../css/estilo_campanha.css" />
   <script src="../js/script_index.js" defer></script>
+  <script src="../js/script_campanha.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -40,11 +42,35 @@
   </header>
 
   <main id="app">
-    <!-- seu código aqui -->
+    <section class="doabem-campanhas" aria-label="Campanhas de doação">
+      <header class="camp-cabecalho">
+        <div>
+          <h1>Campanhas</h1>
+          <p>Escolha uma categoria para visualizar as campanhas disponíveis.</p>
+        </div>
+        <div class="camp-ferramentas">
+          <input
+            id="camp-busca"
+            class="camp-busca"
+            type="search"
+            placeholder="Buscar campanha..."
+            aria-label="Buscar campanha"
+          />
+        </div>
+      </header>
 
-    <h1>Campanhas</h1>
+      <nav class="camp-filtros" aria-label="Filtrar campanhas por categoria">
+        <button class="camp-filtro is-ativa" type="button" data-categoria="todas">Todas</button>
+        <button class="camp-filtro" type="button" data-categoria="alimentos">Alimentos</button>
+        <button class="camp-filtro" type="button" data-categoria="roupas">Roupas</button>
+        <button class="camp-filtro" type="button" data-categoria="saude-higiene">Saúde/Higiene</button>
+        <button class="camp-filtro" type="button" data-categoria="educacao">Educação</button>
+        <button class="camp-filtro" type="button" data-categoria="pets">Pets</button>
+        <button class="camp-filtro" type="button" data-categoria="moradia-emergencia">Moradia/Emergência</button>
+      </nav>
 
-
+      <div id="camp-grid" class="camp-grid" aria-live="polite"></div>
+    </section>
   </main>
 
   <footer class="footer">
