@@ -42,7 +42,231 @@
   <main id="app">
     <!-- seu código aqui -->
 
-    <h1>Bem-vindo ao Doa Bem!</h1>
+<section class="inicio">
+
+    <!-- APRESENTAÇÃO -->
+    <section class="banner-inicio">
+
+        <div class="banner-texto">
+            <span class="subtitulo">Juntos podemos mais! 💚</span>
+
+            <h1>
+                Conectando pessoas
+                <span>para um mundo melhor!</span>
+            </h1>
+
+            <p>
+                Sua doação pode transformar vidas!
+                Compartilhe alimentos, roupas, produtos de saúde
+                e ajude animais que precisam de um lar.
+            </p>
+
+            <a href="./html/campanhas.html" class="btn btn-primary">
+                Conheça as campanhas ♥
+            </a>
+        </div>
+
+<div class="banner-foto">
+    <div class="carrossel">
+        <div class="slides">
+            <img
+                src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=800"
+                alt="Cachorro recebendo carinho">
+
+            <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800"
+                 alt="Pessoas separando doações">
+
+            <img src="https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=800"
+                 alt="Voluntários ajudando pessoas">
+
+            <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800"
+                 alt="Ação solidária com crianças">
+
+            <img src="https://tse4.mm.bing.net/th/id/OIP.RMh_G8GuJMoaDfyPizc5TgHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+                 alt="Pessoas participando de uma campanha de doação">
+        </div>
+
+        <button class="seta anterior" id="anterior">&#10094;</button>
+        <button class="seta proxima" id="proxima">&#10095;</button>
+
+        <div class="indicadores">
+            <span class="ponto ativo"></span>
+            <span class="ponto"></span>
+            <span class="ponto"></span>
+            <span class="ponto"></span>
+        </div>
+    </div>
+</div>
+
+
+    </section>
+
+    <!-- CAMPANHAS -->
+    <section class="secao-campanhas" id="campanhas">
+
+        <div class="titulo-inicio">
+            <h2>Como você pode ajudar?</h2>
+            <p>
+                Escolha uma causa e contribua com aquilo que você pode doar.
+            </p>
+        </div>
+
+        <div class="campanhas-inicio">
+
+            <!-- ALIMENTAÇÃO -->
+            <article class="card-inicio" data-categoria="alimentacao">
+
+                <img
+                    src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600"
+                    alt="Alimentos para doação">
+
+                <div class="card-conteudo">
+
+                    <span class="categoria-tag verde">
+                        Alimentação
+                    </span>
+
+                    <h3>Doe alimentos</h3>
+
+                    <p>
+                        Ajude famílias que precisam de alimentos
+                        para o dia a dia.
+                    </p>
+
+                    <div class="itens-doacao">
+                        <strong>Você pode doar:</strong>
+                        <span>Arroz, feijão, leite, macarrão e óleo.</span>
+                    </div>
+
+                    <a href="./html/campanhas.html?categoria=alimentacao"
+                        class="btn btn-primary">
+                        ver campanhas
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- SAÚDE -->
+            <article class="card-inicio" data-categoria="saude">
+
+                <img
+                    src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=600"
+                    alt="Materiais de saúde">
+
+                <div class="card-conteudo">
+
+                    <span class="categoria-tag rosa">
+                        Saúde
+                    </span>
+
+                    <h3>Ajude com saúde</h3>
+
+                    <p>
+                        Contribua com produtos que ajudam
+                        no cuidado e bem-estar das pessoas.
+                    </p>
+
+                    <div class="itens-doacao">
+                        <strong>Você pode doar:</strong>
+                        <span>Fraldas, sabonetes e produtos de higiene.</span>
+                    </div>
+
+                    <a href="./html/campanhas.html?categoria=saude"
+                        class="btn btn-primary">
+                        ver campanhas
+                    </a>
+
+                </div>
+
+            </article>
+
+            <!-- ADOÇÃO -->
+            <article class="card-inicio" data-categoria="animais">
+
+                <img
+                    src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600"
+                    alt="Cachorro para adoção">
+
+                <div class="card-conteudo">
+
+                    <span class="categoria-tag rosa">
+                        Adoção
+                    </span>
+
+                    <h3>Adote um amigo</h3>
+
+                    <p>
+                        Dê uma oportunidade para um animal
+                        encontrar uma família e um novo lar.
+                    </p>
+
+                    <div class="itens-doacao">
+                        <strong>Adote com responsabilidade:</strong>
+                        <span>Ofereça carinho, atenção e cuidado.</span>
+                    </div>
+
+                    <a href="./html/campanhas.html?categoria=animais&tipo=adocao"
+                        class="btn btn-primary">
+                        ver campanhas
+                    </a>
+
+                </div>
+
+            </article>
+
+        </div>
+
+        <p id="semResultados" class="sem-resultados hidden">
+            Nenhuma campanha encontrada.
+        </p>
+
+    </section>
+
+    <!-- CONTADOR DE RESULTADOS -->
+<section class="resultados-doabem">
+
+    <div class="titulo-resultados">
+        <h2>Nossa solidariedade em números 💚</h2>
+        <p>Juntos estamos fazendo a diferença!</p>
+    </div>
+
+    <div class="contador-container">
+
+        <div class="contador-card">
+            <span class="contador-numero" data-final="">0</span>
+            <h3>Doações realizadas</h3>
+            <p>Produtos entregues para quem precisa.</p>
+        </div>
+
+        <div class="contador-card">
+            <span class="contador-numero" data-final="">0</span>
+            <h3>Instituições beneficiadas</h3>
+            <p>Instituições que receberam apoio.</p>
+        </div>
+
+        <div class="contador-card">
+            <span class="contador-numero" data-final="">0</span>
+            <h3>Campanhas ativas</h3>
+            <p>Campanhas disponíveis para ajudar.</p>
+        </div>
+
+    </div>
+
+</section>
+
+    <!-- MENSAGEM FINAL -->
+    <section class="mensagem-inicio">
+
+        <h2>Pequenos gestos, grandes transformações! 💚</h2>
+
+        <p>
+            Sua doação pode fazer a diferença na vida de alguém.
+        </p>
+
+    </section>
+
+</section>
 
 
   </main>
