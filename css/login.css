@@ -1,0 +1,256 @@
+
+/* CONTAINER PRINCIPAL */
+.login-container {
+    width: 100%;
+    min-height: 680px;
+    padding: 55px 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background: #ebded9;
+}
+
+/* LADO ESQUERDO */
+.login-info {
+    flex: 1;
+    max-width: 500px;
+}
+
+.login-destaque {
+    display: inline-block;
+    color: #185B35;
+    background: #DDECCF;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    font-size: 13px;
+}
+
+.login-info h1 {
+    font-family: 'Playfair Display', serif;
+    color: #185B35;
+    font-size: clamp(35px, 4vw, 52px);
+    line-height: 1.2;
+    margin: 25px 0;
+}
+
+.login-info p {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #444;
+    max-width: 430px;
+}
+
+.login-logo {
+    width: 160px;
+    height: auto;
+    object-fit: contain;
+    margin-top: 30px;
+}
+
+.login-frase {
+    color: #185B35;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    margin-top: 20px;
+}
+
+/* CARD DO LOGIN */
+.login-card {
+    flex: 1;
+    max-width: 550px;
+    width: 100%;
+    padding: 45px 40px;
+    background: #ffffff;
+    border-radius: 28px;
+    box-shadow: 0 8px 35px rgba(24, 91, 53, 0.12);
+}
+
+/* TÍTULO */
+.login-titulo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.login-patinha {
+    font-size: 45px;
+}
+
+.login-titulo h2 {
+    color: #185B35;
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    margin: 8px 0;
+}
+
+.login-titulo p {
+    color: #666;
+    font-size: 15px;
+}
+
+/* CAMPOS */
+.campo-login {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 22px;
+}
+
+.campo-login label {
+    color: #185B35;
+    font-weight: 700;
+    margin-bottom: 9px;
+    font-size: 15px;
+}
+
+.campo-login input {
+    width: 100%;
+    padding: 16px;
+    border: 1.5px solid #d5d9d3;
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+    font-family: 'DM Sans', sans-serif;
+    transition: 0.3s;
+    background: #fff;
+}
+
+.campo-login input:focus {
+    border-color: #185B35;
+    box-shadow: 0 0 0 3px rgba(24, 91, 53, 0.10);
+}
+
+.campo-login input::placeholder {
+    color: #999;
+}
+
+/* CAMPO SENHA */
+.senha-container {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #d5d9d3;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.senha-container:focus-within {
+    border-color: #185B35;
+    box-shadow: 0 0 0 3px rgba(24, 91, 53, 0.10);
+}
+
+.senha-container input {
+    border: none;
+    box-shadow: none !important;
+    flex: 1;
+    min-width: 0;
+}
+
+.senha-container button {
+    border: none;
+    background: white;
+    padding: 12px 15px;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+/* BOTÃO ENTRAR */
+.btn-login {
+    width: 100%;
+    padding: 17px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 30px;
+    background: #185B35;
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-login:hover {
+    background: #A9CFA0;
+    color: #185B35;
+    transform: translateY(-2px);
+}
+
+/* MENSAGENS */
+.mensagem-login {
+    font-size: 14px;
+    text-align: center;
+    margin-top: 10px;
+    min-height: 18px;
+}
+
+/* LINK CADASTRO */
+.cadastro-link {
+    text-align: center;
+    margin-top: 28px;
+    color: #555;
+    font-size: 14px;
+}
+
+.cadastro-link a {
+    color: #185B35;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cadastro-link a:hover {
+    color: #F4A9C0;
+    text-decoration: underline;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+
+    .login-container {
+        flex-direction: column;
+        padding: 40px 5%;
+        gap: 35px;
+    }
+
+    .login-info {
+        text-align: center;
+        max-width: 600px;
+    }
+
+    .login-info p {
+        margin: auto;
+    }
+
+    .login-logo {
+        width: 120px;
+    }
+
+    .login-card {
+        max-width: 550px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .login-container {
+        padding: 30px 15px;
+    }
+
+    .login-info h1 {
+        font-size: 34px;
+    }
+
+    .login-info p {
+        font-size: 15px;
+    }
+
+    .login-card {
+        padding: 28px 20px;
+        border-radius: 20px;
+    }
+
+    .login-titulo h2 {
+        font-size: 28px;
+    }
+
+}
