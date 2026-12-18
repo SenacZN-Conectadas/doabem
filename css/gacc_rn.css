@@ -1,0 +1,190 @@
+:root {
+  --green-pastel: #DDECCF;
+  --green-soft: #A9CFA0;
+  --pink-pastel: #F8D5E0;
+  --pink-medium: #F4A9C0;
+  --green-dark: #185B35;
+  --white: #FFFFFF;
+}
+
+.inst-container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+  font-family: "DM Sans", sans-serif;
+  color: var(--green-dark);
+}
+
+/* Cabeçalho Hero */
+.inst-hero {
+  background-color: var(--white);
+  background-image: url("https://static.wixstatic.com/media/5ab084_301a51d9eeba4758ba741d6022df71b6~mv2.png/v1/fit/w_2500,h_1330,al_c/5ab084_301a51d9eeba4758ba741d6022df71b6~mv2.png");
+  background-repeat: no-repeat;
+  background-position: right 2.5rem center;
+  background-size: 280px auto;
+  border: 1px solid var(--green-soft);
+  border-radius: 16px;
+  padding: 2.5rem;
+  padding-right: 330px; /* Garante que o texto não encoste na logo */
+  margin-bottom: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: 0 4px 14px rgba(24, 91, 53, 0.06);
+}
+
+/* Ajuste para telas menores (celular/tablet) */
+@media (max-width: 768px) {
+  .inst-hero {
+    background-position: center bottom 1.5rem;
+    background-size: 220px auto;
+    padding-right: 2.5rem;
+    padding-bottom: 185px; /* Abre espaço embaixo para a logo no celular */
+  }
+}
+
+
+.inst-badge {
+  display: inline-block;
+  background-color: var(--green-dark);
+  color: var(--white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.inst-hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: 2.5rem;
+  color: var(--green-dark);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.inst-hero p {
+  font-size: 1.1rem;
+  color: var(--green-dark);
+  opacity: 0.9;
+  max-width: 780px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Indicadores de Impacto */
+.inst-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.stat-card {
+  background: var(--white);
+  border: 1px solid var(--green-soft);
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(24, 91, 53, 0.06);
+}
+
+.stat-number {
+  font-family: "Playfair Display", serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  color: var(--green-dark);
+  opacity: 0.85;
+  font-weight: 500;
+}
+
+/* Títulos de Seção */
+.section-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.85rem;
+  color: var(--green-dark);
+  margin-bottom: 1.25rem;
+}
+
+/* Cards de Atuação e Como Ajudar */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.pillar-card {
+  background: var(--white);
+  border: 1px solid var(--green-pastel);
+  border-top: 4px solid var(--green-soft);
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: 0 4px 12px rgba(24, 91, 53, 0.05);
+}
+
+.pillar-card:nth-child(2) {
+  border-top-color: var(--pink-medium);
+}
+
+.pillar-card h3 {
+  font-size: 1.25rem;
+  color: var(--green-dark);
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+}
+
+.pillar-card p {
+  color: var(--green-dark);
+  opacity: 0.88;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Contatos e Localização */
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.contact-box {
+  background: var(--green-pastel);
+  border: 1px solid var(--green-soft);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.contact-box h4 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: 1.15rem;
+  color: var(--green-dark);
+}
+
+.contact-box p,
+.contact-box a {
+  color: var(--green-dark);
+  text-decoration: none;
+  line-height: 1.65;
+  margin: 0.4rem 0;
+  display: block;
+}
+
+.contact-box a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .inst-hero h1 {
+    font-size: 2rem;
+  }
+}
