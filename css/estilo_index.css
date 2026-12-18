@@ -244,3 +244,483 @@ nav > a:hover {
         flex-direction: column;
     }
 }
+/* eu */
+
+
+/* =====================================
+   PÁGINA INICIAL - DOA BEM
+===================================== */
+
+.inicio {
+    max-width: 1250px;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+/* BANNER */
+
+.banner-inicio {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+    padding: 40px;
+    border-radius: 22px;
+    background: linear-gradient(
+        110deg,
+        var(--green-pastel),
+        var(--pink-pastel)
+    );
+    overflow: hidden;
+}
+
+.banner-texto {
+    max-width: 520px;
+}
+
+.subtitulo {
+    color: var(--green-dark);
+    font-weight: 700;
+}
+
+.banner-inicio h1 {
+    font-family: "Playfair Display", serif;
+    font-size: clamp(30px, 4vw, 45px);
+    line-height: 1.2;
+    margin: 15px 0;
+    color: var(--green-dark);
+}
+
+.banner-inicio h1 span {
+    display: block;
+    color: var(--pink-medium);
+}
+
+.banner-inicio p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.banner-foto {
+    width: 45%;
+}
+
+.banner-foto img {
+    width: 100%;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+/* PESQUISA */
+
+.area-pesquisa {
+    max-width: 800px;
+    margin: 35px auto 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.pesquisa-inicio {
+    flex: 1;
+    max-width: 600px;
+    margin: 0;
+    display: flex;
+    gap: 10px;
+    padding: 7px;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.pesquisa-inicio input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    padding: 10px 15px;
+    background: transparent;
+}
+
+.pesquisa-inicio button {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+/* CATEGORIAS */
+
+.categorias-inicio {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.filtro {
+    border: none;
+    border-radius: 30px;
+    padding: 11px 22px;
+    background: var(--green-pastel);
+    color: var(--green-dark);
+    font-weight: 700;
+    transition: .2s;
+}
+
+.filtro:nth-child(even) {
+    background: var(--pink-pastel);
+}
+
+.filtro.ativo {
+    outline: 2px solid var(--green-dark);
+}
+
+.filtro:hover {
+    transform: translateY(-3px);
+}
+
+/* TÍTULO */
+
+.titulo-inicio {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.titulo-inicio h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 30px;
+    color: var(--green-dark);
+}
+
+.titulo-inicio p {
+    color: var(--muted);
+}
+
+/* CARTÕES */
+
+.campanhas-inicio {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.card-inicio {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--white);
+    box-shadow: var(--shadow);
+    transition: .3s;
+}
+
+.card-inicio:hover {
+    transform: translateY(-6px);
+}
+
+.card-inicio > img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+}
+
+.card-conteudo {
+    padding: 20px;
+}
+
+.categoria-tag {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.categoria-tag.verde {
+    background: var(--green-pastel);
+    color: var(--green-dark);
+}
+
+.categoria-tag.rosa {
+    background: var(--pink-pastel);
+    color: #B33B68;
+}
+
+.card-conteudo h3 {
+    margin: 12px 0 8px;
+    font-size: 18px;
+    color: var(--green-dark);
+}
+
+.card-conteudo p {
+    font-size: 13px;
+    color: var(--muted);
+    min-height: 65px;
+}
+
+/* ITENS PARA DOAÇÃO */
+
+.itens-doacao {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 12px;
+    background: var(--green-pastel);
+    border-radius: 10px;
+    font-size: 12px;
+    color: var(--green-dark);
+    margin: 15px 0;
+}
+
+.itens-doacao span {
+    color: var(--muted);
+}
+
+/* BOTÕES */
+
+.card-inicio .btn {
+    width: 100%;
+    text-align: center;
+}
+
+/* MENSAGEM FINAL */
+
+.mensagem-inicio {
+    text-align: center;
+    margin: 45px 0 15px;
+    padding: 30px 15px;
+    background: var(--pink-pastel);
+    border-radius: 20px;
+}
+
+.mensagem-inicio h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 25px;
+    color: var(--green-dark);
+}
+
+.mensagem-inicio p {
+    color: var(--muted);
+}
+
+/* RESULTADOS */
+
+.sem-resultados {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 950px) {
+
+    .campanhas-inicio {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .banner-inicio h1 {
+        font-size: 32px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .inicio {
+        padding: 20px 15px;
+    }
+
+    .banner-inicio {
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    .banner-foto {
+        width: 100%;
+    }
+
+    .banner-foto img {
+        height: 210px;
+    }
+
+    .campanhas-inicio {
+        grid-template-columns: 1fr;
+    }
+
+    .card-conteudo p {
+        min-height: auto;
+    }
+
+    .titulo-inicio h2 {
+        font-size: 24px;
+    }
+
+    .mensagem-inicio h2 {
+        font-size: 20px;
+    }
+
+    .filtro {
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+}
+
+/* carosel */
+.banner-foto {
+    width: 100%;
+    max-width: 500px;
+    height: 320px;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.carrossel {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    height: 100%;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slides img {
+    min-width: 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.seta {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 12px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.anterior {
+    left: 10px;
+}
+
+.proxima {
+    right: 10px;
+}
+
+.indicadores {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+}
+
+.ponto {
+    width: 10px;
+    height: 10px;
+    background: white;
+    opacity: 0.6;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.ponto.ativo {
+    opacity: 1;
+    background: var(--green-dark);
+}
+
+@media (max-width: 600px) {
+    .banner-foto {
+        max-width: 100%;
+        height: 250px;
+    }
+}
+/* CONTADOR DE RESULTADOS */
+
+.resultados-doabem {
+    padding: 45px 20px;
+    margin: 35px 0;
+    background: linear-gradient(
+        110deg,
+        var(--green-pastel),
+        var(--pink-pastel)
+    );
+    border-radius: 20px;
+}
+
+.titulo-resultados {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.titulo-resultados h2 {
+    font-family: "Playfair Display", serif;
+    font-size: 28px;
+    color: var(--green-dark);
+}
+
+.titulo-resultados p {
+    color: var(--muted);
+}
+
+.contador-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.contador-card {
+    background: var(--white);
+    padding: 25px 15px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: .3s;
+}
+
+.contador-card:hover {
+    transform: translateY(-5px);
+}
+
+.contador-numero {
+    display: block;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--green-dark);
+}
+
+.contador-card h3 {
+    color: var(--green-dark);
+    font-size: 16px;
+    margin: 10px 0;
+}
+
+.contador-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 650px) {
+    .contador-container {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo-resultados h2 {
+        font-size: 23px;
+    }
+}
