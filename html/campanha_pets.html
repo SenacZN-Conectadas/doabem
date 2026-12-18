@@ -1,0 +1,318 @@
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Doa Bem</title>
+
+<link rel="stylesheet" href="../css/estilo_index.css" />
+
+<script src="../js/script_index.js" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link
+
+href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+
+rel="stylesheet" />
+
+</head>
+
+
+
+<body>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<header class="topbar">
+
+<a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+
+<img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+
+<span>Doa Bem</span>
+
+</a>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+
+☰
+
+</button>
+
+<nav id="mainNav">
+
+<a href="../index.html">Início</a>
+
+<a href="campanhas.html">Campanhas</a>
+
+<a href="como_funciona.html">Como funciona</a>
+
+<a href="sobre_nos.html">Sobre Nós</a>
+
+<span id="navUser" class="nav-user"></span>
+
+<a href="cadastro.html" class="btn btn-outline btn-small" id="loginNav">
+
+Cadastrar
+
+</a>
+
+<button class="btn btn-primary btn-small hidden" id="logoutNav">
+
+Sair
+
+</button>
+
+</nav>
+
+</header>
+
+
+
+<main id="app">
+
+<link rel="stylesheet" href="../css/campanha_pets.css" />
+<script src="../js/campanha_pets.js" defer></script>
+
+<section class="camp-animais-wrapper">
+  <div class="camp-animais-hero">
+    <span class="camp-animais-badge">Campanha Solidária</span>
+    <h1>Campanha de Animais</h1>
+    <p>
+      A Campanha de Animais do <strong>Doa Bem</strong> conecta pessoas dispostas a ajudar com
+      ONGs e protetores de Natal/RN que resgatam, tratam e encaminham cães e gatos para adoção
+      responsável.
+    </p>
+  </div>
+
+  <div class="camp-animais-filtros" role="group" aria-label="Filtrar instituições">
+    <button type="button" class="camp-filtro-btn is-active" data-filtro="todas">Todas (3)</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="racao">Ração / Insumos</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="financeira">Doação financeira</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="favoritas">Salvas</button>
+  </div>
+
+  <div class="camp-animais-info">
+    <article class="camp-animais-box">
+      <h2>O que é a campanha?</h2>
+      <p>
+        É uma iniciativa contínua de apoio a organizações de proteção animal em Natal/RN,
+        facilitando o acesso a doações de ração, itens veterinários e divulgação de campanhas.
+      </p>
+    </article>
+
+    <article class="camp-animais-box">
+      <h2>O que você pode doar</h2>
+      <ul>
+        <li>Ração seca e úmida para cães e gatos</li>
+        <li>Areia sanitária, tapetes higiênicos e jornais</li>
+        <li>Coleiras, guias, camas e cobertores</li>
+        <li>Medicamentos e apoio para consultas/castrações</li>
+      </ul>
+    </article>
+
+    <article class="camp-animais-box">
+      <h2>Como funciona</h2>
+      <p>
+        Escolha uma das ONGs abaixo, clique em <strong>Conhecer instituição</strong> para ver os
+        detalhes e salve suas preferidas para consultar depois.
+      </p>
+    </article>
+  </div>
+
+  <div class="camp-animais-sec-title">
+    <h2>ONGs que cuidam de animais em Natal/RN</h2>
+    <p>Conheça três organizações locais de proteção animal</p>
+  </div>
+
+  <div class="camp-animais-grid">
+    <!-- Instituição 1: Pata Amada -->
+    <article class="camp-animais-card" data-inst-id="pata-amada" data-tipo="racao,financeira">
+      <div>
+        <img
+          class="camp-animais-img"
+          src="https://www.rbsdirect.com.br/filestore/2/6/1/1/7/9/4_51b41cb28154c44/4971162_1b540dc394a407e.jpg?format=webp&w=1600&h=900&a=c"
+          alt="Cães acolhidos em abrigo solidário de proteção animal"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-animais-card-top">
+          <span class="camp-animais-card-tag">Natal / RN</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="pata-amada" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Pata Amada</h3>
+        <p>
+          Iniciativa voltada ao resgate, cuidado e bem-estar de animais em situação de rua ou
+          abandono, mobilizando a comunidade para doações de ração e adoção responsável.
+        </p>
+        <div class="camp-animais-meta">
+          <strong>Atuação:</strong> Natal / Rio Grande do Norte<br />
+          <strong>Tipo de doação:</strong> Ração, insumos e campanhas solidárias
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-animais-btn"
+        data-conhecer="pata-amada"
+        data-nome="Pata Amada"
+        data-resumo="Iniciativa de proteção animal em Natal/RN focada em resgate, cuidados e adoção responsável."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+
+    <!-- Instituição 2: Instituto Hope RN -->
+    <article class="camp-animais-card" data-inst-id="instituto-hope-rn" data-tipo="racao,financeira">
+      <div>
+        <img
+          class="camp-animais-img"
+          src="https://blog.arbolez.com/wp-content/uploads/2018/08/adote-ong-de-animais.jpg"
+          alt="Cães e gatos aguardando adoção e cuidados em ONG animal"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-animais-card-top">
+          <span class="camp-animais-card-tag">Natal / RN</span>
+          <span class="camp-status-aviso">Em construção !</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="instituto-hope-rn" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Instituto Hope RN</h3>
+        <p>
+          Organização de apoio à causa animal no Rio Grande do Norte, atuando na conscientização,
+          suporte a resgates e arrecadação de recursos para animais vulneráveis.
+        </p>
+        <div class="camp-animais-meta">
+          <strong>Atuação:</strong> Natal / Rio Grande do Norte<br />
+          <strong>Tipo de doação:</strong> Ração, apoio veterinário e campanhas
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-animais-btn"
+        data-conhecer="instituto-hope-rn"
+        data-nome="Instituto Hope RN"
+        data-resumo="Organização do RN dedicada à proteção e conscientização sobre a causa animal."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+
+    <!-- Instituição 3: ASPAN RN -->
+    <article class="camp-animais-card" data-inst-id="aspan-rn" data-tipo="racao">
+      <div>
+        <img
+          class="camp-animais-img"
+          src="https://svb.org.br/wp-content/uploads/2024/05/foto-enchente-rio-grande-do-sul-animais.jpeg"
+          alt="Voluntários auxiliando cães resgatados em ação de proteção animal"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-animais-card-top">
+          <span class="camp-animais-card-tag">Natal / RN</span>
+          <span class="camp-status-aviso">Em construção !</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="aspan-rn" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>ASPAN RN</h3>
+        <p>
+          Associação potiguar de proteção aos animais que apoia ações de defesa, alimentação e
+          encaminhamento responsável de cães e gatos em situação de risco.
+        </p>
+        <div class="camp-animais-meta">
+          <strong>Atuação:</strong> Natal / Rio Grande do Norte<br />
+          <strong>Tipo de doação:</strong> Ração, cuidados básicos e voluntariado
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-animais-btn"
+        data-conhecer="aspan-rn"
+        data-nome="ASPAN RN"
+        data-resumo="Associação de proteção animal no RN voltada ao cuidado e defesa de cães e gatos."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+  </div>
+
+  <div class="camp-animais-cta">
+    <h2>Quer ajudar de outra forma?</h2>
+    <p>
+      Explore outras campanhas do Doa Bem ou cadastre-se na plataforma para acompanhar
+      iniciativas de alimentação, roupas e apoio a crianças.
+    </p>
+    <a href="campanhas.html" class="camp-animais-btn">Ver todas as campanhas</a>
+  </div>
+</section>
+
+<div
+  class="camp-modal-backdrop"
+  id="campModalBackdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="campModalTitulo"
+>
+  <div class="camp-modal">
+    <h3 id="campModalTitulo">Instituição</h3>
+    <p id="campModalResumo"></p>
+    <div class="camp-modal-aviso">
+      Em construção ! A página desta instituição ainda está sendo finalizada pela equipe.
+    </div>
+    <button type="button" class="camp-animais-btn" id="campModalFechar">Fechar</button>
+  </div>
+</div>
+
+
+
+<h1>Campanha de Animais</h1>
+
+
+
+
+
+</main>
+
+
+
+<footer class="footer">
+
+<div class="footer-brand">
+
+<a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+
+<img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+
+<span>Doa Bem</span>
+
+</a>
+
+<strong>Doa Bem</strong>
+
+<p>
+
+Tecnologia que conecta pessoas. Solidariedade que transforma vidas.
+
+</p>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>© 2026 Doa Bem</span><span>Feito com ♡ e tecnologia.</span>
+
+</div>
+
+</footer>
+
+</body>
+
+
+
+</html>
