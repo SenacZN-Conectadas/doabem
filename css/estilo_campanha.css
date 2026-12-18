@@ -1,0 +1,470 @@
+:root {
+  --verde-pastel: #DDECCF;
+  --verde-suave: #A9CFA0;
+  --rosa-pastel: #F8D5E0;
+  --rosa-medio: #F4A9C0;
+  --rosa-acao: #E23E73; /* reforço de contraste para botões e títulos do layout */
+  --verde-escuro: #185B35;
+  --branco: #FFFFFF;
+  --texto-principal: #233029;
+  --texto-suave: #56665D;
+  --borda-suave: #DCE8D8;
+  --sombra-card: 0 10px 24px rgba(24, 91, 53, 0.08);
+}
+
+.doabem-campanhas {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 32px 20px 56px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--texto-principal);
+}
+
+.camp-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.camp-cabecalho h1 {
+  margin: 0 0 6px;
+  color: var(--verde-escuro);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+}
+
+.camp-cabecalho p {
+  margin: 0;
+  color: var(--texto-suave);
+}
+
+.camp-busca {
+  min-width: 240px;
+  padding: 10px 16px;
+  border: 1.5px solid var(--verde-suave);
+  border-radius: 999px;
+  background: var(--branco);
+  color: var(--texto-principal);
+  font-size: 0.95rem;
+}
+
+.camp-busca:focus {
+  outline: 3px solid var(--verde-pastel);
+  border-color: var(--verde-escuro);
+}
+
+.camp-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.camp-filtro {
+  padding: 9px 16px;
+  border: 1.5px solid var(--verde-suave);
+  border-radius: 999px;
+  background: var(--verde-pastel);
+  color: var(--verde-escuro);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.camp-filtro:hover {
+  transform: translateY(-1px);
+  background: var(--rosa-pastel);
+  border-color: var(--rosa-medio);
+  color: var(--rosa-acao);
+}
+
+.camp-filtro.is-ativa {
+  background: var(--verde-escuro);
+  border-color: var(--verde-escuro);
+  color: var(--branco);
+}
+
+.camp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.camp-card {
+  background: var(--branco);
+  border: 1.5px solid var(--borda-suave);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--sombra-card);
+  display: flex;
+  flex-direction: column;
+}
+
+.camp-card img {
+  width: 100%;
+  height: 175px;
+  object-fit: cover;
+  background: var(--verde-pastel);
+}
+
+.camp-card-corpo {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.camp-badge {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--rosa-pastel);
+  color: var(--rosa-acao);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.camp-card h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--verde-escuro);
+}
+
+.camp-card p {
+  margin: 0;
+  color: var(--texto-suave);
+  font-size: 0.93rem;
+  line-height: 1.45;
+}
+
+.camp-progresso-wrap {
+  margin-top: 4px;
+}
+
+.camp-progresso-barra {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--verde-pastel);
+  overflow: hidden;
+}
+
+.camp-progresso-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--verde-suave), var(--verde-escuro));
+}
+
+.camp-progresso-texto {
+  margin-top: 6px;
+  font-size: 0.84rem;
+  color: var(--texto-principal);
+  font-weight: 600;
+}
+
+.camp-btn {
+  margin-top: auto;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--verde-escuro);
+  color: var(--branco);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.camp-btn:hover {
+  filter: brightness(1.08);
+}
+
+.camp-btn--destaque {
+  background: var(--rosa-acao);
+}
+
+.camp-vazio {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 36px 20px;
+  border-radius: 18px;
+  background: var(--verde-pastel);
+  color: var(--verde-escuro);
+  font-weight: 600;
+}
+
+.camp-modal {
+  border: 0;
+  border-radius: 22px;
+  padding: 0;
+  max-width: 560px;
+  width: calc(100% - 28px);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+}
+
+.camp-modal::backdrop {
+  background: rgba(24, 91, 53, 0.38);
+  backdrop-filter: blur(2px);
+}
+
+.camp-modal-box {
+  position: relative;
+  background: var(--branco);
+}
+
+.camp-modal-box img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.camp-modal-corpo {
+  padding: 20px 22px 24px;
+  display: grid;
+  gap: 10px;
+}
+
+.camp-modal-fechar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--verde-escuro);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.camp-local {
+  margin-top: auto;
+  font-size: 0.86rem;
+  color: var(--verde-escuro);
+  font-weight: 600;
+}
+
+.camp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: var(--verde-escuro);
+  color: var(--branco);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.92rem;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.camp-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+.camp-modal-acoes {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 6px;
+}
+```[cite: 1, 2]
+
+### 4. `js/script_campanha.js`
+
+```javascript
+const CAMPANHAS_DOABEM = [
+  {
+    id: 1,
+    titulo: "Cestas Básicas Comunitárias",
+    categoria: "alimentos",
+    categoriaLabel: "Alimentos",
+    local: "Zona Norte",
+    resumo: "Montagem e entrega de cestas para famílias em vulnerabilidade.",
+    descricao: "Arrecadação de arroz, feijão, óleo, macarrão e leite em pó com entrega quinzenal acompanhada por voluntários.",
+    arrecadado: 3400,
+    meta: 5000,
+    imagem: "assets/alimentos.jpg"
+  },
+  {
+    id: 2,
+    titulo: "Aconchego de Inverno",
+    categoria: "roupas",
+    categoriaLabel: "Roupas",
+    local: "Centro",
+    resumo: "Agasalhos, cobertores e calçados infantis e adultos.",
+    descricao: "Triagem, higienização e separação por numeração antes do repasse para abrigos locais.",
+    arrecadado: 1800,
+    meta: 3000,
+    imagem: "assets/roupas.jpg"
+  },
+  {
+    id: 3,
+    titulo: "Kit Higiene e Cuidado",
+    categoria: "saude-higiene",
+    categoriaLabel: "Saúde/Higiene",
+    local: "Postos parceiros",
+    resumo: "Sabonetes, escovas, itens de higiene pessoal e primeiros socorros.",
+    descricao: "Distribuição mensal de kits básicos para famílias assistidas e casas de acolhimento.",
+    arrecadado: 2150,
+    meta: 4000,
+    imagem: "assets/saude.jpg"
+  },
+  {
+    id: 4,
+    titulo: "Mochila Cheia de Futuro",
+    categoria: "educacao",
+    categoriaLabel: "Educação",
+    local: "Escolas públicas",
+    resumo: "Cadernos, estojos, livros e material escolar para o ano letivo.",
+    descricao: "Apoio direto a estudantes de baixa renda para reduzir evasão e garantir materiais essenciais.",
+    arrecadado: 1250,
+    meta: 2500,
+    imagem: "assets/educacao.jpg"
+  },
+  {
+    id: 5,
+    titulo: "Patas Aquecidas",
+    categoria: "pets",
+    categoriaLabel: "Pets",
+    local: "Abrigos parceiros",
+    resumo: "Ração, vermífugos e mantas para cães e gatos resgatados.",
+    descricao: "Custeio de alimentação e cuidados básicos para protetores independentes da região.",
+    arrecadado: 2900,
+    meta: 3500,
+    imagem: "assets/pets.jpg"
+  },
+  {
+    id: 6,
+    titulo: "Teto Seguro Emergencial",
+    categoria: "moradia-emergencia",
+    categoriaLabel: "Moradia/Emergência",
+    local: "Áreas de risco",
+    resumo: "Lonas, colchões e auxílio imediato após chuvas ou incêndios.",
+    descricao: "Fundo de resposta rápida para famílias que perderam bens em ocorrências emergenciais.",
+    arrecadado: 4600,
+    meta: 8000,
+    imagem: "assets/emergencia.jpg"
+  }
+];
+
+document.addEventListener("DOMContentLoaded", () => {
+  const grid = document.getElementById("camp-grid");
+  const buscaInput = document.getElementById("camp-busca");
+  const botoesFiltro = document.querySelectorAll(".camp-filtro");
+  const modal = document.getElementById("camp-modal");
+  const fecharBtn = document.getElementById("camp-fechar");
+  const doarBtn = document.getElementById("camp-modal-doar");
+
+  let categoriaAtual = "todas";
+  let campanhaSelecionada = null;
+
+  const formatarMoeda = (valor) =>
+    valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+  function calcularPercentual(arrecadado, meta) {
+    if (!meta || meta <= 0) return 0;
+    return Math.min(100, Math.round((arrecadado / meta) * 100));
+  }
+
+  function renderizarCampanhas() {
+    const termo = (buscaInput?.value || "").trim().toLowerCase();
+
+    const filtradas = CAMPANHAS_DOABEM.filter((campanha) => {
+      const bateCategoria =
+        categoriaAtual === "todas" || campanha.categoria === categoriaAtual;
+      const bateTexto =
+        !termo ||
+        campanha.titulo.toLowerCase().includes(termo) ||
+        campanha.resumo.toLowerCase().includes(termo) ||
+        campanha.categoriaLabel.toLowerCase().includes(termo);
+      return bateCategoria && bateTexto;
+    });
+
+    if (!filtradas.length) {
+      grid.innerHTML = `<div class="camp-vazio">Nenhuma campanha encontrada para esse filtro.</div>`;
+      return;
+    }
+
+    grid.innerHTML = filtradas
+      .map((campanha) => {
+        const pct = calcularPercentual(campanha.arrecadado, campanha.meta);
+        return `
+          <article class="camp-card">
+            <img src="${campanha.imagem}" alt="${campanha.titulo}" loading="lazy" />
+            <div class="camp-card-corpo">
+              <span class="camp-badge">${campanha.categoriaLabel}</span>
+              <h2>${campanha.titulo}</h2>
+              <p>${campanha.resumo}</p>
+              <div class="camp-progresso-wrap">
+                <div class="camp-progresso-barra">
+                  <div class="camp-progresso-fill" style="width: ${pct}%;"></div>
+                </div>
+                <p class="camp-progresso-texto">
+                  ${formatarMoeda(campanha.arrecadado)} de ${formatarMoeda(campanha.meta)} (${pct}%)
+                </p>
+              </div>
+              <button class="camp-btn" type="button" data-id="${campanha.id}">
+                Ver detalhes
+              </button>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  }
+
+  function abrirModal(campanha) {
+    campanhaSelecionada = campanha;
+    const pct = calcularPercentual(campanha.arrecadado, campanha.meta);
+
+    document.getElementById("camp-modal-img").src = campanha.imagem;
+    document.getElementById("camp-modal-img").alt = campanha.titulo;
+    document.getElementById("camp-modal-cat").textContent = campanha.categoriaLabel;
+    document.getElementById("camp-modal-titulo").textContent = campanha.titulo;
+    document.getElementById("camp-modal-local").textContent = `Local: ${campanha.local}`;
+    document.getElementById("camp-modal-desc").textContent = campanha.descricao;
+    document.getElementById("camp-modal-barra").style.width = `${pct}%`;
+    document.getElementById("camp-modal-progresso").textContent =
+      `Arrecadado: ${formatarMoeda(campanha.arrecadado)} de ${formatarMoeda(campanha.meta)} (${pct}%)`;
+
+    if (typeof modal.showModal === "function") {
+      modal.showModal();
+    }
+  }
+
+  botoesFiltro.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      categoriaAtual = btn.dataset.categoria;
+      botoesFiltro.forEach((b) => b.classList.toggle("is-ativa", b === btn));
+      renderizarCampanhas();
+    });
+  });
+
+  buscaInput?.addEventListener("input", renderizarCampanhas);
+
+  grid.addEventListener("click", (evento) => {
+    const botao = evento.target.closest(".camp-btn");
+    if (!botao) return;
+    const campanha = CAMPANHAS_DOABEM.find((c) => c.id === Number(botao.dataset.id));
+    if (campanha) abrirModal(campanha);
+  });
+
+  fecharBtn?.addEventListener("click", () => modal.close());
+
+  modal?.addEventListener("click", (evento) => {
+    if (evento.target === modal) modal.close();
+  });
+
+  doarBtn?.addEventListener("click", () => {
+    if (!campanhaSelecionada) return;
+    // Ponto de integração com a colega responsável pela tela de doação:
+    // window.location.href = `doacao.html?campanha=${campanhaSelecionada.id}`;
+    document.dispatchEvent(
+      new CustomEvent("doabem:iniciar-doacao", { detail: campanhaSelecionada })
+    );
+  });
+
+  renderizarCampanhas();
+});
