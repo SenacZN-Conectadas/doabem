@@ -12,8 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const toastEl = document.getElementById("toast");
 
   const ROTAS_INSTITUICOES = {
-    // Quando a página do GACC estiver pronta, coloque aqui:
-    // "gacc": "instituicao_gacc.html",
+    "gacc": "gacc_rn.html",
   };
 
   const EM_CONSTRUCAO = new Set([
@@ -22,20 +21,20 @@ document.addEventListener("DOMContentLoaded", () => {
   ]);
 
   function mostrarAviso(mensagem) {
-    if (toastEl) {
-      toastEl.textContent = mensagem;
-      toastEl.classList.add("show");
-      clearTimeout(mostrarAviso._timer);
-      mostrarAviso._timer = setTimeout(() => {
-        toastEl.classList.remove("show");
-      }, 2800);
-    }
+    if (!toastEl) return;
+    toastEl.textContent = mensagem;
+    toastEl.classList.add("show");
+    clearTimeout(mostrarAviso._timer);
+    mostrarAviso._timer = setTimeout(() => {
+      toastEl.classList.remove("show");
+    }, 2800);
   }
 
   function lerFavoritos() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? JSON.parse(raw) : [];
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
@@ -60,34 +59,47 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  function aplicarFiltro(filtroAtivo) {
+    const filtro = filtroAtivo || "todas";
+    const favoritos = lerFavoritos();
+
+    filtroButtons.forEach((btn) => {
+      const isAtivo = btn.dataset.filtro === filtro;
+      btn.classList.toggle("is-active", isAtivo);
+      btn.setAttribute("aria-pressed", String(isAtivo));
+    });
+
+    cards.forEach((card) => {
+      const id = card.dataset.instId;
+      const tipos = (card.dataset.tipo || "")
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean);
+
+      let mostrar = false;
+      if (filtro === "todas") {
+        mostrar = true;
+      } else if (filtro === "favoritas") {
+        mostrar = favoritos.includes(id);
+      } else {
+        mostrar = tipos.includes(filtro);
+      }
+
+      card.classList.toggle("is-hidden", !mostrar);
+      card.style.display = mostrar ? "" : "none";
+    });
+  }
+
   filtroButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const filtro = btn.dataset.filtro;
-      const favoritos = lerFavoritos();
-
-      filtroButtons.forEach((b) => b.classList.remove("is-active"));
-      btn.classList.add("is-active");
-
-      cards.forEach((card) => {
-        const id = card.dataset.instId;
-        const tipos = (card.dataset.tipo || "").split(",");
-
-        let mostrar = false;
-        if (filtro === "todas") {
-          mostrar = true;
-        } else if (filtro === "favoritas") {
-          mostrar = favoritos.includes(id);
-        } else {
-          mostrar = tipos.includes(filtro);
-        }
-
-        card.classList.toggle("is-hidden", !mostrar);
-      });
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
+      aplicarFiltro(btn.dataset.filtro);
     });
   });
 
   favButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
       const id = btn.dataset.favId;
       const favoritos = lerFavoritos();
       const index = favoritos.indexOf(id);
@@ -102,6 +114,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       salvarFavoritos(favoritos);
       sincronizarFavoritosUI();
+
+      const filtroAtual = document.querySelector("[data-filtro].is-active")?.dataset.filtro;
+      if (filtroAtual === "favoritas") {
+        aplicarFiltro("favoritas");
+      }
     });
   });
 
@@ -119,7 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!modalBackdrop || !modalTitulo || !modalResumo) return;
     modalTitulo.textContent = EM_CONSTRUCAO.has(id) ? `${nome} — Em construção !` : nome;
-    modalResumo.textContent = resumo;
+    modalResumo.textContent = resumo || "";
     if (modalAviso) {
       modalAviso.textContent = EM_CONSTRUCAO.has(id)
         ? "Em construção ! A página desta instituição ainda está sendo finalizada pela equipe."
@@ -130,7 +147,8 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   conhecerButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
+    btn.addEventListener("click", (e) => {
+      e.preventDefault();
       abrirInstituicao(btn.dataset.conhecer, btn.dataset.nome, btn.dataset.resumo);
     });
   });
@@ -148,4 +166,5 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   sincronizarFavoritosUI();
+  aplicarFiltro("todas");
 });
