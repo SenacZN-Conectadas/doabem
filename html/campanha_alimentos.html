@@ -40,7 +40,203 @@
   </header>
 
   <main id="app">
-    <!-- seu código aqui -->
+    <link rel="stylesheet" href="../css/campanha_alimentos.css" />
+<script src="../js/campanha_alimentos.js" defer></script>
+
+<section class="camp-alimentos-wrapper">
+  <div class="camp-alimentos-hero">
+    <span class="camp-alimentos-badge">Campanha Solidária</span>
+    <h1>Campanha de Alimentação</h1>
+    <p>
+      A Campanha de Alimentação do <strong>Doa Bem</strong> conecta pessoas dispostas a ajudar
+      com instituições sérias de Natal/RN que combatem a fome e a insegurança alimentar. Cada
+      cesta básica ou item não perecível doado garante refeições dignas na mesa de famílias em
+      situação de vulnerabilidade.
+    </p>
+  </div>
+
+  <div class="camp-alimentos-filtros" role="group" aria-label="Filtrar instituições">
+    <button type="button" class="camp-filtro-btn is-active" data-filtro="todas">Todas (3)</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="alimentos">Alimentos / Cestas</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="financeira">Doação financeira</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="favoritas">Salvas</button>
+  </div>
+
+  <div class="camp-alimentos-info">
+    <article class="camp-alimentos-box">
+      <h2>O que é a campanha?</h2>
+      <p>
+        É uma iniciativa contínua de arrecadação e direcionamento de alimentos. Reunimos em um
+        só lugar organizações de confiança de Natal/RN para que você saiba onde, como e o que
+        doar com transparência e segurança.
+      </p>
+    </article>
+
+    <article class="camp-alimentos-box">
+      <h2>O que você pode doar</h2>
+      <ul>
+        <li>Arroz, feijão, macarrão e farinha</li>
+        <li>Óleo de cozinha, açúcar, sal e café</li>
+        <li>Leite em pó, enlatados e molho de tomate</li>
+        <li>Cestas básicas completas (dentro da validade)</li>
+      </ul>
+    </article>
+
+    <article class="camp-alimentos-box">
+      <h2>Como funciona</h2>
+      <p>
+        Escolha uma das instituições abaixo, clique em <strong>Conhecer instituição</strong>
+        para conferir os detalhes e faça parte dessa corrente. Você pode salvar suas preferidas
+        para consultar depois.
+      </p>
+    </article>
+  </div>
+
+  <div class="camp-alimentos-sec-title">
+    <h2>Instituições que doam alimentos em Natal/RN</h2>
+    <p>Conheça três organizações locais atuantes no combate à fome</p>
+  </div>
+
+  <div class="camp-alimentos-grid">
+    <!-- Instituição 1: Mãos Solidárias RN -->
+    <article class="camp-alimentos-card" data-inst-id="maos-solidarias-rn" data-tipo="alimentos,financeira">
+      <div>
+        <img
+          class="camp-alimentos-img"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSjXHHSggragRMFvM9czEsa5scoiZoDYia4O81rtDNX-lMAQl87cweCY-I&s=10"
+          alt="Campanha da instituição Mãos Solidárias RN"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-alimentos-card-top">
+          <span class="camp-alimentos-card-tag">Natal / RN</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="maos-solidarias-rn" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Mãos Solidárias RN</h3>
+        <p>
+          Iniciativa solidária de Natal, no Rio Grande do Norte, voltada ao apoio de famílias
+          em vulnerabilidade social por meio de ações comunitárias, campanhas de arrecadação e
+          prestação de contas pelo Instagram.
+        </p>
+        <div class="camp-alimentos-meta">
+          <strong>Atuação:</strong> Natal / Rio Grande do Norte<br />
+          <strong>Tipo de doação:</strong> Alimentos e campanhas divulgadas no perfil oficial
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-alimentos-btn"
+        data-conhecer="maos-solidarias-rn"
+        data-nome="Mãos Solidárias RN"
+        data-resumo="Atua em Natal/RN com campanhas comunitárias de alimentos e prestação de contas no perfil @maos.solidarias.rn."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+
+    <!-- Instituição 2: Os Invisíveis Natal RN -->
+    <article class="camp-alimentos-card" data-inst-id="os-invisiveis-natal-rn" data-tipo="alimentos">
+      <div>
+        <img
+          class="camp-alimentos-img"
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9iRVRG1mskZng5G7KttVtPkO84OFrv9kr3jXMPPqiI7xRCUhSDz2EpYY&s=10"
+          alt="Campanha da instituição Os Invisíveis Natal RN"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-alimentos-card-top">
+          <span class="camp-alimentos-card-tag">Natal / RN</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="os-invisiveis-natal-rn" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Os Invisíveis Natal RN</h3>
+        <p>
+          Projeto social de Natal voltado ao acolhimento e apoio a pessoas em situação de rua e
+          vulnerabilidade, levando refeições, escuta e ações de cidadania com o apoio de
+          voluntários.
+        </p>
+        <div class="camp-alimentos-meta">
+          <strong>Atuação:</strong> Natal / Rio Grande do Norte<br />
+          <strong>Tipo de doação:</strong> Alimentos e voluntariado (cadastro na Atados)
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-alimentos-btn"
+        data-conhecer="os-invisiveis-natal-rn"
+        data-nome="Os Invisíveis Natal RN"
+        data-resumo="Projeto de Natal/RN dedicado a apoiar pessoas em situação de rua por meio de alimentação, acolhimento e ações voluntárias. Perfil na plataforma Atados."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+
+    <!-- Instituição 3: Armazém da Caridade -->
+    <article class="camp-alimentos-card" data-inst-id="armazem-da-caridade" data-tipo="alimentos,financeira">
+      <div>
+        <img
+          class="camp-alimentos-img"
+          src="https://costabrancanews.com/wp-content/uploads/2026/05/30-toneladas-de-alimentos-chegam-ao-RN-pela-Acao-da-Cidadania-26.jpeg"
+          alt="Campanha de alimentos no RN para o Armazém da Caridade"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-alimentos-card-top">
+          <span class="camp-alimentos-card-tag">Natal / RN</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="armazem-da-caridade" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Armazém da Caridade</h3>
+        <p>
+          Instituição solidária de Natal focada na arrecadação e distribuição de alimentos e
+          donativos para famílias carentes, divulgando suas campanhas e necessidades atuais
+          diretamente pelo Instagram.
+        </p>
+        <div class="camp-alimentos-meta">
+          <strong>Atuação:</strong> Natal / Rio Grande do Norte<br />
+          <strong>Tipo de doação:</strong> Alimentos e campanhas divulgadas no perfil @armazemdacaridade
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-alimentos-btn"
+        data-conhecer="armazem-da-caridade"
+        data-nome="Armazém da Caridade"
+        data-resumo="Instituição de Natal/RN que mobiliza doações de alimentos e itens essenciais para famílias em vulnerabilidade pelo perfil @armazemdacaridade."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+  </div>
+
+  <div class="camp-alimentos-cta">
+    <h2>Quer ajudar de outra forma?</h2>
+    <p>
+      Explore outras campanhas do Doa Bem ou cadastre-se na plataforma para ficar por dentro
+      de iniciativas de roupas, ração animal e apoio a crianças.
+    </p>
+    <a href="campanhas.html" class="camp-alimentos-btn">Ver todas as campanhas</a>
+  </div>
+</section>
+
+<div
+  class="camp-modal-backdrop"
+  id="campModalBackdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="campModalTitulo"
+>
+  <div class="camp-modal">
+    <h3 id="campModalTitulo">Instituição</h3>
+    <p id="campModalResumo"></p>
+    <div class="camp-modal-aviso">
+      Encaminhamento pendente: quando a página da instituição ficar pronta, basta trocar a
+      função <code>abrirInstituicao</code> no JS pelo link correto.
+    </div>
+    <button type="button" class="camp-alimentos-btn" id="campModalFechar">Fechar</button>
+  </div>
+</div>
 
     <h1>Campanha de Alimentos</h1>
 
