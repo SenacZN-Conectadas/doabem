@@ -1,0 +1,422 @@
+:root {
+  --green-pastel: #DDECCF;
+  --green-soft: #A9CFA0;
+  --pink-pastel: #F8D5E0;
+  --pink-medium: #F4A9C0;
+  --green-dark: #185B35;
+  --white: #FFFFFF;
+}
+
+.camp-animais-wrapper {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+  font-family: "DM Sans", sans-serif;
+  color: #1f2937;
+  box-sizing: border-box;
+}
+
+.camp-animais-wrapper *,
+.camp-animais-wrapper *::before,
+.camp-animais-wrapper *::after {
+  box-sizing: border-box;
+}
+
+.camp-animais-hero {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 36px;
+}
+
+.camp-animais-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: var(--pink-pastel);
+  color: var(--green-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.camp-animais-hero h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  color: var(--green-dark);
+  margin: 0 0 16px;
+  line-height: 1.2;
+}
+
+.camp-animais-hero p {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: #4b5563;
+  margin: 0;
+}
+
+.camp-animais-filtros {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.camp-filtro-btn {
+  border: 1px solid var(--pink-medium);
+  background-color: var(--white);
+  color: var(--green-dark);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.camp-filtro-btn:hover {
+  background-color: var(--pink-pastel);
+  border-color: var(--pink-medium);
+}
+
+.camp-filtro-btn.is-active {
+  background-color: var(--pink-medium);
+  border-color: var(--pink-medium);
+  color: var(--green-dark);
+}
+
+.camp-animais-info {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 56px;
+}
+
+.camp-animais-box {
+  background: var(--white);
+  border: 1px solid var(--green-pastel);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 4px 12px rgba(24, 91, 53, 0.06);
+}
+
+.camp-animais-box h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+  margin: 0 0 10px;
+  color: var(--green-dark);
+}
+
+.camp-animais-box p,
+.camp-animais-box li {
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+.camp-animais-box ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+
+.camp-animais-sec-title {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.camp-animais-sec-title h2 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.55rem, 3.2vw, 2.1rem);
+  color: var(--green-dark);
+  margin: 0 0 8px;
+}
+
+.camp-animais-sec-title p {
+  color: #6b7280;
+  margin: 0;
+  font-size: 1rem;
+}
+
+.camp-animais-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.camp-animais-card {
+  background: var(--white);
+  border: 1px solid var(--green-pastel);
+  border-radius: 16px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 6px 18px rgba(24, 91, 53, 0.06);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.camp-animais-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(24, 91, 53, 0.12);
+}
+
+.camp-animais-card.is-hidden {
+  display: none;
+}
+
+.camp-animais-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border: 1px solid var(--green-pastel);
+  display: block;
+}
+
+.camp-animais-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.camp-animais-card-tag {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--green-dark);
+  background-color: var(--green-pastel);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.camp-status-aviso {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--green-dark);
+  background-color: var(--pink-pastel);
+  border: 1px solid var(--pink-medium);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.camp-fav-btn {
+  border: 1px solid var(--pink-medium);
+  background: var(--pink-pastel);
+  color: var(--green-dark);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.camp-fav-btn:hover,
+.camp-fav-btn.is-saved {
+  border-color: var(--pink-medium);
+  background-color: var(--pink-medium);
+  color: var(--green-dark);
+}
+
+.camp-animais-card h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  color: var(--green-dark);
+  margin: 0 0 12px;
+}
+
+.camp-animais-card p {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #4b5563;
+  margin: 0 0 16px;
+}
+
+.camp-animais-meta {
+  font-size: 0.88rem;
+  color: #374151;
+  border-top: 1px solid var(--green-pastel);
+  padding-top: 14px;
+  margin-bottom: 20px;
+  line-height: 1.55;
+}
+
+.camp-animais-meta strong {
+  color: var(--green-dark);
+}
+
+.camp-animais-btn {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  text-decoration: none;
+  padding: 11px 18px;
+  border-radius: 8px;
+  background-color: var(--pink-medium);
+  color: var(--green-dark);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid var(--pink-medium);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.camp-animais-btn:hover {
+  background-color: var(--pink-pastel);
+  border-color: var(--pink-medium);
+  color: var(--green-dark);
+}
+
+.camp-animais-cta {
+  margin-top: 56px;
+  text-align: center;
+  background: linear-gradient(180deg, var(--white) 0%, var(--pink-pastel) 100%);
+  border: 2px solid var(--pink-medium);
+  border-radius: 16px;
+  padding: 32px 24px;
+  box-shadow: 0 8px 20px rgba(244, 169, 192, 0.22);
+}
+
+.camp-animais-cta h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.5rem;
+  color: var(--green-dark);
+  margin: 0 0 10px;
+}
+
+.camp-animais-cta p {
+  color: #4b5563;
+  max-width: 620px;
+  margin: 0 auto 20px;
+  line-height: 1.6;
+}
+
+.camp-animais-cta .camp-animais-btn {
+  width: auto;
+  min-width: 220px;
+  background-color: var(--white);
+  border-color: var(--pink-medium);
+  color: var(--green-dark);
+}
+
+.camp-animais-cta .camp-animais-btn:hover {
+  background-color: var(--pink-medium);
+  color: var(--green-dark);
+}
+
+.camp-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(24, 91, 53, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 999;
+}
+
+.camp-modal-backdrop.is-open {
+  display: flex;
+}
+
+.camp-modal {
+  background: var(--white);
+  border: 1px solid var(--pink-medium);
+  border-radius: 16px;
+  max-width: 480px;
+  width: 100%;
+  padding: 28px 24px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+}
+
+.camp-modal h3 {
+  font-family: "Playfair Display", serif;
+  margin: 0 0 10px;
+  font-size: 1.45rem;
+  color: var(--green-dark);
+}
+
+.camp-modal p {
+  margin: 0 0 14px;
+  color: #4b5563;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+
+.camp-modal-aviso {
+  background: var(--pink-pastel);
+  border: 1px solid var(--pink-medium);
+  color: var(--green-dark);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.88rem;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+@media (max-width: 960px) {
+  .camp-animais-info,
+  .camp-animais-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .camp-animais-wrapper {
+    padding: 28px 16px 48px;
+  }
+
+  .camp-animais-hero p {
+    font-size: 0.98rem;
+  }
+
+  .camp-animais-filtros {
+    gap: 8px;
+    margin-bottom: 28px;
+  }
+
+  .camp-filtro-btn {
+    padding: 8px 14px;
+    font-size: 0.86rem;
+    flex: 1 1 auto;
+    text-align: center;
+  }
+
+  .camp-animais-info,
+  .camp-animais-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .camp-animais-img {
+    height: 105px;
+  }
+
+  .camp-animais-box,
+  .camp-animais-card {
+    padding: 22px 18px;
+  }
+
+  .camp-animais-cta {
+    margin-top: 40px;
+    padding: 24px 18px;
+  }
+
+  .camp-animais-cta .camp-animais-btn {
+    width: 100%;
+  }
+
+  .camp-modal {
+    padding: 22px 18px;
+  }
+}

@@ -7,16 +7,20 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalBackdrop = document.getElementById("campModalBackdrop");
   const modalTitulo = document.getElementById("campModalTitulo");
   const modalResumo = document.getElementById("campModalResumo");
+  const modalAviso = modalBackdrop ? modalBackdrop.querySelector(".camp-modal-aviso") : null;
   const modalFechar = document.getElementById("campModalFechar");
   const toastEl = document.getElementById("toast");
 
   // Mapa de rotas das páginas criadas pela equipe
   const ROTAS_INSTITUICOES = {
     "maos-solidarias-rn": "instituicao_mao_solidarias.html",
-    // Quando as outras ficarem prontas, é só descomentar e colocar o nome do arquivo:
-    // "os-invisiveis-natal-rn": "os_invisiveis.html",
-    // "armazem-da-caridade": "armazem_caridade.html",
   };
+
+  // Instituições que ainda estão em construção
+  const EM_CONSTRUCAO = new Set([
+    "os-invisiveis-natal-rn",
+    "armazem-da-caridade",
+  ]);
 
   function mostrarAviso(mensagem) {
     if (toastEl) {
@@ -110,10 +114,16 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Se a página da instituição ainda não estiver pronta, abre o modal de aviso
+    if (EM_CONSTRUCAO.has(id)) {
+      mostrarAviso("Em construção !");
+    }
+
     if (!modalBackdrop || !modalTitulo || !modalResumo) return;
-    modalTitulo.textContent = nome;
+    modalTitulo.textContent = `${nome} — Em construção !`;
     modalResumo.textContent = resumo;
+    if (modalAviso) {
+      modalAviso.textContent = "Em construção ! A página desta instituição ainda está sendo finalizada pela equipe.";
+    }
     modalBackdrop.dataset.instAtual = id;
     modalBackdrop.classList.add("is-open");
   }
