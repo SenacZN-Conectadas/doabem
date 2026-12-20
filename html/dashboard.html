@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Doa Bem</title>
+  <link rel="stylesheet" href="../css/estilo_index.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/instituicoes.js" defer></script>
+  <script src="../js/dashboard.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Doa Bem - início">
+      <img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+      <span>Doa Bem</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+      ☰
+    </button>
+    <nav id="mainNav">
+      <a href="../index.html">Início</a>
+      <a href="campanhas.html">Campanhas</a>
+      <a href="fale-conosco.html">Fale Conosco</a>
+      <a href="sobre_nos.html">Sobre Nós</a>
+      <a href="dashboard.html" id="dashboardNav" class="hidden">Dashboard</a>
+      <span id="navUser" class="nav-user"></span>
+      <a href="login.html" class="btn btn-outline btn-small" id="loginNav">Entrar</a>
+      <button class="btn btn-primary btn-small hidden" id="logoutNav">Sair</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-container">
+    <section class="dashboard-topo">
+      <span class="dashboard-etiqueta">ADMINISTRAÇÃO</span>
+      <h1>Dashboard</h1>
+      <p>Acompanhe os cadastros e os perfis da comunidade Doa Bem.</p>
+    </section>
+
+    <section class="dashboard-resumo" aria-label="Resumo de doadores e beneficiários">
+      <article class="dashboard-card">
+        <div class="dashboard-card-cabecalho">
+          <div>
+            <h2>Doadores</h2>
+            <p>Total de contas doadoras</p>
+          </div>
+          <span id="totalDoadores" class="dashboard-valor">0</span>
+        </div>
+        <div class="dashboard-subcards">
+          <div class="dashboard-subcard">
+            <span id="doadoresFisicos" class="dashboard-subvalor">0</span>
+            <p>Pessoa física</p>
+          </div>
+          <div class="dashboard-subcard">
+            <span id="doadoresJuridicos" class="dashboard-subvalor">0</span>
+            <p>Pessoa jurídica</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="dashboard-card">
+        <div class="dashboard-card-cabecalho">
+          <div>
+            <h2>Beneficiários</h2>
+            <p>Total de contas beneficiárias</p>
+          </div>
+          <span id="totalBeneficiarios" class="dashboard-valor">0</span>
+        </div>
+        <div class="dashboard-subcards">
+          <div class="dashboard-subcard">
+            <span id="beneficiariosFisicos" class="dashboard-subvalor">0</span>
+            <p>Pessoa física</p>
+          </div>
+          <div class="dashboard-subcard">
+            <span id="beneficiariosJuridicos" class="dashboard-subvalor">0</span>
+            <p>Pessoa jurídica</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="painelCredenciaisInstituicoes" class="dashboard-painel hidden">
+      <div class="dashboard-painel-cabecalho">
+        <h2>Credenciais iniciais das instituições</h2>
+        <p>Copie e repasse cada acesso diretamente à instituição correspondente. A lista fica salva apenas neste navegador.</p>
+        <p class="dashboard-aviso-seguranca">As senhas são armazenadas localmente neste protótipo. Não use esses acessos para serviços externos.</p>
+      </div>
+      <div class="dashboard-tabela-wrapper">
+        <table class="dashboard-tabela" aria-label="Credenciais temporárias das instituições">
+          <thead>
+            <tr>
+              <th scope="col">Instituição</th>
+              <th scope="col">Login</th>
+              <th scope="col">Senha temporária</th>
+              <th scope="col">E-mail de contato</th>
+            </tr>
+          </thead>
+          <tbody id="credenciaisInstituicoesTabela"></tbody>
+        </table>
+      </div>
+      <div class="dashboard-credenciais-acoes">
+        <button id="confirmarCredenciaisInstituicoes" class="dashboard-limpar" type="button">
+          Já copiei os acessos
+        </button>
+      </div>
+    </section>
+
+    <section class="dashboard-painel">
+      <div class="dashboard-painel-cabecalho">
+        <div>
+          <h2>Usuários cadastrados</h2>
+          <p>Pesquise e filtre os cadastros. As senhas não aparecem nesta tabela.</p>
+        </div>
+      </div>
+
+      <div class="dashboard-filtros">
+        <label class="dashboard-filtro">
+          <span>Buscar</span>
+          <input id="filtroBusca" type="search" placeholder="Nome, e-mail ou telefone" />
+        </label>
+
+        <label class="dashboard-filtro">
+          <span>Tipo de conta</span>
+          <select id="filtroConta">
+            <option value="">Todos</option>
+            <option value="doador">Doador</option>
+            <option value="beneficiario">Beneficiário</option>
+          </select>
+        </label>
+
+        <label class="dashboard-filtro">
+          <span>Tipo de pessoa</span>
+          <select id="filtroPessoa">
+            <option value="">Todos</option>
+            <option value="fisico">Pessoa física</option>
+            <option value="juridico">Pessoa jurídica</option>
+          </select>
+        </label>
+
+        <label class="dashboard-filtro">
+          <span>Tipo de doação</span>
+          <select id="filtroDoacao">
+            <option value="">Todos</option>
+            <option value="Alimentos">Alimentos</option>
+            <option value="Vestuário">Vestuário</option>
+            <option value="Saúde">Saúde</option>
+            <option value="Higiene">Higiene</option>
+            <option value="Material Escolar">Material Escolar</option>
+            <option value="Ração">Ração</option>
+            <option value="Roupa de cama/banho">Roupa de cama/banho</option>
+            <option value="Outros">Outros</option>
+          </select>
+        </label>
+
+        <button id="limparFiltros" class="dashboard-limpar" type="button">
+          Limpar filtros
+        </button>
+      </div>
+
+      <div class="dashboard-tabela-wrapper">
+        <table class="dashboard-tabela" aria-label="Lista de usuários cadastrados">
+          <thead>
+            <tr>
+              <th scope="col">Nome</th>
+              <th scope="col">E-mail</th>
+              <th scope="col">Telefone</th>
+              <th scope="col">Endereço</th>
+              <th scope="col">Pessoa</th>
+              <th scope="col">Conta</th>
+              <th scope="col">Tipos de doação</th>
+              <th scope="col">Cadastro</th>
+            </tr>
+          </thead>
+          <tbody id="usuariosTabela"></tbody>
+        </table>
+      </div>
+      <p id="mensagemTabela" class="dashboard-mensagem" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="Doa Bem - início">
+        <img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+        <span>Doa Bem</span>
+      </a>
+      <strong>Doa Bem</strong>
+      <p>Tecnologia que conecta pessoas. Solidariedade que transforma vidas.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Doa Bem</span><span>Feito com ♡ e tecnologia.</span>
+    </div>
+  </footer>
+</body>
+
+</html>

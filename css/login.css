@@ -151,8 +151,33 @@
     border: none;
     background: white;
     padding: 12px 15px;
-    font-size: 20px;
+    color: #185B35;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.senha-container button .icone-senha {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.senha-container button .icone-olho-aberto {
+    display: none;
+}
+
+.senha-container button[aria-pressed="true"] .icone-olho-aberto {
+    display: block;
+}
+
+.senha-container button[aria-pressed="true"] .icone-olho-fechado {
+    display: none;
 }
 
 /* BOTÃO ENTRAR */

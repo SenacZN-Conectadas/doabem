@@ -14,6 +14,10 @@ let categoriaAtual = "todos";
 // PESQUISAR E FILTRAR
 function aplicarFiltros() {
 
+    if (!campoBusca || !semResultados) {
+        return;
+    }
+
     const pesquisa = campoBusca.value.toLowerCase().trim();
 
     let encontrados = 0;
@@ -73,33 +77,39 @@ filtros.forEach(botao => {
 });
 
 // BOTÃO DE PESQUISA
-btnBuscar.addEventListener("click", aplicarFiltros);
+if (btnBuscar) {
+    btnBuscar.addEventListener("click", aplicarFiltros);
+}
 
 // MOSTRAR TODAS AS CAMPANHAS
-btnVerTodos.addEventListener("click", () => {
+if (btnVerTodos && campoBusca) {
+    btnVerTodos.addEventListener("click", () => {
 
-    campoBusca.value = "";
-    categoriaAtual = "todos";
+        campoBusca.value = "";
+        categoriaAtual = "todos";
 
-    filtros.forEach(filtro => {
-        filtro.classList.toggle("ativo", filtro.dataset.filtro === "todos");
+        filtros.forEach(filtro => {
+            filtro.classList.toggle("ativo", filtro.dataset.filtro === "todos");
+        });
+
+        aplicarFiltros();
+
     });
-
-    aplicarFiltros();
-
-});
+}
 
 // PESQUISA AUTOMÁTICA
-campoBusca.addEventListener("input", aplicarFiltros);
+if (campoBusca) {
+    campoBusca.addEventListener("input", aplicarFiltros);
 
-// PESQUISAR PRESSIONANDO ENTER
-campoBusca.addEventListener("keydown", event => {
+    // PESQUISAR PRESSIONANDO ENTER
+    campoBusca.addEventListener("keydown", event => {
 
-    if (event.key === "Enter") {
-        aplicarFiltros();
-    }
+        if (event.key === "Enter") {
+            aplicarFiltros();
+        }
 
-});
+    });
+}
 
 // MENU PARA CELULAR
 const menuToggle = document.getElementById("menuToggle");
@@ -139,39 +149,75 @@ const proxima = document.getElementById("proxima");
 
 let indice = 0;
 
-function mostrarSlide() {
-    slides.style.transform = `translateX(-${indice * 100}%)`;
+if (slides && imagens.length > 0 && anterior && proxima) {
+    function mostrarSlide() {
+        if (!slides) {
+            return;
+        }
+
+        slides.style.transform = `translateX(-${indice * 100}%)`;
+
+        pontos.forEach((ponto, i) => {
+            ponto.classList.toggle("ativo", i === indice);
+        });
+    }
+
+    function proximoSlide() {
+        if (imagens.length === 0) {
+            return;
+        }
+
+        indice = (indice + 1) % imagens.length;
+        mostrarSlide();
+    }
+
+    function slideAnterior() {
+        if (imagens.length === 0) {
+            return;
+        }
+
+        indice = (indice - 1 + imagens.length) % imagens.length;
+        mostrarSlide();
+    }
+
+    if (proxima) {
+        proxima.addEventListener("click", proximoSlide);
+    }
+    if (anterior) {
+        anterior.addEventListener("click", slideAnterior);
+    }
 
     pontos.forEach((ponto, i) => {
-        ponto.classList.toggle("ativo", i === indice);
+        ponto.addEventListener("click", () => {
+            indice = i;
+            mostrarSlide();
+        });
     });
+
+    // Troca automática a cada 4 segundos
+    if (imagens.length > 0) {
+        setInterval(proximoSlide, 4000);
+    }
 }
-
-function proximoSlide() {
-    indice = (indice + 1) % imagens.length;
-    mostrarSlide();
-}
-
-function slideAnterior() {
-    indice = (indice - 1 + imagens.length) % imagens.length;
-    mostrarSlide();
-}
-
-proxima.addEventListener("click", proximoSlide);
-anterior.addEventListener("click", slideAnterior);
-
-pontos.forEach((ponto, i) => {
-    ponto.addEventListener("click", () => {
-        indice = i;
-        mostrarSlide();
-    });
-});
-
-// Troca automática a cada 4 segundos
-setInterval(proximoSlide, 4000);
 // CONTADOR ANIMADO
 
 const numerosContador = document.querySelectorAll(".contador-numero");
+const usuarios = JSON.parse(localStorage.getItem("usuariosDoaBem")) || [];
+const usuariosPlataforma = usuarios.filter(
+    usuario => usuario.perfil !== "admin" && usuario.tipoConta !== "admin"
+);
+const totaisUsuarios = {
+    usuarios: usuariosPlataforma.length,
+    doadores: usuariosPlataforma.filter(usuario => usuario.tipoConta === "doador").length,
+    beneficiarios: usuariosPlataforma.filter(usuario => usuario.tipoConta === "beneficiario").length
+};
+
+numerosContador.forEach(numero => {
+    const total = totaisUsuarios[numero.dataset.contador];
+    if (total !== undefined) {
+        numero.dataset.final = total;
+    }
+});
 
 function iniciarContador(elemento) {
 

@@ -7,6 +7,8 @@
   <title>Doa Bem</title>
   <link rel="stylesheet" href="../css/estilo_index.css">
   <link rel="stylesheet" href="../css/cadastro.css" />
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/instituicoes.js" defer></script>
   <script src="../js/cadastro.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -29,15 +31,12 @@
     <nav id="mainNav">
       <a href="../index.html">Início</a>
       <a href="campanhas.html">Campanhas</a>
-      <a href="como_funciona.html">Como funciona</a>
+      <a href="fale-conosco.html">Fale Conosco</a>
       <a href="sobre_nos.html">Sobre Nós</a>
+      <a href="dashboard.html" id="dashboardNav" class="hidden">Dashboard</a>
       <span id="navUser" class="nav-user"></span>
-      <a href="cadastro.html" class="btn btn-outline btn-small" id="loginNav">
-        Cadastrar
-      </a>
-      <button class="btn btn-primary btn-small hidden" id="logoutNav">
-        Sair
-      </button>
+     <a href="login.html" class="btn btn-outline btn-small" id="loginNav">Entrar</a>
+      <button class="btn btn-primary btn-small hidden" id="logoutNav">Sair</button>
     </nav>
   </header>
 
@@ -75,6 +74,31 @@
       </div>
 
       <form id="formCadastro">
+
+        <fieldset class="tipo-pessoa">
+          <legend>Tipo de pessoa:</legend>
+
+          <div class="tipo-opcoes">
+            <label class="tipo-card pessoa-fisica">
+              <input type="radio"
+                     name="tipoPessoa"
+                     value="fisico"
+                     required>
+              <span class="tipo-texto">
+                <strong>Pessoa física</strong>
+              </span>
+            </label>
+
+            <label class="tipo-card pessoa-juridica">
+              <input type="radio"
+                     name="tipoPessoa"
+                     value="juridico">
+              <span class="tipo-texto">
+                <strong>Pessoa jurídica</strong>
+              </span>
+            </label>
+          </div>
+        </fieldset>
 
         <div class="campo-cadastro">
           <label for="nome">Nome completo</label>
@@ -115,23 +139,100 @@
 
         <div class="campo-cadastro">
           <label for="senha">Senha</label>
-          <input type="password"
-                 id="senha"
-                 name="senha"
-                 placeholder="Crie uma senha"
-                 minlength="8"
-                 required>
+          <div class="senha-cadastro-container">
+            <input type="password"
+                   id="senha"
+                   name="senha"
+                   placeholder="Crie uma senha"
+                   minlength="8"
+                   required>
+            <button type="button"
+                    data-toggle-password="senha"
+                    data-label-show="Mostrar senha"
+                    data-label-hide="Ocultar senha"
+                    aria-label="Mostrar senha"
+                    aria-pressed="false">
+              <svg class="icone-senha icone-olho-aberto" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg class="icone-senha icone-olho-fechado" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3l18 18" />
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5.3 0 9 7 9 7a17.5 17.5 0 0 1-4.1 4.9" />
+                <path d="M6.2 6.2C3.5 8 2 12 2 12s3.7 7 10 7c1 0 1.9-.2 2.8-.5" />
+              </svg>
+            </button>
+          </div>
         </div>
 
         <div class="campo-cadastro">
           <label for="confirmarSenha">Confirmar senha</label>
-          <input type="password"
-                 id="confirmarSenha"
-                 name="confirmarSenha"
-                 placeholder="Digite sua senha novamente"
-                 minlength="8"
-                 required>
+          <div class="senha-cadastro-container">
+            <input type="password"
+                   id="confirmarSenha"
+                   name="confirmarSenha"
+                   placeholder="Digite sua senha novamente"
+                   minlength="8"
+                   required>
+            <button type="button"
+                    data-toggle-password="confirmarSenha"
+                    data-label-show="Mostrar confirmação de senha"
+                    data-label-hide="Ocultar confirmação de senha"
+                    aria-label="Mostrar confirmação de senha"
+                    aria-pressed="false">
+              <svg class="icone-senha icone-olho-aberto" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              <svg class="icone-senha icone-olho-fechado" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 3l18 18" />
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5.3 0 9 7 9 7a17.5 17.5 0 0 1-4.1 4.9" />
+                <path d="M6.2 6.2C3.5 8 2 12 2 12s3.7 7 10 7c1 0 1.9-.2 2.8-.5" />
+              </svg>
+            </button>
+          </div>
         </div>
+
+        <fieldset class="tipo-doacao">
+          <legend>Tipo de doação:</legend>
+
+          <div class="doacao-opcoes">
+            <label class="doacao-opcao">
+              <input type="checkbox" name="tiposDoacao" value="Alimentos">
+              <span>Alimentos</span>
+            </label>
+            <label class="doacao-opcao">
+              <input type="checkbox" name="tiposDoacao" value="Vestuário">
+              <span>Vestuário</span>
+            </label>
+            <label class="doacao-opcao">
+              <input type="checkbox" name="tiposDoacao" value="Saúde">
+              <span>Saúde</span>
+            </label>
+            <label class="doacao-opcao">
+              <input type="checkbox" name="tiposDoacao" value="Higiene">
+              <span>Higiene</span>
+            </label>
+            <label class="doacao-opcao">
+              <input type="checkbox" name="tiposDoacao" value="Material Escolar">
+              <span>Material Escolar</span>
+            </label>
+            <label class="doacao-opcao">
+              <input type="checkbox" name="tiposDoacao" value="Ração">
+              <span>Ração</span>
+            </label>
+            <label class="doacao-opcao">
+              <input type="checkbox" name="tiposDoacao" value="Roupa de cama/banho">
+              <span>Roupa de cama/banho</span>
+            </label>
+            <label class="doacao-opcao">
+              <input type="checkbox" name="tiposDoacao" value="Outros">
+              <span>Outros</span>
+            </label>
+          </div>
+        </fieldset>
 
         <!-- TIPO DE CONTA -->
         <div class="tipo-conta">

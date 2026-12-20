@@ -1,16 +1,39 @@
 
 const formCadastro = document.getElementById("formCadastro");
 
+document.querySelectorAll("[data-toggle-password]").forEach(botao => {
+    const campoSenha = document.getElementById(botao.dataset.togglePassword);
+
+    if (!campoSenha) {
+        return;
+    }
+
+    botao.addEventListener("click", function () {
+        const senhaVisivel = campoSenha.type === "password";
+        campoSenha.type = senhaVisivel ? "text" : "password";
+        botao.setAttribute("aria-pressed", String(senhaVisivel));
+        botao.setAttribute(
+            "aria-label",
+            senhaVisivel ? botao.dataset.labelHide : botao.dataset.labelShow
+        );
+    });
+});
+
 if (formCadastro) {
     formCadastro.addEventListener("submit", function (event) {
         event.preventDefault();
 
+        const tipoPessoa = document.querySelector('input[name="tipoPessoa"]:checked');
         const nome = document.getElementById("nome").value.trim();
         const email = document.getElementById("email").value.trim().toLowerCase();
         const telefone = document.getElementById("telefone").value.trim();
         const endereco = document.getElementById("endereco").value.trim();
         const senha = document.getElementById("senha").value;
         const confirmarSenha = document.getElementById("confirmarSenha").value;
+        const tiposDoacao = Array.from(
+            document.querySelectorAll('input[name="tiposDoacao"]:checked'),
+            checkbox => checkbox.value
+        );
         const tipoConta = document.querySelector('input[name="tipoConta"]:checked');
 
         const mensagem = document.getElementById("mensagemErro");
@@ -19,8 +42,13 @@ if (formCadastro) {
         mensagem.style.color = "red";
 
         // Verificar campos
-        if (!nome || !email || !telefone || !endereco || !senha || !confirmarSenha || !tipoConta) {
+        if (!tipoPessoa || !nome || !email || !telefone || !endereco || !senha || !confirmarSenha || !tipoConta) {
             mensagem.textContent = "Preencha todos os campos!";
+            return;
+        }
+
+        if (tiposDoacao.length === 0) {
+            mensagem.textContent = "Selecione ao menos um tipo de doação!";
             return;
         }
 
@@ -50,11 +78,13 @@ if (formCadastro) {
         // Criar novo usuário
         const novoUsuario = {
             id: Date.now(),
+            tipoPessoa: tipoPessoa.value,
             nome: nome,
             email: email,
             telefone: telefone,
             endereco: endereco,
             senha: senha,
+            tiposDoacao: tiposDoacao,
             tipoConta: tipoConta.value,
             dataCadastro: new Date().toLocaleDateString("pt-BR")
         };
@@ -67,10 +97,12 @@ if (formCadastro) {
         // Criar sessão sem armazenar a senha
         const sessao = {
             id: novoUsuario.id,
+            tipoPessoa: novoUsuario.tipoPessoa,
             nome: novoUsuario.nome,
             email: novoUsuario.email,
             telefone: novoUsuario.telefone,
             endereco: novoUsuario.endereco,
+            tiposDoacao: novoUsuario.tiposDoacao,
             tipoConta: novoUsuario.tipoConta
         };
 

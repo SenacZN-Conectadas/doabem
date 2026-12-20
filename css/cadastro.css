@@ -129,6 +129,137 @@
     color: #999;
 }
 
+.senha-cadastro-container {
+    display: flex;
+    align-items: center;
+    border: 1.5px solid #d5d9d3;
+    border-radius: 12px;
+    background: #fff;
+    transition: 0.3s;
+}
+
+.senha-cadastro-container:focus-within {
+    border-color: #185B35;
+    box-shadow: 0 0 0 3px rgba(24, 91, 53, 0.10);
+}
+
+.campo-cadastro .senha-cadastro-container input {
+    min-width: 0;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.campo-cadastro .senha-cadastro-container input:focus {
+    border: 0;
+    box-shadow: none;
+}
+
+.senha-cadastro-container button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 14px;
+    border: 0;
+    background: transparent;
+    color: #185B35;
+    cursor: pointer;
+}
+
+.senha-cadastro-container .icone-senha {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.senha-cadastro-container .icone-olho-aberto {
+    display: none;
+}
+
+.senha-cadastro-container button[aria-pressed="true"] .icone-olho-aberto {
+    display: block;
+}
+
+.senha-cadastro-container button[aria-pressed="true"] .icone-olho-fechado {
+    display: none;
+}
+
+/* TIPO DE PESSOA */
+.tipo-pessoa {
+    min-width: 0;
+    margin: 0 0 20px;
+    padding: 0;
+    border: 0;
+}
+
+.tipo-pessoa legend {
+    margin-bottom: 15px;
+    color: #185B35;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.tipo-pessoa .tipo-card:has(input:checked) {
+    background: #DDECCF;
+    border-color: #A9CFA0;
+}
+
+/* TIPO DE DOAÇÃO */
+.tipo-doacao {
+    min-width: 0;
+    margin: 25px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.tipo-doacao legend {
+    margin-bottom: 15px;
+    color: #185B35;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.doacao-opcoes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.doacao-opcao {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    padding: 12px;
+    border: 1.5px solid #d5d9d3;
+    border-radius: 12px;
+    color: #185B35;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.doacao-opcao:has(input:checked) {
+    background: #DDECCF;
+    border-color: #A9CFA0;
+}
+
+.doacao-opcao input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #185B35;
+    flex-shrink: 0;
+}
+
+.doacao-opcao span {
+    font-size: 14px;
+}
+
 /* TIPO DE CONTA */
 .tipo-conta {
     margin-top: 25px;
@@ -298,6 +429,10 @@
     }
 
     .tipo-opcoes {
+        grid-template-columns: 1fr;
+    }
+
+    .doacao-opcoes {
         grid-template-columns: 1fr;
     }
 

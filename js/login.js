@@ -1,7 +1,39 @@
 
+const usuarioLogado = JSON.parse(localStorage.getItem("usuarioLogado") || "null");
+const parametrosUrl = new URLSearchParams(window.location.search);
+const acaoDoacao = parametrosUrl.get("acao") === "doar";
+const instituicaoId = acaoDoacao ? parametrosUrl.get("instituicao") : null;
+
+function obterParametrosDoacao() {
+    if (!acaoDoacao) {
+        return "";
+    }
+
+    const parametros = new URLSearchParams({ acao: "doar" });
+    if (instituicaoId) {
+        parametros.set("instituicao", instituicaoId);
+    }
+    return `?${parametros.toString()}`;
+}
+
+if (usuarioLogado && usuarioLogado.id) {
+    let destino = "../index.html";
+
+    if (usuarioLogado.perfil === "admin" || usuarioLogado.tipoConta === "admin") {
+        destino = "dashboard.html";
+    } else if (["doador", "beneficiario"].includes(usuarioLogado.tipoConta)) {
+        const parametrosDashboard = acaoDoacao && usuarioLogado.tipoConta === "doador"
+            ? obterParametrosDoacao()
+            : "";
+        destino = `dashboard_usuario.html${parametrosDashboard}`;
+    }
+
+    window.location.replace(destino);
+}
+
 const formLogin = document.getElementById("formLogin");
 
-if (formLogin) {
+if (formLogin && !(usuarioLogado && usuarioLogado.id)) {
     formLogin.addEventListener("submit", function (event) {
         event.preventDefault();
 
@@ -35,14 +67,18 @@ if (formLogin) {
             return;
         }
 
+        const ehAdministrador = usuario.perfil === "admin" || usuario.tipoConta === "admin";
         // Criar sessão sem incluir a senha
         const sessao = {
             id: usuario.id,
+            tipoPessoa: usuario.tipoPessoa,
             nome: usuario.nome,
             email: usuario.email,
             telefone: usuario.telefone,
             endereco: usuario.endereco,
-            tipoConta: usuario.tipoConta
+            tiposDoacao: usuario.tiposDoacao || [],
+            tipoConta: usuario.tipoConta,
+            perfil: usuario.perfil || usuario.tipoConta
         };
 
         // Salvar usuário conectado
@@ -52,7 +88,16 @@ if (formLogin) {
         mensagem.textContent = "Login realizado com sucesso!";
 
         setTimeout(function () {
-            window.location.href = "../index.html";
+            if (ehAdministrador) {
+                window.location.href = "dashboard.html";
+            } else if (["doador", "beneficiario"].includes(usuario.tipoConta)) {
+                const parametrosDashboard = acaoDoacao && usuario.tipoConta === "doador"
+                    ? obterParametrosDoacao()
+                    : "";
+                window.location.href = `dashboard_usuario.html${parametrosDashboard}`;
+            } else {
+                window.location.href = "../index.html";
+            }
         }, 1000);
     });
 }
@@ -63,12 +108,12 @@ const campoSenha = document.getElementById("senha");
 
 if (mostrarSenha && campoSenha) {
     mostrarSenha.addEventListener("click", function () {
-        if (campoSenha.type === "password") {
-            campoSenha.type = "text";
-            mostrarSenha.textContent = "Ocultar";
-        } else {
-            campoSenha.type = "password";
-            mostrarSenha.textContent = "Mostrar";
-        }
+        const senhaVisivel = campoSenha.type === "password";
+        campoSenha.type = senhaVisivel ? "text" : "password";
+        mostrarSenha.setAttribute("aria-pressed", String(senhaVisivel));
+        mostrarSenha.setAttribute(
+            "aria-label",
+            senhaVisivel ? "Ocultar senha" : "Mostrar senha"
+        );
     });
 }

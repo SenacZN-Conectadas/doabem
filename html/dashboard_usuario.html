@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Dashboard - Doa Bem</title>
+  <link rel="stylesheet" href="../css/estilo_index.css" />
+  <link rel="stylesheet" href="../css/dashboard_usuario.css" />
+  <script src="../js/auth.js" defer></script>
+  <script src="../js/instituicoes.js" defer></script>
+  <script src="../js/dashboard_usuario.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="../index.html" aria-label="Doa Bem - início">
+      <img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+      <span>Doa Bem</span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+      ☰
+    </button>
+    <nav id="mainNav">
+      <a href="../index.html">Início</a>
+      <a href="campanhas.html">Campanhas</a>
+      <a href="fale-conosco.html">Fale Conosco</a>
+      <a href="sobre_nos.html">Sobre Nós</a>
+      <a href="dashboard.html" id="dashboardNav" class="hidden">Dashboard</a>
+      <span id="navUser" class="nav-user"></span>
+      <a href="login.html" class="btn btn-outline btn-small" id="loginNav">Entrar</a>
+      <button class="btn btn-primary btn-small hidden" id="logoutNav">Sair</button>
+    </nav>
+  </header>
+
+  <main class="dashboard-usuario-container">
+    <section id="painelDoador" class="dashboard-secao hidden">
+      <header class="dashboard-usuario-topo">
+        <span class="dashboard-usuario-etiqueta">ÁREA DO DOADOR</span>
+        <h1>Meu dashboard</h1>
+        <p>Registre suas doações e acompanhe para quem você contribuiu.</p>
+      </header>
+
+      <section id="secaoRegistrarDoacao" class="dashboard-usuario-card">
+        <h2>Registrar uma doação</h2>
+        <p>Escolha um beneficiário. As instituições também têm contas de beneficiário pessoa jurídica e podem confirmar o recebimento.</p>
+
+        <p id="avisoSemDestinatarios" class="dashboard-aviso hidden" role="status">
+          Ainda não há beneficiários disponíveis para receber doações.
+        </p>
+
+        <form id="formDoacao" class="form-doacao">
+          <label>
+            <span>Destinatário</span>
+            <select id="beneficiarioDestino" required>
+              <option value="">Selecione um destinatário</option>
+            </select>
+          </label>
+
+          <label>
+            <span>Tipo de doação</span>
+            <select id="tipoDoacao" required>
+              <option value="">Selecione o tipo de doação</option>
+            </select>
+          </label>
+
+          <label class="form-doacao-detalhes">
+            <span>Descrição ou quantidade</span>
+            <input
+              id="detalhesDoacao"
+              type="text"
+              maxlength="160"
+              placeholder="Ex.: uma cesta básica com alimentos"
+              required />
+          </label>
+
+          <p id="mensagemDoacao" class="dashboard-mensagem" role="status"></p>
+          <button id="registrarDoacao" class="dashboard-botao" type="submit">
+            Registrar doação
+          </button>
+        </form>
+      </section>
+
+      <section class="dashboard-usuario-card">
+        <div class="dashboard-usuario-card-topo">
+          <div>
+            <h2>Minhas doações</h2>
+            <p>O destinatário confirma o recebimento no próprio dashboard, inclusive as instituições cadastradas como pessoas jurídicas.</p>
+          </div>
+          <span class="dashboard-contador"><span id="totalDoacoesDoador">0</span> doações</span>
+        </div>
+        <div class="dashboard-tabela-wrapper">
+          <table class="dashboard-usuario-tabela" aria-label="Histórico de doações do doador">
+            <thead>
+              <tr>
+                <th scope="col">Destinatário</th>
+                <th scope="col">E-mail / contato</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Descrição</th>
+                <th scope="col">Data</th>
+                <th scope="col">Situação</th>
+              </tr>
+            </thead>
+            <tbody id="doacoesDoadorTabela"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <section id="painelBeneficiario" class="dashboard-secao hidden">
+      <header class="dashboard-usuario-topo">
+        <span class="dashboard-usuario-etiqueta">ÁREA DO BENEFICIÁRIO</span>
+        <h1>Meu dashboard</h1>
+        <p>Acompanhe as doações destinadas a você e confirme quando recebê-las.</p>
+      </header>
+
+      <section class="dashboard-usuario-card">
+        <div class="dashboard-usuario-card-topo">
+          <div>
+            <h2>Aguardando confirmação</h2>
+            <p>Confirme somente as doações que já recebeu.</p>
+          </div>
+          <span class="dashboard-contador"><span id="totalDoacoesPendentes">0</span> pendentes</span>
+        </div>
+        <div class="dashboard-tabela-wrapper">
+          <table class="dashboard-usuario-tabela" aria-label="Doações aguardando confirmação">
+            <thead>
+              <tr>
+                <th scope="col">Doador</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Descrição</th>
+                <th scope="col">Data</th>
+                <th scope="col">Ação</th>
+              </tr>
+            </thead>
+            <tbody id="doacoesPendentesTabela"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="dashboard-usuario-card">
+        <div class="dashboard-usuario-card-topo">
+          <div>
+            <h2>Doações recebidas</h2>
+            <p>Histórico das doações que você confirmou.</p>
+          </div>
+          <span class="dashboard-contador"><span id="totalDoacoesRecebidas">0</span> recebidas</span>
+        </div>
+        <div class="dashboard-tabela-wrapper">
+          <table class="dashboard-usuario-tabela" aria-label="Histórico de doações recebidas">
+            <thead>
+              <tr>
+                <th scope="col">Doador</th>
+                <th scope="col">E-mail</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Descrição</th>
+                <th scope="col">Data do recebimento</th>
+              </tr>
+            </thead>
+            <tbody id="doacoesRecebidasTabela"></tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="Doa Bem - início">
+        <img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+        <span>Doa Bem</span>
+      </a>
+      <strong>Doa Bem</strong>
+      <p>Tecnologia que conecta pessoas. Solidariedade que transforma vidas.</p>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Doa Bem</span><span>Feito com ♡ e tecnologia.</span>
+    </div>
+  </footer>
+</body>
+
+</html>

@@ -1,0 +1,238 @@
+.dashboard-usuario-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 48px 24px 72px;
+}
+
+.dashboard-usuario-topo {
+    margin-bottom: 28px;
+}
+
+.dashboard-usuario-etiqueta {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: var(--green-pastel);
+    color: var(--green-dark);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .8px;
+}
+
+.dashboard-usuario-topo h1 {
+    margin: 12px 0 4px;
+    color: var(--green-dark);
+    font-family: "Playfair Display", serif;
+    font-size: clamp(32px, 4vw, 44px);
+}
+
+.dashboard-usuario-topo p,
+.dashboard-usuario-card-topo p,
+.dashboard-usuario-card > p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.dashboard-secao {
+    display: grid;
+    gap: 22px;
+}
+
+.dashboard-usuario-card {
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.dashboard-usuario-card h2 {
+    margin: 0 0 5px;
+    color: var(--green-dark);
+    font-family: "Playfair Display", serif;
+    font-size: 23px;
+}
+
+.dashboard-usuario-card-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.dashboard-contador {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border-radius: 20px;
+    background: var(--green-pastel);
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.form-doacao {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.form-doacao label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--green-dark);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-doacao input,
+.form-doacao select {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #d5d9d3;
+    border-radius: 10px;
+    background: #fff;
+    color: #333;
+    font: inherit;
+    font-weight: 400;
+}
+
+.form-doacao input:focus,
+.form-doacao select:focus {
+    outline: 2px solid rgba(24, 91, 53, .2);
+    border-color: var(--green-dark);
+}
+
+.form-doacao-detalhes {
+    grid-column: 1 / -1;
+}
+
+.dashboard-mensagem {
+    align-self: center;
+    min-height: 20px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.dashboard-botao,
+.dashboard-confirmar {
+    justify-self: start;
+    min-height: 42px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 9px;
+    background: var(--green-dark);
+    color: var(--white);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.dashboard-botao:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.dashboard-confirmar {
+    min-height: 36px;
+    padding: 0 12px;
+    white-space: nowrap;
+}
+
+.dashboard-aviso {
+    margin-top: 14px !important;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #fff7e2;
+    color: #6b510b !important;
+}
+
+.dashboard-tabela-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.dashboard-usuario-tabela {
+    width: 100%;
+    min-width: 780px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.dashboard-usuario-tabela th,
+.dashboard-usuario-tabela td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #e8eee5;
+    vertical-align: top;
+    font-size: 13px;
+}
+
+.dashboard-usuario-tabela th {
+    background: #f5f8f2;
+    color: var(--green-dark);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dashboard-usuario-tabela td {
+    color: #46534a;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-usuario-tabela tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.dashboard-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dashboard-status-pendente {
+    background: #fff1d2;
+    color: #72500c;
+}
+
+.dashboard-status-recebida {
+    background: var(--green-pastel);
+    color: var(--green-dark);
+}
+
+.dashboard-status-registrada {
+    background: #e8efff;
+    color: #334d82;
+}
+
+@media (max-width: 650px) {
+    .dashboard-usuario-container {
+        padding: 32px 15px 48px;
+    }
+
+    .dashboard-usuario-card {
+        padding: 18px 15px;
+    }
+
+    .form-doacao {
+        grid-template-columns: 1fr;
+    }
+
+    .form-doacao-detalhes {
+        grid-column: auto;
+    }
+
+    .dashboard-usuario-card-topo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
