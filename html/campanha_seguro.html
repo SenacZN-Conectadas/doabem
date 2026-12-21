@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Doa Bem — Teto Seguro Emergencial</title>
+  <link rel="stylesheet" href="../css/estilo_index.css" />
+  <script src="../js/script_index.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/campanha_seguro.css" />
+  <script src="../js/campanha_seguro.js" defer></script>
+</head>
+
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <header class="topbar">
+    <a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+      <img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+      <span>Doa Bem</span>
+    </a>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+      ☰
+    </button>
+
+    <nav id="mainNav">
+      <a href="../index.html">Início</a>
+      <a href="campanhas.html">Campanhas</a>
+      <a href="como_funciona.html">Como funciona</a>
+      <a href="sobre_nos.html">Sobre Nós</a>
+      <span id="navUser" class="nav-user"></span>
+      <a href="cadastro.html" class="btn btn-outline btn-small" id="loginNav">
+        Cadastrar
+      </a>
+      <button class="btn btn-primary btn-small hidden" id="logoutNav">
+        Sair
+      </button>
+    </nav>
+  </header>
+
+  <main id="app">
+    <section class="camp-teto-wrapper">
+      <div class="camp-teto-hero">
+        <span class="camp-teto-badge">Resposta Rápida • Áreas de Risco</span>
+        <h1>Teto Seguro Emergencial</h1>
+        <p>
+          A campanha <strong>Teto Seguro Emergencial</strong> do <strong>Doa Bem</strong> mobiliza
+          lonas, colchões, cobertores e auxílio imediato para famílias afetadas por chuvas fortes,
+          deslizamentos ou incêndios em <strong>áreas de risco</strong> de Natal/RN.
+        </p>
+      </div>
+
+      <div class="camp-teto-filtros" role="group" aria-label="Filtrar frentes de emergência">
+        <button type="button" class="camp-filtro-btn is-active" data-filtro="todas">Todas (3)</button>
+        <button type="button" class="camp-filtro-btn" data-filtro="lonas">Lonas e cobertura</button>
+        <button type="button" class="camp-filtro-btn" data-filtro="abrigo">Colchões e abrigo</button>
+        <button type="button" class="camp-filtro-btn" data-filtro="favoritas">Salvas</button>
+      </div>
+
+      <div class="camp-teto-info">
+        <article class="camp-teto-box">
+          <h2>Quando a campanha atua?</h2>
+          <p>
+            Em ocorrências imediatas após temporais, alagamentos ou incêndios que deixam moradias
+            expostas ou famílias desalojadas em encostas e zonas vulneráveis.
+          </p>
+        </article>
+
+        <article class="camp-teto-box">
+          <h2>O que priorizar agora</h2>
+          <ul>
+            <li>Lonas plásticas reforçadas, cordas e sacos de contenção</li>
+            <li>Colchões de solteiro/casal embalados, lençóis e cobertores</li>
+            <li>Cobertores térmicos e kits de abrigamento temporário</li>
+            <li>Água potável e apoio logístico de entrega</li>
+          </ul>
+        </article>
+
+        <article class="camp-teto-box">
+          <h2>Local e encaminhamento</h2>
+          <p>
+            Foco em <strong>áreas de risco</strong>. Escolha uma frente abaixo, salve suas favoritas e
+            clique em <strong>Conhecer instituição</strong> para acompanhar o status.
+          </p>
+        </article>
+      </div>
+
+      <div class="camp-teto-sec-title">
+        <h2>Frentes de apoio em Teto Seguro Emergencial</h2>
+        <p>Organizações e canais de resposta humanitária para Natal / RN</p>
+      </div>
+
+      <div class="camp-teto-grid">
+        <!-- 1. Defesa Civil Municipal – Natal -->
+        <article class="camp-teto-card" data-inst-id="defesa-civil-natal" data-tipo="lonas,abrigo">
+          <div>
+            <img
+              class="camp-teto-img"
+              src="https://itanhaemnoticias.com.br/wp-content/uploads/2025/01/Defesa-Civil-Peruibe3.jpeg"
+              alt="Equipe de defesa civil atuando em resposta a chuvas e áreas de risco"
+              referrerpolicy="no-referrer"
+            />
+            <div class="camp-teto-card-top">
+              <span class="camp-teto-card-tag">Áreas de risco • Natal/RN</span>
+              <button type="button" class="camp-fav-btn" data-fav-id="defesa-civil-natal" aria-pressed="false">
+                ♡ Salvar
+              </button>
+            </div>
+            <h3>Defesa Civil Municipal – Natal</h3>
+            <p>
+              Coordenação técnica de vistorias, interdição preventiva e triagem de ocorrências em
+              encostas, encanamentos e pontos de alagamento, orientando onde lonas e acolhimento são
+              mais urgentes.
+            </p>
+            <div class="camp-teto-meta">
+              <strong>Local:</strong> Áreas de risco (Natal / RN)<br />
+              <strong>Prioridade:</strong> Lonas, vistorias e resposta imediata
+            </div>
+          </div>
+          <button
+            type="button"
+            class="camp-teto-btn"
+            data-conhecer="defesa-civil-natal"
+            data-nome="Defesa Civil Municipal – Natal"
+            data-resumo="Coordenação de resposta a chuvas, incêndios e vistorias em áreas de risco em Natal/RN."
+          >
+            Conhecer instituição
+          </button>
+        </article>
+
+        <!-- 2. Coletivo Abrigo Potiguar -->
+        <article class="camp-teto-card" data-inst-id="abrigo-potiguar" data-tipo="abrigo">
+          <div>
+            <img
+              class="camp-teto-img"
+              src="https://jundiai.sp.gov.br/noticias/wp-content/uploads/sites/32/2020/07/abrigo_emergencial_complexo_esportivo-14-1280x854.jpg"
+              alt="Colchões e estrutura de abrigo temporário para famílias desalojadas"
+              referrerpolicy="no-referrer"
+            />
+            <div class="camp-teto-card-top">
+              <span class="camp-teto-card-tag">Áreas de risco • Natal/RN</span>
+              <span class="camp-status-aviso">Em construção !</span>
+              <button type="button" class="camp-fav-btn" data-fav-id="abrigo-potiguar" aria-pressed="false">
+                ♡ Salvar
+              </button>
+            </div>
+            <h3>Coletivo Abrigo Potiguar</h3>
+            <p>
+              Rede solidária voltada ao acolhimento provisório de famílias desalojadas após incêndios ou
+              enchentes, organizando colchões, roupa de cama e apoio comunitário.
+            </p>
+            <div class="camp-teto-meta">
+              <strong>Local:</strong> Áreas de risco (Natal / RN)<br />
+              <strong>Prioridade:</strong> Colchões, cobertores e acolhimento
+            </div>
+          </div>
+          <button
+            type="button"
+            class="camp-teto-btn"
+            data-conhecer="abrigo-potiguar"
+            data-nome="Coletivo Abrigo Potiguar"
+            data-resumo="Iniciativa de apoio a abrigos temporários e colchões para famílias atingidas."
+          >
+            Conhecer instituição
+          </button>
+        </article>
+
+        <!-- 3. Mutirão Lona Viva RN -->
+        <article class="camp-teto-card" data-inst-id="mutirao-lona-viva-rn" data-tipo="lonas,abrigo">
+          <div>
+            <img
+              class="camp-teto-img"
+              src="https://noticias.sc.gov.br/wp-content/uploads/2026/09/WhatsApp-Image-2026-09-22-at-16.52.18-1.jpeg"
+              alt="Entrega de kits de assistência emergencial para famílias atingidas"
+              referrerpolicy="no-referrer"
+            />
+            <div class="camp-teto-card-top">
+              <span class="camp-teto-card-tag">Áreas de risco • Natal/RN</span>
+              <span class="camp-status-aviso">Em construção !</span>
+              <button type="button" class="camp-fav-btn" data-fav-id="mutirao-lona-viva-rn" aria-pressed="false">
+                ♡ Salvar
+              </button>
+            </div>
+            <h3>Mutirão Lona Viva RN</h3>
+            <p>
+              Frente de mobilização rápida para cobertura provisória de telhados danificados, entrega
+              de lonas e articulação de auxílio emergencial pós-sinistro.
+            </p>
+            <div class="camp-teto-meta">
+              <strong>Local:</strong> Áreas de risco (Natal / RN)<br />
+              <strong>Prioridade:</strong> Lonas, amarração e auxílio imediato
+            </div>
+          </div>
+          <button
+            type="button"
+            class="camp-teto-btn"
+            data-conhecer="mutirao-lona-viva-rn"
+            data-nome="Mutirão Lona Viva RN"
+            data-resumo="Mobilização para cobertura emergencial com lonas e auxílio pós-chuva ou incêndio."
+          >
+            Conhecer instituição
+          </button>
+        </article>
+      </div>
+
+      <div class="camp-teto-cta">
+        <h2>Quer ajudar de outra forma?</h2>
+        <p>
+          Volte ao painel de campanhas do Doa Bem para conferir iniciativas de alimentação, higiene,
+          roupas, educação e proteção animal.
+        </p>
+        <a
+          href="campanhas.html"
+          class="camp-teto-btn"
+          data-destino-campanhas="campanhas.html"
+        >
+          Ver todas as campanhas
+        </a>
+      </div>
+    </section>
+
+    <div
+      class="camp-modal-backdrop"
+      id="campModalBackdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="campModalTitulo"
+    >
+      <div class="camp-modal">
+        <h3 id="campModalTitulo">Instituição</h3>
+        <p id="campModalResumo"></p>
+        <div class="camp-modal-aviso">
+          Em construção ! A página desta instituição ainda está sendo finalizada pela equipe.
+        </div>
+        <button type="button" class="camp-teto-btn" id="campModalFechar">Fechar</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+        <img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+        <span>Doa Bem</span>
+      </a>
+      <strong>Doa Bem</strong>
+      <p>
+        Tecnologia que conecta pessoas. Solidariedade que transforma vidas.
+      </p>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Doa Bem</span><span>Feito com ♡ e tecnologia.</span>
+    </div>
+  </footer>
+</body>
+</html>

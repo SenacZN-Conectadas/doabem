@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const STORAGE_KEY = "doabem_fav_higiene_rn";
+  const ROTA_TODAS_CAMPANHAS = "campanhas.html"; // Troque para "../campanhas.html" se campanhas.html estiver na raiz
+
   const filtroButtons = document.querySelectorAll("[data-filtro]");
   const cards = document.querySelectorAll(".camp-higiene-card");
   const favButtons = document.querySelectorAll("[data-fav-id]");
@@ -178,15 +180,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  const ROTA_TODAS_CAMPANHAS = "../campanhas.html"; // Troque para "campanhas.html" se estiver na mesma pasta
-
   document.addEventListener(
     "click",
     (e) => {
       const link = e.target.closest(".camp-higiene-cta a, [data-destino-campanhas]");
       if (!link) return;
 
-      const destino = link.dataset.destinoCampanhas || ROTA_TODAS_CAMPANHAS || link.getAttribute("href");
+      const destino = link.getAttribute("href") || link.dataset.destinoCampanhas || ROTA_TODAS_CAMPANHAS;
       if (!destino) return;
 
       e.preventDefault();
@@ -199,6 +199,4 @@ document.addEventListener("DOMContentLoaded", () => {
 
   sincronizarFavoritosUI();
   aplicarFiltro("todas");
-
-  const ROTA_TODAS_CAMPANHAS = "../campanhas.html";
 });
