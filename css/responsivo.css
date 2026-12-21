@@ -1,0 +1,165 @@
+/* Regras compartilhadas para manter todas as páginas utilizáveis em telas pequenas. */
+html,
+body {
+  max-width: 100%;
+}
+
+body {
+  overflow-x: clip;
+}
+
+main,
+section,
+article,
+form,
+fieldset {
+  min-width: 0;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+}
+
+input,
+select,
+textarea,
+button {
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .inst-container {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .inst-hero {
+    padding: 1.5rem 1.25rem 12rem;
+    background-position: center bottom 1rem;
+    background-size: 190px auto;
+  }
+
+  .inst-hero h1 {
+    font-size: clamp(1.75rem, 7vw, 2.25rem);
+    overflow-wrap: anywhere;
+  }
+
+  .inst-hero p {
+    font-size: 1rem;
+  }
+
+  .inst-actions,
+  .campaign-buttons {
+    width: 100%;
+  }
+
+  .inst-actions > a,
+  .campaign-buttons > a {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+
+  .campaign-banner {
+    padding: 1.5rem;
+  }
+
+  .doabem-campanhas {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .camp-cabecalho {
+    align-items: stretch;
+  }
+
+  .camp-busca {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .camp-modal-corpo {
+    padding: 1.25rem 1rem 1.5rem;
+  }
+
+  .dashboard-container,
+  .dashboard-usuario-container {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .inst-container {
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
+  }
+
+  .inst-hero {
+    padding: 1.25rem 1rem 11rem;
+    background-size: 170px auto;
+  }
+
+  .inst-stats,
+  .pillars-grid,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pillar-card,
+  .contact-box,
+  .stat-card {
+    min-width: 0;
+    padding: 1.25rem;
+  }
+
+  .section-title {
+    font-size: 1.55rem;
+    overflow-wrap: anywhere;
+  }
+
+  .copy-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .copy-row button,
+  .btn-light {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .dashboard-usuario-tabela,
+  .dashboard-tabela {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .brand {
+    gap: 5px;
+    font-size: 17px;
+  }
+
+  .brand img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .inst-container,
+  .doabem-campanhas {
+    padding-right: 0.625rem;
+    padding-left: 0.625rem;
+  }
+}
+
+@media (pointer: coarse) and (max-width: 768px) {
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  .btn {
+    min-height: 44px;
+  }
+}

@@ -149,3 +149,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   sincronizarFavoritosUI();
 });
+const btnCampanhas = document.querySelector('.camp-pets-cta a[href$="campanhas.html"]');
+  if (btnCampanhas) {
+    btnCampanhas.addEventListener(
+      "click",
+      (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.location.href = "campanhas.html";
+      },
+      true
+    );
+  }
