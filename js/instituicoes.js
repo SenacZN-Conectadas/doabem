@@ -125,6 +125,7 @@
 
     const chaveUsuarios = "usuariosDoaBem";
     const chaveCredenciais = "credenciaisInstituicoesDoaBem";
+    const senhaPadraoInstituicoes = "123456789";
     const usuarios = JSON.parse(localStorage.getItem(chaveUsuarios) || "[]");
     const credenciais = JSON.parse(localStorage.getItem(chaveCredenciais) || "[]");
     const caracteresSenha = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%&*";
@@ -186,7 +187,13 @@
         const emailLogin = emailPreferido && !emailEmUso(emailPreferido, usuario)
             ? emailPreferido
             : gerarEmailInterno(instituicao);
-        const senhaTemporaria = usuario.senha ? null : gerarSenhaTemporaria();
+        const ehInstituicaoDoProjeto = idsDoProjeto.has(instituicao.id);
+        const senhaTemporaria = !ehInstituicaoDoProjeto && !usuario.senha
+            ? gerarSenhaTemporaria()
+            : null;
+        const senhaLogin = ehInstituicaoDoProjeto
+            ? senhaPadraoInstituicoes
+            : usuario.senha || senhaTemporaria;
 
         Object.assign(usuario, {
             id: usuario.id || `instituicao-${instituicao.id}`,
@@ -194,7 +201,7 @@
             nome: instituicao.nome,
             email: emailLogin,
             contatoEmail: emailContato || usuario.contatoEmail || "",
-            senha: usuario.senha || senhaTemporaria,
+            senha: senhaLogin,
             telefone: instituicao.contato?.telefone || usuario.telefone || "",
             endereco: instituicao.contato?.endereco || usuario.endereco || "",
             tipoPessoa: "juridico",
@@ -209,7 +216,19 @@
         });
         usuariosAtualizados = true;
 
-        if (senhaTemporaria) {
+        if (ehInstituicaoDoProjeto) {
+            const credencialExistente = credenciais.find(
+                item => item.instituicaoId === instituicao.id
+            );
+            if (credencialExistente) {
+                Object.assign(credencialExistente, {
+                    nome: usuario.nome,
+                    email: usuario.email,
+                    contatoEmail: usuario.contatoEmail,
+                    senha: senhaPadraoInstituicoes
+                });
+            }
+        } else if (senhaTemporaria) {
             const credencial = {
                 instituicaoId: instituicao.id,
                 nome: instituicao.nome,
