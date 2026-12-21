@@ -1,5 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const STORAGE_KEY = "doabem_fav_higiene_rn";
+  const ROTA_TODAS_CAMPANHAS = "campanhas.html"; // Troque para "../campanhas.html" se campanhas.html estiver na raiz
+
   const filtroButtons = document.querySelectorAll("[data-filtro]");
   const cards = document.querySelectorAll(".camp-higiene-card");
   const favButtons = document.querySelectorAll("[data-fav-id]");
@@ -9,7 +11,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalResumo = document.getElementById("campModalResumo");
   const modalAviso = modalBackdrop ? modalBackdrop.querySelector(".camp-modal-aviso") : null;
   const modalFechar = document.getElementById("campModalFechar");
-  const toastEl = document.getElementById("toast");
 
   const ROTAS_INSTITUICOES = {
     // Quando a página da Cruz Vermelha estiver pronta, adicione aqui:
@@ -22,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ]);
 
   function mostrarAviso(mensagem) {
+    const toastEl = document.getElementById("toast");
     if (!toastEl) return;
     toastEl.textContent = mensagem;
     toastEl.classList.add("show");
@@ -131,20 +133,30 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    if (EM_CONSTRUCAO.has(id)) {
-      mostrarAviso("Em construção !");
+    const estaEmConstrucao = EM_CONSTRUCAO.has(id);
+    const mensagemAviso = estaEmConstrucao
+      ? "Em construção !"
+      : "Em construção ! — Esperando encaminhamento";
+
+    mostrarAviso(mensagemAviso);
+
+    if (!modalBackdrop || !modalTitulo || !modalResumo) {
+      alert(`${nome}: ${mensagemAviso}`);
+      return;
     }
 
-    if (!modalBackdrop || !modalTitulo || !modalResumo) return;
-    modalTitulo.textContent = EM_CONSTRUCAO.has(id) ? `${nome} — Em construção !` : nome;
+    modalTitulo.textContent = estaEmConstrucao
+      ? `${nome} — Em construção !`
+      : `${nome} — Esperando encaminhamento`;
     modalResumo.textContent = resumo || "";
     if (modalAviso) {
-      modalAviso.textContent = EM_CONSTRUCAO.has(id)
+      modalAviso.textContent = estaEmConstrucao
         ? "Em construção ! A página desta instituição ainda está sendo finalizada pela equipe."
-        : "Encaminhamento pendente: quando a página da instituição ficar pronta, adicione a rota em ROTAS_INSTITUICOES no JS.";
+        : "Em construção ! — Esperando encaminhamento: adicione a rota desta instituição em ROTAS_INSTITUICOES no JS.";
     }
     modalBackdrop.dataset.instAtual = id;
     modalBackdrop.classList.add("is-open");
+    modalBackdrop.style.display = "flex";
   }
 
   conhecerButtons.forEach((btn) => {
@@ -157,27 +169,33 @@ document.addEventListener("DOMContentLoaded", () => {
   if (modalFechar && modalBackdrop) {
     modalFechar.addEventListener("click", () => {
       modalBackdrop.classList.remove("is-open");
+      modalBackdrop.style.display = "none";
     });
 
     modalBackdrop.addEventListener("click", (e) => {
       if (e.target === modalBackdrop) {
         modalBackdrop.classList.remove("is-open");
+        modalBackdrop.style.display = "none";
       }
     });
   }
 
-  const btnCampanhas = document.querySelector('.camp-higiene-cta a[href$="campanhas.html"]');
-  if (btnCampanhas) {
-    btnCampanhas.addEventListener(
-      "click",
-      (e) => {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        window.location.href = "campanhas.html";
-      },
-      true
-    );
-  }
+  document.addEventListener(
+    "click",
+    (e) => {
+      const link = e.target.closest(".camp-higiene-cta a, [data-destino-campanhas]");
+      if (!link) return;
+
+      const destino = link.getAttribute("href") || link.dataset.destinoCampanhas || ROTA_TODAS_CAMPANHAS;
+      if (!destino) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+      window.location.assign(destino);
+    },
+    true
+  );
 
   sincronizarFavoritosUI();
   aplicarFiltro("todas");

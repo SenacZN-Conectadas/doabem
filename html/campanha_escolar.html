@@ -1,0 +1,317 @@
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Doa Bem</title>
+
+<link rel="stylesheet" href="../css/estilo_index.css" />
+
+<script src="../js/script_index.js" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link
+
+href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+
+rel="stylesheet" />
+
+</head>
+
+
+
+<body>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<header class="topbar">
+
+<a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+
+<img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+
+<span>Doa Bem</span>
+
+</a>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+
+☰
+
+</button>
+
+<nav id="mainNav">
+
+<a href="../index.html">Início</a>
+
+<a href="campanhas.html">Campanhas</a>
+
+<a href="como_funciona.html">Como funciona</a>
+
+<a href="sobre_nos.html">Sobre Nós</a>
+
+<span id="navUser" class="nav-user"></span>
+
+<a href="cadastro.html" class="btn btn-outline btn-small" id="loginNav">
+
+Cadastrar
+
+</a>
+
+<button class="btn btn-primary btn-small hidden" id="logoutNav">
+
+Sair
+
+</button>
+
+</nav>
+
+</header>
+
+
+
+<main id="app">
+
+<link rel="stylesheet" href="../css/campanha_escolar.css" />
+<script src="../js/campanha_escolar.js" defer></script>
+
+<section class="camp-escolar-wrapper">
+  <div class="camp-escolar-hero">
+    <span class="camp-escolar-badge">Campanha Solidária</span>
+    <h1>Mochila Cheia de Futuro</h1>
+    <p>
+      A campanha <strong>Mochila Cheia de Futuro</strong> do <strong>Doa Bem</strong> conecta
+      doadores a iniciativas de Natal/RN que arrecadam cadernos, estojos, livros e material
+      escolar completo para o ano letivo de crianças e jovens.
+    </p>
+  </div>
+
+  <div class="camp-escolar-filtros" role="group" aria-label="Filtrar instituições">
+    <button type="button" class="camp-filtro-btn is-active" data-filtro="todas">Todas (3)</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="kits">Kits / Cadernos</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="livros">Livros / Leitura</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="favoritas">Salvas</button>
+  </div>
+
+  <div class="camp-escolar-info">
+    <article class="camp-escolar-box">
+      <h2>O que é a campanha?</h2>
+      <p>
+        É uma mobilização para garantir que estudantes em situação de vulnerabilidade iniciem o
+        ano letivo equipados, reduzindo a evasão e apoiando o aprendizado em sala de aula.
+      </p>
+    </article>
+
+    <article class="camp-escolar-box">
+      <h2>O que você pode doar</h2>
+      <ul>
+        <li>Mochilas resistentes, estojos e lancheiras</li>
+        <li>Cadernos universitários, brochura, lápis, canetas e borracha</li>
+        <li>Lápis de cor, giz de cera, régua, apontador e cola</li>
+        <li>Livros didáticos, paradidáticos e literatura infantil</li>
+      </ul>
+    </article>
+
+    <article class="camp-escolar-box">
+      <h2>Como funciona</h2>
+      <p>
+        Escolha uma das instituições abaixo, clique em <strong>Conhecer instituição</strong> para
+        ver os detalhes e salve suas preferidas para consultar depois.
+      </p>
+    </article>
+  </div>
+
+  <div class="camp-escolar-sec-title">
+    <h2>Iniciativas de material escolar em Natal/RN</h2>
+    <p>Três frentes de apoio para montar o módulo Mochila Cheia de Futuro</p>
+  </div>
+
+  <div class="camp-escolar-grid">
+    <!-- Instituição 1: Projeto Educar RN -->
+    <article class="camp-escolar-card" data-inst-id="projeto-educar-rn" data-tipo="kits,livros">
+      <div>
+        <img
+          class="camp-escolar-img"
+          src="https://www.consed.org.br/storage/news/ikagc01l1dz0z79bu1ge5tcmgxj27y.png"
+          alt="Cadernos, estojos e materiais escolares reunidos para doação"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-escolar-card-top">
+          <span class="camp-escolar-card-tag">Natal / RN</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="projeto-educar-rn" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Projeto Educar RN</h3>
+        <p>
+          Iniciativa voltada à montagem de kits escolares completos para o ano letivo, reunindo
+          cadernos, estojos, lápis, canetas e mochilas para estudantes da rede pública.
+        </p>
+        <div class="camp-escolar-meta">
+          <strong>Atuação:</strong> Natal / Rio Grande do Norte<br />
+          <strong>Tipo de doação:</strong> Kits escolares, cadernos e estojos
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-escolar-btn"
+        data-conhecer="projeto-educar-rn"
+        data-nome="Projeto Educar RN"
+        data-resumo="Mobilização em Natal/RN para montar kits completos de ano letivo com cadernos, estojos e mochilas."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+
+    <!-- Instituição 2: Biblioteca Comunitária Potiguar -->
+    <article class="camp-escolar-card" data-inst-id="biblioteca-potiguar" data-tipo="livros">
+      <div>
+        <img
+          class="camp-escolar-img"
+          src="https://www.itausocial.org.br/wp-content/uploads/2025/02/Credito-Lab-midia-filmes-scaled.jpg"
+          alt="Livros infantis e escolares em estante de apoio à leitura"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-escolar-card-top">
+          <span class="camp-escolar-card-tag">Natal / RN</span>
+          <span class="camp-status-aviso">Em construção !</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="biblioteca-potiguar" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Biblioteca Comunitária Potiguar</h3>
+        <p>
+          Espaço de incentivo à leitura e reforço escolar que recebe livros infantis, dicionários e
+          obras paradidáticas para crianças e jovens de bairros periféricos.
+        </p>
+        <div class="camp-escolar-meta">
+          <strong>Atuação:</strong> Natal / Rio Grande do Norte<br />
+          <strong>Tipo de doação:</strong> Livros, gibis e materiais de leitura
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-escolar-btn"
+        data-conhecer="biblioteca-potiguar"
+        data-nome="Biblioteca Comunitária Potiguar"
+        data-resumo="Espaço comunitário de leitura e apoio escolar em Natal/RN."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+
+    <!-- Instituição 3: Mãos que Ensinam RN -->
+    <article class="camp-escolar-card" data-inst-id="maos-que-ensinam-rn" data-tipo="kits">
+      <div>
+        <img
+          class="camp-escolar-img"
+          src="https://www.amigosenff.org.br/wp-content/uploads/2024/10/campanhalivrosintantil.png"
+          alt="Materiais e livros para apoio estudantil em campanha solidária"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-escolar-card-top">
+          <span class="camp-escolar-card-tag">Natal / RN</span>
+          <span class="camp-status-aviso">Em construção !</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="maos-que-ensinam-rn" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Mãos que Ensinam RN</h3>
+        <p>
+          Coletivo de apoio educacional que organiza entregas sazonais de mochilas, réguas,
+          tintas, estojos e reforço de material básico antes das aulas.
+        </p>
+        <div class="camp-escolar-meta">
+          <strong>Atuação:</strong> Natal / Rio Grande do Norte<br />
+          <strong>Tipo de doação:</strong> Mochilas, papelaria e apoio escolar
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-escolar-btn"
+        data-conhecer="maos-que-ensinam-rn"
+        data-nome="Mãos que Ensinam RN"
+        data-resumo="Coletivo de apoio educacional no RN voltado a mochilas e itens de papelaria."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+  </div>
+
+  <div class="camp-escolar-cta">
+    <h2>Quer ajudar de outra forma?</h2>
+    <p>
+      Explore outras campanhas do Doa Bem ou cadastre-se na plataforma para acompanhar
+      iniciativas de alimentação, roupas, higiene e proteção animal.
+    </p>
+    <a href="campanhas.html" class="camp-escolar-btn">Ver todas as campanhas</a>
+  </div>
+</section>
+
+<div
+  class="camp-modal-backdrop"
+  id="campModalBackdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="campModalTitulo"
+>
+  <div class="camp-modal">
+    <h3 id="campModalTitulo">Instituição</h3>
+    <p id="campModalResumo"></p>
+    <div class="camp-modal-aviso">
+      Em construção ! A página desta instituição ainda está sendo finalizada pela equipe.
+    </div>
+    <button type="button" class="camp-escolar-btn" id="campModalFechar">Fechar</button>
+  </div>
+</div>
+
+
+<h1>Campanha Escolar</h1>
+
+
+
+
+
+</main>
+
+
+
+<footer class="footer">
+
+<div class="footer-brand">
+
+<a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+
+<img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+
+<span>Doa Bem</span>
+
+</a>
+
+<strong>Doa Bem</strong>
+
+<p>
+
+Tecnologia que conecta pessoas. Solidariedade que transforma vidas.
+
+</p>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>© 2026 Doa Bem</span><span>Feito com ♡ e tecnologia.</span>
+
+</div>
+
+</footer>
+
+</body>
+
+
+
+</html>
