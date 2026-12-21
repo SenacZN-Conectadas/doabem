@@ -168,3 +168,15 @@ document.addEventListener("DOMContentLoaded", () => {
   sincronizarFavoritosUI();
   aplicarFiltro("todas");
 });
+const btnCampanhas = document.querySelector('.camp-roupas-cta a[href$="campanhas.html"]');
+  if (btnCampanhas) {
+    btnCampanhas.addEventListener(
+      "click",
+      (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        window.location.href = "campanhas.html";
+      },
+      true
+    );
+  }

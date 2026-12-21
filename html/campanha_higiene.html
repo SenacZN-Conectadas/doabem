@@ -1,0 +1,318 @@
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Doa Bem</title>
+
+<link rel="stylesheet" href="../css/estilo_index.css" />
+
+<script src="../js/script_index.js" defer></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+<link
+
+href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+
+rel="stylesheet" />
+
+</head>
+
+
+
+<body>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<header class="topbar">
+
+<a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+
+<img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+
+<span>Doa Bem</span>
+
+</a>
+
+<button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+
+☰
+
+</button>
+
+<nav id="mainNav">
+
+<a href="../index.html">Início</a>
+
+<a href="campanhas.html">Campanhas</a>
+
+<a href="como_funciona.html">Como funciona</a>
+
+<a href="sobre_nos.html">Sobre Nós</a>
+
+<span id="navUser" class="nav-user"></span>
+
+<a href="cadastro.html" class="btn btn-outline btn-small" id="loginNav">
+
+Cadastrar
+
+</a>
+
+<button class="btn btn-primary btn-small hidden" id="logoutNav">
+
+Sair
+
+</button>
+
+</nav>
+
+</header>
+
+
+
+<main id="app">
+
+<link rel="stylesheet" href="../css/campanha_higiene.css" />
+<script src="../js/campanha_higiene.js" defer></script>
+
+<section class="camp-higiene-wrapper">
+  <div class="camp-higiene-hero">
+    <span class="camp-higiene-badge">Campanha Solidária</span>
+    <h1>Kit Higiene e Cuidado</h1>
+    <p>
+      A campanha <strong>Kit Higiene e Cuidado</strong> do <strong>Doa Bem</strong> conecta pessoas
+      dispostas a ajudar com instituições de Natal/RN que arrecadam e distribuem sabonetes, escovas,
+      itens de higiene pessoal e primeiros socorros para quem mais precisa.
+    </p>
+  </div>
+
+  <div class="camp-higiene-filtros" role="group" aria-label="Filtrar instituições">
+    <button type="button" class="camp-filtro-btn is-active" data-filtro="todas">Todas (3)</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="higiene">Higiene pessoal</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="socorros">Primeiros socorros</button>
+    <button type="button" class="camp-filtro-btn" data-filtro="favoritas">Salvas</button>
+  </div>
+
+  <div class="camp-higiene-info">
+    <article class="camp-higiene-box">
+      <h2>O que é a campanha?</h2>
+      <p>
+        É uma iniciativa contínua para montar e direcionar kits de cuidado diário e primeiros
+        socorros, garantindo dignidade, prevenção e saúde para famílias e pessoas em vulnerabilidade.
+      </p>
+    </article>
+
+    <article class="camp-higiene-box">
+      <h2>O que você pode doar</h2>
+      <ul>
+        <li>Sabonetes, shampoo, desodorante e papel higiênico</li>
+        <li>Escovas e creme dental, absorventes e lenços umedecidos</li>
+        <li>Álcool 70%, álcool em gel e luvas descartáveis</li>
+        <li>Gaze, atadura, esparadrapo, soro fisiológico e antisséptico</li>
+      </ul>
+    </article>
+
+    <article class="camp-higiene-box">
+      <h2>Como funciona</h2>
+      <p>
+        Escolha uma das instituições abaixo, clique em <strong>Conhecer instituição</strong> para
+        ver os detalhes e salve suas preferidas para consultar depois.
+      </p>
+    </article>
+  </div>
+
+  <div class="camp-higiene-sec-title">
+    <h2>Instituições parceiras em Higiene e Cuidado</h2>
+    <p>Conheça três organizações de Natal/RN que recebem esses itens</p>
+  </div>
+
+  <div class="camp-higiene-grid">
+    <!-- Instituição 1: Cruz Vermelha Brasileira – RN -->
+    <article class="camp-higiene-card" data-inst-id="cruz-vermelha-rn" data-tipo="higiene,socorros">
+      <div>
+        <img
+          class="camp-higiene-img"
+          src="https://img.freepik.com/fotos-gratis/kit-de-primeiros-socorros-com-suprimentos-medicos_23-2148766564.jpg"
+          alt="Kit de primeiros socorros com gazes, ataduras e itens de cuidado"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-higiene-card-top">
+          <span class="camp-higiene-card-tag">Natal / RN</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="cruz-vermelha-rn" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Cruz Vermelha Brasileira – RN</h3>
+        <p>
+          Referência em apoio humanitário e primeiros socorros no estado, recebendo kits de
+          higiene pessoal e materiais de atendimento básico para ações emergenciais e sociais.
+        </p>
+        <div class="camp-higiene-meta">
+          <strong>Atuação:</strong> Natal / Rio Grande do Norte<br />
+          <strong>Tipo de doação:</strong> Primeiros socorros e kits de higiene
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-higiene-btn"
+        data-conhecer="cruz-vermelha-rn"
+        data-nome="Cruz Vermelha Brasileira – RN"
+        data-resumo="Referência em primeiros socorros, saúde preventiva e arrecadação de kits de higiene no RN."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+
+    <!-- Instituição 2: Irmãos Solidários RN -->
+    <article class="camp-higiene-card" data-inst-id="irmaos-solidarios-rn" data-tipo="higiene">
+      <div>
+        <img
+          class="camp-higiene-img"
+          src="https://img.freepik.com/fotos-gratis/produtos-de-higiene-pessoal-organizados-para-doacao_23-2149134489.jpg"
+          alt="Sabonetes, escovas de dente e itens de higiene pessoal organizados"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-higiene-card-top">
+          <span class="camp-higiene-card-tag">Natal / RN</span>
+          <span class="camp-status-aviso">Em construção !</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="irmaos-solidarios-rn" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Irmãos Solidários RN</h3>
+        <p>
+          Projeto social de Natal/RN que apoia pessoas em situação de rua e famílias em
+          vulnerabilidade com a entrega de kits contendo sabonete, escova, creme dental e absorventes.
+        </p>
+        <div class="camp-higiene-meta">
+          <strong>Atuação:</strong> Natal / Rio Grande do Norte<br />
+          <strong>Tipo de doação:</strong> Itens de higiene pessoal e curativos básicos
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-higiene-btn"
+        data-conhecer="irmaos-solidarios-rn"
+        data-nome="Irmãos Solidários RN"
+        data-resumo="Projeto de Natal/RN focado em distribuir kits de higiene pessoal e cuidado básico."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+
+    <!-- Instituição 3: Liga Contra o Câncer (RN) -->
+    <article class="camp-higiene-card" data-inst-id="liga-contra-cancer-rn" data-tipo="higiene,socorros">
+      <div>
+        <img
+          class="camp-higiene-img"
+          src="https://img.freepik.com/fotos-gratis/maos-com-luvas-segurando-frasco-de-alcool-gel_23-2148766560.jpg"
+          alt="Itens de higienização e cuidado com álcool em gel e luvas descartáveis"
+          referrerpolicy="no-referrer"
+        />
+        <div class="camp-higiene-card-top">
+          <span class="camp-higiene-card-tag">Natal / RN</span>
+          <span class="camp-status-aviso">Em construção !</span>
+          <button type="button" class="camp-fav-btn" data-fav-id="liga-contra-cancer-rn" aria-pressed="false">
+            ♡ Salvar
+          </button>
+        </div>
+        <h3>Liga Contra o Câncer (RN)</h3>
+        <p>
+          Instituição referência em Natal/RN no cuidado a pacientes em tratamento, contando com
+          doações de fraldas, lenços umedecidos, sabonete líquido, álcool 70%, luvas e gazes.
+        </p>
+        <div class="camp-higiene-meta">
+          <strong>Atuação:</strong> Natal / Rio Grande do Norte<br />
+          <strong>Tipo de doação:</strong> Higiene pessoal, fraldas e primeiros socorros
+        </div>
+      </div>
+      <button
+        type="button"
+        class="camp-higiene-btn"
+        data-conhecer="liga-contra-cancer-rn"
+        data-nome="Liga Contra o Câncer (RN)"
+        data-resumo="Apoio a pacientes e acompanhantes em Natal/RN com itens de higiene e cuidados básicos."
+      >
+        Conhecer instituição
+      </button>
+    </article>
+  </div>
+
+  <div class="camp-higiene-cta">
+    <h2>Quer ajudar de outra forma?</h2>
+    <p>
+      Explore outras campanhas do Doa Bem ou cadastre-se na plataforma para acompanhar
+      iniciativas de alimentação, roupas e proteção animal.
+    </p>
+    <a href="campanhas.html" class="camp-higiene-btn">Ver todas as campanhas</a>
+  </div>
+</section>
+
+<div
+  class="camp-modal-backdrop"
+  id="campModalBackdrop"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="campModalTitulo"
+>
+  <div class="camp-modal">
+    <h3 id="campModalTitulo">Instituição</h3>
+    <p id="campModalResumo"></p>
+    <div class="camp-modal-aviso">
+      Em construção ! A página desta instituição ainda está sendo finalizada pela equipe.
+    </div>
+    <button type="button" class="camp-higiene-btn" id="campModalFechar">Fechar</button>
+  </div>
+</div>
+
+
+
+<h1>Campanha de Alimentos</h1>
+
+
+
+
+
+</main>
+
+
+
+<footer class="footer">
+
+<div class="footer-brand">
+
+<a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+
+<img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+
+<span>Doa Bem</span>
+
+</a>
+
+<strong>Doa Bem</strong>
+
+<p>
+
+Tecnologia que conecta pessoas. Solidariedade que transforma vidas.
+
+</p>
+
+</div>
+
+<div class="footer-bottom">
+
+<span>© 2026 Doa Bem</span><span>Feito com ♡ e tecnologia.</span>
+
+</div>
+
+</footer>
+
+</body>
+
+
+
+</html>
