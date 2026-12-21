@@ -1,12 +1,11 @@
-
 /* CONTAINER PRINCIPAL */
 .login-container {
     width: 100%;
     min-height: 680px;
-    padding: 55px 6%;
+    padding: 60px 6%;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     gap: 50px;
     background: #ebded9;
 }
@@ -43,13 +42,6 @@
     max-width: 430px;
 }
 
-.login-logo {
-    width: 160px;
-    height: auto;
-    object-fit: contain;
-    margin-top: 30px;
-}
-
 .login-frase {
     color: #185B35;
     font-family: 'Playfair Display', serif;
@@ -61,12 +53,23 @@
 /* CARD DO LOGIN */
 .login-card {
     flex: 1;
-    max-width: 550px;
+    max-width: 600px;
     width: 100%;
-    padding: 45px 40px;
+    padding: 55px 50px;
     background: #ffffff;
     border-radius: 28px;
     box-shadow: 0 8px 35px rgba(24, 91, 53, 0.12);
+}
+
+/* QUANDO O LADO ESQUERDO FOR REMOVIDO */
+.login-container:has(.login-card:only-child) {
+    justify-content: center;
+}
+
+.login-container:has(.login-card:only-child) .login-card {
+    flex: none;
+    width: 100%;
+    max-width: 650px;
 }
 
 /* TÍTULO */
@@ -82,7 +85,7 @@
 .login-titulo h2 {
     color: #185B35;
     font-family: 'Playfair Display', serif;
-    font-size: 34px;
+    font-size: 36px;
     margin: 8px 0;
 }
 
@@ -107,7 +110,7 @@
 
 .campo-login input {
     width: 100%;
-    padding: 16px;
+    padding: 17px;
     border: 1.5px solid #d5d9d3;
     border-radius: 12px;
     outline: none;
@@ -230,7 +233,6 @@
 
 /* RESPONSIVIDADE */
 @media (max-width: 900px) {
-
     .login-container {
         flex-direction: column;
         padding: 40px 5%;
@@ -246,19 +248,15 @@
         margin: auto;
     }
 
-    .login-logo {
-        width: 120px;
-    }
-
     .login-card {
-        max-width: 550px;
+        max-width: 600px;
     }
 }
 
 @media (max-width: 500px) {
-
     .login-container {
-        padding: 30px 15px;
+        padding: 35px 15px;
+        min-height: auto;
     }
 
     .login-info h1 {
@@ -270,12 +268,11 @@
     }
 
     .login-card {
-        padding: 28px 20px;
+        padding: 30px 20px;
         border-radius: 20px;
     }
 
     .login-titulo h2 {
         font-size: 28px;
     }
-
 }
