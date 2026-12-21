@@ -1,0 +1,71 @@
+:root {
+  --pata-green: #185b35;
+  --pata-soft-green: #a9cfa0;
+  --pata-pink: #f4a9c0;
+}
+
+.pata-hero {
+  background-color: #fff;
+  background-image: url("https://images.unsplash.com/photo-1450778869180-41d0601e046e?auto=format&fit=crop&w=900&q=85");
+  background-position: right 2rem center;
+  background-size: 260px auto;
+  border-color: var(--pata-soft-green);
+}
+
+.pata-hero .inst-badge {
+  background-color: var(--pata-green);
+}
+
+.pata-hero .btn-primary {
+  background-color: var(--pata-green);
+  border-color: var(--pata-green);
+}
+
+.pata-container .stat-card {
+  border-color: var(--pata-soft-green);
+}
+
+.pata-container .stat-number {
+  color: var(--pata-green);
+}
+
+.pata-container .pillar-card {
+  border-color: #e6efdf;
+  border-top-color: var(--pata-soft-green);
+}
+
+.pata-container .pillar-card:nth-child(even) {
+  border-top-color: var(--pata-pink);
+}
+
+.pata-location {
+  grid-template-columns: 1fr;
+}
+
+.pata-location .campaign-details p {
+  margin-top: 0;
+}
+
+.pata-address-note {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.pata-location .campaign-map {
+  margin-top: 0;
+}
+
+.pata-location .campaign-map iframe {
+  min-height: 300px;
+}
+
+.pata-container .contact-box button {
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .pata-hero {
+    background-position: center bottom 1rem;
+    background-size: 190px auto;
+  }
+}
