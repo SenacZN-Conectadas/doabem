@@ -32,6 +32,46 @@
     color: var(--muted);
 }
 
+.dashboard-menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: -10px 0 24px;
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #f7faf5;
+}
+
+.dashboard-menu a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border-radius: 9px;
+    color: var(--green-dark);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dashboard-menu a:hover,
+.dashboard-menu a:focus-visible {
+    outline: none;
+    background: var(--green-pastel);
+}
+
+.dashboard-menu-contador {
+    display: inline-grid;
+    min-width: 22px;
+    height: 22px;
+    place-items: center;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--pink-pastel);
+    color: var(--green-dark);
+    font-size: 11px;
+}
+
 .dashboard-resumo {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -104,6 +144,151 @@
 
 .dashboard-painel {
     overflow: hidden;
+}
+
+.dashboard-caixa-mensagens {
+    margin-bottom: 30px;
+    scroll-margin-top: 96px;
+}
+
+.dashboard-mensagens-cabecalho {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 20px;
+}
+
+.dashboard-mensagens-cabecalho .dashboard-etiqueta {
+    margin-bottom: 10px;
+}
+
+.dashboard-mensagens-cabecalho h2 {
+    margin-bottom: 4px;
+}
+
+.dashboard-mensagens-filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.dashboard-filtro-mensagem,
+.dashboard-acao-mensagem {
+    min-height: 38px;
+    padding: 0 13px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--green-dark);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dashboard-filtro-mensagem:hover,
+.dashboard-filtro-mensagem.ativo {
+    border-color: var(--green-dark);
+    background: var(--green-dark);
+    color: #fff;
+}
+
+.dashboard-lista-mensagens {
+    display: grid;
+    gap: 12px;
+    padding: 0 24px 24px;
+}
+
+.dashboard-mensagem-card {
+    padding: 18px;
+    border: 1px solid #e5ebe2;
+    border-radius: 13px;
+    background: #fff;
+}
+
+.dashboard-mensagem-card.nao-lida {
+    border-left: 4px solid #df91a8;
+    background: #fffafb;
+}
+
+.dashboard-mensagem-card-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.dashboard-mensagem-card h3 {
+    margin: 0;
+    color: var(--green-dark);
+    font-size: 16px;
+}
+
+.dashboard-mensagem-estado {
+    flex: 0 0 auto;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--green-pastel);
+    color: var(--green-dark);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.dashboard-mensagem-card.nao-lida .dashboard-mensagem-estado {
+    background: var(--pink-pastel);
+}
+
+.dashboard-mensagem-remetente {
+    margin: 8px 0 2px;
+    color: #46534a;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-mensagem-data {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.dashboard-mensagem-texto {
+    margin: 14px 0;
+    color: #334138;
+    font-size: 14px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-mensagem-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #edf1ea;
+}
+
+.dashboard-acao-mensagem:hover {
+    background: var(--green-pastel);
+}
+
+.dashboard-acao-mensagem.excluir {
+    border-color: #efcbd4;
+    color: #9b3655;
+}
+
+.dashboard-acao-mensagem.excluir:hover {
+    background: #fff1f4;
+}
+
+.dashboard-mensagens-vazio {
+    margin: 0;
+    padding: 28px 18px;
+    border: 1px dashed #cbd9c7;
+    border-radius: 12px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
 }
 
 .dashboard-aviso-seguranca {
@@ -266,6 +451,36 @@
 
     .dashboard-card {
         padding: 16px;
+    }
+
+    .dashboard-menu {
+        gap: 4px;
+    }
+
+    .dashboard-menu a {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .dashboard-mensagens-cabecalho {
+        align-items: flex-start;
+        flex-direction: column;
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .dashboard-lista-mensagens {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .dashboard-mensagem-card {
+        padding: 14px;
+    }
+
+    .dashboard-mensagem-card-cabecalho {
+        flex-direction: column;
+        gap: 8px;
     }
 
     .dashboard-valor {
