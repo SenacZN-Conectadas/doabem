@@ -60,15 +60,27 @@
         </div>
       </header>
 
-      <nav class="camp-filtros" aria-label="Filtrar campanhas por categoria">
-        <button class="camp-filtro is-ativa" type="button" data-categoria="todas">Todas</button>
-        <button class="camp-filtro" type="button" data-categoria="alimentos">Alimentos</button>
-        <button class="camp-filtro" type="button" data-categoria="roupas">Roupas</button>
-        <button class="camp-filtro" type="button" data-categoria="saude-higiene">Saúde/Higiene</button>
-        <button class="camp-filtro" type="button" data-categoria="educacao">Educação</button>
-        <button class="camp-filtro" type="button" data-categoria="pets">Pets</button>
-        <button class="camp-filtro" type="button" data-categoria="moradia-emergencia">Moradia/Emergência</button>
-      </nav>
+      <div class="camp-filtros-wrapper" id="camp-filtros-wrapper">
+        <nav class="camp-filtros" id="camp-filtros" aria-label="Filtrar campanhas por categoria">
+          <button class="camp-filtro is-ativa" type="button" data-categoria="todas">Todas</button>
+          <button class="camp-filtro" type="button" data-categoria="alimentos">Alimentos</button>
+          <button class="camp-filtro" type="button" data-categoria="roupas">Roupas</button>
+          <button class="camp-filtro" type="button" data-categoria="saude-higiene">Saúde/Higiene</button>
+          <button class="camp-filtro" type="button" data-categoria="educacao">Educação</button>
+          <button class="camp-filtro" type="button" data-categoria="pets">Pets</button>
+          <button class="camp-filtro" type="button" data-categoria="moradia-emergencia">Moradia/Emergência</button>
+        </nav>
+        <button
+          class="camp-filtros-toggle"
+          id="camp-filtros-toggle"
+          type="button"
+          aria-expanded="true"
+          aria-controls="camp-filtros"
+          aria-label="Ocultar categorias"
+        >
+          <span aria-hidden="true">⌃</span>
+        </button>
+      </div>
 
       <div id="camp-grid" class="camp-grid" aria-live="polite"></div>
     </section>

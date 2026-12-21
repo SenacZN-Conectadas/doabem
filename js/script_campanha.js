@@ -7,6 +7,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   let categoriaAtual = "todas";
 
+  const filtrosWrapper = document.getElementById("camp-filtros-wrapper");
+  const filtrosToggle = document.getElementById("camp-filtros-toggle");
+
+  filtrosToggle?.addEventListener("click", () => {
+    if (!filtrosWrapper) return;
+
+    const recolhida = filtrosWrapper.classList.toggle("is-recolhida");
+    filtrosToggle.setAttribute("aria-expanded", String(!recolhida));
+    filtrosToggle.setAttribute(
+      "aria-label",
+      recolhida ? "Mostrar categorias" : "Ocultar categorias"
+    );
+  });
+
   function renderizarCampanhas() {
     const termo = (buscaInput?.value || "").trim().toLowerCase();
 
