@@ -4,11 +4,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Doa Bem</title>
+  <title>Fale Conosco | Doa Bem</title>
   <link rel="stylesheet" href="../css/estilo_index.css" />
+  <link rel="stylesheet" href="../css/fale_conosco.css" />
   <script src="../js/auth.js" defer></script>
   <script src="../js/instituicoes.js" defer></script>
   <script src="../js/script_index.js" defer></script>
+  <script src="../js/fale_conosco.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -39,11 +41,74 @@
   </header>
 
   <main id="app">
-    <!-- seu código aqui -->
+    <section class="contato-hero" aria-labelledby="titulo-contato">
+      <div class="contato-hero-conteudo">
+        <span class="contato-selo">Estamos aqui para ouvir você</span>
+        <h1 id="titulo-contato">Fale com a gente</h1>
+        <p>Tem uma dúvida, sugestão, elogio ou reclamação? Envie sua mensagem. Sua contribuição ajuda a fazer o Doa Bem melhor para todo mundo.</p>
+      </div>
+      <div class="contato-hero-detalhe" aria-hidden="true">♡</div>
+    </section>
 
-    <h1>Fale Conosco</h1>
+    <section class="contato-conteudo" aria-label="Formulário de contato">
+      <div class="contato-intro">
+        <span class="contato-etiqueta">FALE CONOSCO</span>
+        <h2>Como podemos ajudar?</h2>
+        <p>Preencha os campos abaixo e conte para nós o que você precisa. Os campos marcados com * são obrigatórios.</p>
+        <div class="contato-nota">
+          <span class="contato-nota-icone" aria-hidden="true">✦</span>
+          <p>Valorizamos cada mensagem e vamos direcioná-la ao assunto certo.</p>
+        </div>
+      </div>
 
+      <form class="contato-formulario" id="formContato" novalidate>
+        <div class="contato-campos-duplos">
+          <div class="campo-contato">
+            <label for="nomeContato">Seu nome <span aria-hidden="true">*</span></label>
+            <input id="nomeContato" name="nome" type="text" autocomplete="name" placeholder="Como podemos chamar você?" maxlength="100" required />
+          </div>
+          <div class="campo-contato">
+            <label for="emailContato">E-mail <span aria-hidden="true">*</span></label>
+            <input id="emailContato" name="email" type="email" autocomplete="email" placeholder="voce@exemplo.com" maxlength="160" required />
+          </div>
+        </div>
 
+        <div class="contato-campos-duplos">
+          <div class="campo-contato">
+            <label for="tipoContato">O que você quer fazer? <span aria-hidden="true">*</span></label>
+            <select id="tipoContato" name="tipo" required>
+              <option value="" disabled selected>Selecione uma opção</option>
+              <option value="Dúvida">Tirar uma dúvida</option>
+              <option value="Sugestão">Enviar uma sugestão</option>
+              <option value="Elogio">Fazer um elogio</option>
+              <option value="Reclamação">Registrar uma reclamação</option>
+            </select>
+          </div>
+          <div class="campo-contato">
+            <label for="assuntoContato">Assunto <span aria-hidden="true">*</span></label>
+            <select id="assuntoContato" name="assunto" required>
+              <option value="" disabled selected>Selecione o assunto</option>
+              <option>Dúvidas sobre doações</option>
+              <option>Quero doar algum item</option>
+              <option>Preciso de ajuda</option>
+              <option>Problemas com a plataforma</option>
+              <option>Sugestões</option>
+              <option>Parcerias</option>
+              <option>Outros</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="campo-contato">
+          <label for="mensagemContato">Sua mensagem <span aria-hidden="true">*</span></label>
+          <textarea id="mensagemContato" name="mensagem" rows="6" minlength="10" maxlength="2000" placeholder="Escreva sua mensagem (mínimo de 10 caracteres)..." required></textarea>
+        </div>
+
+        
+        <button class="btn btn-primary contato-enviar" type="submit">Enviar mensagem <span aria-hidden="true">→</span></button>
+        <p class="contato-feedback" id="feedbackContato" role="status" aria-live="polite" tabindex="-1"></p>
+      </form>
+    </section>
   </main>
 
   <footer class="footer">
