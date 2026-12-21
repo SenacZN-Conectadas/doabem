@@ -12,8 +12,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const toastEl = document.getElementById("toast");
 
   const ROTAS_INSTITUICOES = {
-    // Quando a página da Pata Amada estiver pronta, adicione aqui:
-    // "pata-amada": "instituicao_pata_amada.html",
+    "pata-amada": "instituicao_pata_amada.html",
   };
 
   const EM_CONSTRUCAO = new Set([
