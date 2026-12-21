@@ -5,12 +5,14 @@
     const feedback = document.getElementById("feedbackContato");
     const chaveMensagens = "mensagensFaleConoscoDoaBem";
 
-    if (!form || !mensagem || !contador || !feedback) {
+    if (!form || !mensagem || !feedback) {
         return;
     }
 
     function atualizarContador() {
-        contador.textContent = `${mensagem.value.length}/2000`;
+        if (contador) {
+            contador.textContent = `${mensagem.value.length}/2000`;
+        }
     }
 
     function mostrarFeedback(texto, tipo) {
@@ -60,7 +62,8 @@
             tipo: String(dados.get("tipo")),
             assunto: String(dados.get("assunto")),
             mensagem: String(dados.get("mensagem")).trim(),
-            data: new Date().toISOString()
+            data: new Date().toISOString(),
+            lida: false
         };
 
         try {
@@ -73,7 +76,7 @@
 
             form.reset();
             atualizarContador();
-            mostrarFeedback("Mensagem registrada neste navegador. Este formulário ainda não envia os dados para uma equipe ou servidor.", "sucesso");
+            mostrarFeedback("Sua mensagem foi enviada com sucesso! Ela já está disponível na caixa de mensagens do painel administrativo deste navegador.", "sucesso");
         } catch (erro) {
             mostrarFeedback("Não foi possível registrar a mensagem neste navegador. Tente novamente ou habilite o armazenamento local.", "erro");
         }
