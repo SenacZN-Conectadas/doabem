@@ -3,12 +3,18 @@
     const instituicoesProjeto = [
         {
             id: "pata-amada",
-            nome: "Pata Amada",
-            descricao: "Iniciativa voltada ao resgate, cuidado e bem-estar de animais em situação de rua ou abandono, mobilizando a comunidade para doações de ração e adoção responsável.",
+            nome: "Patamada",
+            descricao: "ONG de proteção animal de Natal/RN que atua no resgate e acolhimento de animais em situação de risco, encaminhamento para cuidados veterinários e adoção responsável.",
             localidade: "Natal / RN",
             tiposDoacao: ["Ração", "Saúde", "Outros"],
             campanhas: ["Animais"],
-            pagina: "campanha_pets.html"
+            pagina: "instituicao_pata_amada.html",
+            contato: {
+                endereco: "Rua Engenheiro João Hélio Alves Rocha, 79, Casa 03 — Planalto, Natal/RN, CEP 59073-070",
+                email: "patamadaong@gmail.com",
+                telefone: "(84) 3618-1624",
+                instagram: "@patamadaong"
+            }
         },
         {
             id: "instituto-hope-rn",
@@ -113,6 +119,18 @@
             contato: { ...instituicao.contato, ...salva.contato }
         };
     });
+
+    const patamada = instituicoes.find(instituicao => instituicao.id === "pata-amada");
+    const dadosPatamada = instituicoesProjeto.find(instituicao => instituicao.id === "pata-amada");
+    if (patamada && dadosPatamada) {
+        Object.assign(patamada, {
+            nome: dadosPatamada.nome,
+            descricao: dadosPatamada.descricao,
+            localidade: dadosPatamada.localidade,
+            pagina: dadosPatamada.pagina,
+            contato: { ...patamada.contato, ...dadosPatamada.contato }
+        });
+    }
 
     instituicoesSalvas.forEach(instituicao => {
         if (instituicao && instituicao.id && !idsDoProjeto.has(instituicao.id)) {

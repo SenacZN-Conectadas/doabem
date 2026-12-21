@@ -46,7 +46,13 @@
       <p>Acompanhe os cadastros e os perfis da comunidade Doa Bem.</p>
     </section>
 
-    <section class="dashboard-resumo" aria-label="Resumo de doadores e beneficiários">
+    <nav class="dashboard-menu" aria-label="Menu do painel administrativo">
+      <a href="#resumoDashboard">Visão geral</a>
+      <a href="#mensagensContato">Mensagens recebidas <span id="contadorMensagensContato" class="dashboard-menu-contador">0</span></a>
+      <a href="#painelUsuarios">Usuários</a>
+    </nav>
+
+    <section id="resumoDashboard" class="dashboard-resumo" aria-label="Resumo de doadores e beneficiários">
       <article class="dashboard-card">
         <div class="dashboard-card-cabecalho">
           <div>
@@ -86,6 +92,23 @@
           </div>
         </div>
       </article>
+    </section>
+
+    <section id="mensagensContato" class="dashboard-painel dashboard-caixa-mensagens">
+      <div class="dashboard-painel-cabecalho dashboard-mensagens-cabecalho">
+        <div>
+          <span class="dashboard-etiqueta">FALE CONOSCO</span>
+          <h2>Mensagens recebidas</h2>
+          <p>Consulte dúvidas, sugestões, elogios e reclamações enviadas pelo formulário.</p>
+          <p class="dashboard-aviso-seguranca">As mensagens ficam salvas localmente neste navegador; este protótipo ainda não sincroniza dados com um servidor.</p>
+        </div>
+        <div class="dashboard-mensagens-filtros" role="group" aria-label="Filtrar mensagens">
+          <button class="dashboard-filtro-mensagem ativo" type="button" data-filtro-mensagem="todas" aria-pressed="true">Todas</button>
+          <button class="dashboard-filtro-mensagem" type="button" data-filtro-mensagem="nao-lidas" aria-pressed="false">Não lidas</button>
+        </div>
+      </div>
+      <p id="statusMensagensContato" class="dashboard-mensagem" role="status" aria-live="polite"></p>
+      <div id="listaMensagensContato" class="dashboard-lista-mensagens" aria-live="polite"></div>
     </section>
 
     <section id="painelCredenciaisInstituicoes" class="dashboard-painel hidden">
@@ -136,7 +159,7 @@
       <p id="statusRedefinirSenhasInstituicoes" class="dashboard-reset-status" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="dashboard-painel">
+    <section id="painelUsuarios" class="dashboard-painel">
       <div class="dashboard-painel-cabecalho">
         <div>
           <h2>Usuários cadastrados</h2>

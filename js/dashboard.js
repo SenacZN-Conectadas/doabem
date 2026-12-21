@@ -25,6 +25,154 @@ if (!ehAdministrador) {
     document.getElementById("beneficiariosFisicos").textContent = beneficiariosFisicos.length.toLocaleString("pt-BR");
     document.getElementById("beneficiariosJuridicos").textContent = beneficiariosJuridicos.length.toLocaleString("pt-BR");
 
+    const chaveMensagensContato = "mensagensFaleConoscoDoaBem";
+    const listaMensagensContato = document.getElementById("listaMensagensContato");
+    const statusMensagensContato = document.getElementById("statusMensagensContato");
+    const contadorMensagensContato = document.getElementById("contadorMensagensContato");
+    const filtrosMensagens = document.querySelectorAll("[data-filtro-mensagem]");
+    let filtroMensagensAtual = "todas";
+
+    function lerMensagensContato() {
+        try {
+            const mensagens = JSON.parse(localStorage.getItem(chaveMensagensContato) || "[]");
+            return Array.isArray(mensagens) ? mensagens : [];
+        } catch (erro) {
+            console.error("Não foi possível carregar as mensagens do fale conosco.", erro);
+            return [];
+        }
+    }
+
+    function atualizarMensagensContato() {
+        const mensagens = lerMensagensContato();
+        const naoLidas = mensagens.filter(mensagem => !mensagem.lida).length;
+        contadorMensagensContato.textContent = naoLidas.toLocaleString("pt-BR");
+        contadorMensagensContato.setAttribute("aria-label", `${naoLidas} mensagens não lidas`);
+
+        const mensagensFiltradas = mensagens
+            .map((mensagem, indice) => ({
+                ...mensagem,
+                id: mensagem.id || `mensagem-${indice}`
+            }))
+            .filter(mensagem => filtroMensagensAtual !== "nao-lidas" || !mensagem.lida)
+            .reverse();
+
+        listaMensagensContato.replaceChildren();
+        if (mensagensFiltradas.length === 0) {
+            const vazio = document.createElement("p");
+            vazio.className = "dashboard-mensagens-vazio";
+            vazio.textContent = filtroMensagensAtual === "nao-lidas"
+                ? "Não há mensagens não lidas."
+                : "Ainda não há mensagens recebidas pelo formulário Fale Conosco.";
+            listaMensagensContato.append(vazio);
+            statusMensagensContato.textContent = "";
+            return;
+        }
+
+        mensagensFiltradas.forEach(mensagem => {
+            const cartao = document.createElement("article");
+            cartao.className = `dashboard-mensagem-card${mensagem.lida ? "" : " nao-lida"}`;
+
+            const cabecalho = document.createElement("div");
+            cabecalho.className = "dashboard-mensagem-card-cabecalho";
+            const titulo = document.createElement("h3");
+            titulo.textContent = `${mensagem.tipo || "Contato"} · ${mensagem.assunto || "Outros"}`;
+            const estado = document.createElement("span");
+            estado.className = "dashboard-mensagem-estado";
+            estado.textContent = mensagem.lida ? "Lida" : "Não lida";
+            cabecalho.append(titulo, estado);
+
+            const remetente = document.createElement("p");
+            remetente.className = "dashboard-mensagem-remetente";
+            remetente.textContent = `${mensagem.nome || "Pessoa não identificada"} · ${mensagem.email || "Sem e-mail"}`;
+
+            const data = document.createElement("time");
+            data.className = "dashboard-mensagem-data";
+            if (mensagem.data && !Number.isNaN(Date.parse(mensagem.data))) {
+                data.dateTime = mensagem.data;
+                data.textContent = new Date(mensagem.data).toLocaleString("pt-BR");
+            } else {
+                data.textContent = "Data não informada";
+            }
+
+            const texto = document.createElement("p");
+            texto.className = "dashboard-mensagem-texto";
+            texto.textContent = mensagem.mensagem || "Mensagem vazia.";
+
+            const acoes = document.createElement("div");
+            acoes.className = "dashboard-mensagem-acoes";
+            const botaoEstado = document.createElement("button");
+            botaoEstado.type = "button";
+            botaoEstado.className = "dashboard-acao-mensagem";
+            botaoEstado.dataset.acaoMensagem = mensagem.lida ? "nao-lida" : "lida";
+            botaoEstado.dataset.idMensagem = mensagem.id;
+            botaoEstado.textContent = mensagem.lida ? "Marcar como não lida" : "Marcar como lida";
+
+            const botaoExcluir = document.createElement("button");
+            botaoExcluir.type = "button";
+            botaoExcluir.className = "dashboard-acao-mensagem excluir";
+            botaoExcluir.dataset.acaoMensagem = "excluir";
+            botaoExcluir.dataset.idMensagem = mensagem.id;
+            botaoExcluir.textContent = "Excluir";
+            acoes.append(botaoEstado, botaoExcluir);
+            cartao.append(cabecalho, remetente, data, texto, acoes);
+            listaMensagensContato.append(cartao);
+        });
+
+        statusMensagensContato.textContent = `Exibindo ${mensagensFiltradas.length.toLocaleString("pt-BR")} de ${mensagens.length.toLocaleString("pt-BR")} mensagens.`;
+    }
+
+    filtrosMensagens.forEach(botao => {
+        botao.addEventListener("click", () => {
+            filtroMensagensAtual = botao.dataset.filtroMensagem;
+            filtrosMensagens.forEach(filtro => {
+                const ativo = filtro === botao;
+                filtro.classList.toggle("ativo", ativo);
+                filtro.setAttribute("aria-pressed", String(ativo));
+            });
+            atualizarMensagensContato();
+        });
+    });
+
+    listaMensagensContato.addEventListener("click", evento => {
+        const botao = evento.target.closest("[data-acao-mensagem]");
+        if (!botao) {
+            return;
+        }
+
+        const mensagens = lerMensagensContato();
+        const indice = mensagens.findIndex((mensagem, posicao) =>
+            (mensagem.id || `mensagem-${posicao}`) === botao.dataset.idMensagem
+        );
+        if (indice < 0) {
+            atualizarMensagensContato();
+            return;
+        }
+
+        if (botao.dataset.acaoMensagem === "excluir") {
+            if (!window.confirm("Deseja excluir esta mensagem? Esta ação não pode ser desfeita.")) {
+                return;
+            }
+            mensagens.splice(indice, 1);
+        } else {
+            mensagens[indice].lida = botao.dataset.acaoMensagem === "lida";
+        }
+
+        try {
+            localStorage.setItem(chaveMensagensContato, JSON.stringify(mensagens));
+            atualizarMensagensContato();
+        } catch (erro) {
+            statusMensagensContato.textContent = "Não foi possível atualizar as mensagens no armazenamento local.";
+        }
+    });
+
+    window.addEventListener("storage", evento => {
+        if (evento.key === chaveMensagensContato) {
+            atualizarMensagensContato();
+        }
+    });
+
+    atualizarMensagensContato();
+
     const painelCredenciais = document.getElementById("painelCredenciaisInstituicoes");
     const tabelaCredenciais = document.getElementById("credenciaisInstituicoesTabela");
     const confirmarCredenciais = document.getElementById("confirmarCredenciaisInstituicoes");
