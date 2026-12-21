@@ -115,6 +115,28 @@
 
     <section class="dashboard-painel">
       <div class="dashboard-painel-cabecalho">
+        <h2>Redefinir senhas das instituições</h2>
+        <p>Defina uma nova senha para as contas institucionais cadastradas neste navegador.</p>
+        <p class="dashboard-aviso-seguranca">A senha será compartilhada entre as instituições. Use esta função apenas neste protótipo local.</p>
+      </div>
+      <form id="formRedefinirSenhasInstituicoes" class="dashboard-reset-form">
+        <label class="dashboard-filtro" for="novaSenhaInstituicoes">
+          <span>Nova senha para as contas institucionais</span>
+          <input
+            id="novaSenhaInstituicoes"
+            type="password"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          />
+        </label>
+        <button class="dashboard-limpar" type="submit">Redefinir senhas</button>
+      </form>
+      <p id="statusRedefinirSenhasInstituicoes" class="dashboard-reset-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="dashboard-painel">
+      <div class="dashboard-painel-cabecalho">
         <div>
           <h2>Usuários cadastrados</h2>
           <p>Pesquise e filtre os cadastros. As senhas não aparecem nesta tabela.</p>

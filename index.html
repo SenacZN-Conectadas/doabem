@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./css/estilo_index.css" />
   <script src="./js/auth.js" defer></script>
   <script src="./js/instituicoes.js" defer></script>
+  <script src="./js/campanhas.js" defer></script>
   <script src="./js/script_index.js" defer></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -117,23 +118,22 @@
         <div class="campanhas-inicio">
 
             <!-- ALIMENTAÇÃO -->
-            <article class="card-inicio" data-categoria="alimentacao">
+            <article class="card-inicio" data-categoria="alimentos">
 
                 <img
-                    src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=600"
+                    src="./assets/alimentos.jpeg"
                     alt="Alimentos para doação">
 
                 <div class="card-conteudo">
 
                     <span class="categoria-tag verde">
-                        Alimentação
+                        Alimentos
                     </span>
 
-                    <h3>Doe alimentos</h3>
+                    <h3>Cestas Básicas Comunitárias</h3>
 
                     <p>
-                        Ajude famílias que precisam de alimentos
-                        para o dia a dia.
+                        Ajude na montagem e entrega de cestas para famílias em vulnerabilidade.
                     </p>
 
                     <div class="itens-doacao">
@@ -141,77 +141,75 @@
                         <span>Arroz, feijão, leite, macarrão e óleo.</span>
                     </div>
 
-                    <a href="./html/campanhas.html?categoria=alimentacao"
+                    <a href="./html/campanha_alimentos.html"
                         class="btn btn-primary">
-                        ver campanhas
+                        Ver mais
                     </a>
 
                 </div>
 
             </article>
 
-            <!-- SAÚDE -->
-            <article class="card-inicio" data-categoria="saude">
+            <!-- ROUPAS -->
+            <article class="card-inicio" data-categoria="roupas">
 
                 <img
-                    src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?w=600"
-                    alt="Materiais de saúde">
+                    src="./assets/roupas.jpeg"
+                    alt="Roupas para doação">
 
                 <div class="card-conteudo">
 
                     <span class="categoria-tag rosa">
-                        Saúde
+                        Roupas
                     </span>
 
-                    <h3>Ajude com saúde</h3>
+                    <h3>Aconchego de Inverno</h3>
 
                     <p>
-                        Contribua com produtos que ajudam
-                        no cuidado e bem-estar das pessoas.
+                        Doe agasalhos, cobertores e calçados para quem precisa.
                     </p>
 
                     <div class="itens-doacao">
                         <strong>Você pode doar:</strong>
-                        <span>Fraldas, sabonetes e produtos de higiene.</span>
+                        <span>Agasalhos, cobertores e calçados.</span>
                     </div>
 
-                    <a href="./html/campanhas.html?categoria=saude"
+                    <a href="./html/campanha_roupas.html"
                         class="btn btn-primary">
-                        ver campanhas
+                        Ver mais
                     </a>
 
                 </div>
 
             </article>
 
-            <!-- ADOÇÃO -->
-            <article class="card-inicio" data-categoria="animais">
+            <!-- PETS -->
+            <article class="card-inicio" data-categoria="pets">
 
                 <img
-                    src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=600"
-                    alt="Cachorro para adoção">
+                    src="./assets/pets.jpeg"
+                    alt="Animais recebendo cuidado e doações">
 
                 <div class="card-conteudo">
 
                     <span class="categoria-tag rosa">
-                        Adoção
+                        Pets
                     </span>
 
-                    <h3>Adote um amigo</h3>
+                    <h3>Patas Aquecidas</h3>
 
                     <p>
-                        Dê uma oportunidade para um animal
-                        encontrar uma família e um novo lar.
+                        Ajude cães e gatos resgatados com itens essenciais para seu cuidado.
                     </p>
 
                     <div class="itens-doacao">
-                        <strong>Adote com responsabilidade:</strong>
-                        <span>Ofereça carinho, atenção e cuidado.</span>
+                        <strong>Você pode doar:</strong>
+                        <span>Ração, vermífugos e mantas.</span>
                     </div>
 
-                    <a href="./html/campanhas.html?categoria=animais&tipo=adocao"
+                    <a href="./html/campanha_pets.html"
                         class="btn btn-primary">
-                        ver campanhas
+                        Ver mais
                     </a>
 
                 </div>
@@ -237,12 +235,6 @@
     <div class="contador-container">
 
         <div class="contador-card">
-            <span class="contador-numero" data-contador="usuarios" data-final="">0</span>
-            <h3>Usuários cadastrados</h3>
-            <p>Pessoas que fazem parte do Doa Bem.</p>
-        </div>
-
-        <div class="contador-card">
             <span class="contador-numero" data-contador="doadores" data-final="">0</span>
             <h3>Doadores</h3>
             <p>Pessoas cadastradas como doadoras.</p>
@@ -255,9 +247,15 @@
         </div>
 
         <div class="contador-card">
-            <span class="contador-numero" data-final="">0</span>
+            <span class="contador-numero" data-contador="doacoesConfirmadas" data-final="">0</span>
+            <h3>Doações realizadas</h3>
+            <p>Doações confirmadas pelos beneficiários.</p>
+        </div>
+
+        <div class="contador-card">
+            <span class="contador-numero" data-contador="campanhas" data-final="">0</span>
             <h3>Campanhas ativas</h3>
-            <p>Campanhas disponíveis para ajudar.</p>
+            <p>Campanhas disponíveis no Doa Bem.</p>
         </div>
 
     </div>

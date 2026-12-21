@@ -118,6 +118,25 @@
     padding: 16px 24px;
 }
 
+.dashboard-reset-form {
+    display: flex;
+    align-items: end;
+    gap: 12px;
+    padding: 16px 24px 8px;
+}
+
+.dashboard-reset-form .dashboard-filtro {
+    flex: 1;
+}
+
+.dashboard-reset-status {
+    min-height: 20px;
+    margin: 0;
+    padding: 0 24px 16px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
 .dashboard-painel-cabecalho {
     padding: 24px 24px 10px;
 }
@@ -255,6 +274,18 @@
 
     .dashboard-filtros {
         grid-template-columns: 1fr;
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .dashboard-reset-form {
+        align-items: stretch;
+        flex-direction: column;
+        padding-right: 16px;
+        padding-left: 16px;
+    }
+
+    .dashboard-reset-status {
         padding-right: 16px;
         padding-left: 16px;
     }

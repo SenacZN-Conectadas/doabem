@@ -28,11 +28,13 @@ if (!ehAdministrador) {
     const painelCredenciais = document.getElementById("painelCredenciaisInstituicoes");
     const tabelaCredenciais = document.getElementById("credenciaisInstituicoesTabela");
     const confirmarCredenciais = document.getElementById("confirmarCredenciaisInstituicoes");
-    const credenciaisInstituicoes = JSON.parse(
-        localStorage.getItem("credenciaisInstituicoesDoaBem") || "[]"
-    );
+    function renderizarCredenciaisInstituicoes(credenciaisInstituicoes) {
+        if (credenciaisInstituicoes.length === 0) {
+            painelCredenciais.classList.add("hidden");
+            tabelaCredenciais.replaceChildren();
+            return;
+        }
 
-    if (credenciaisInstituicoes.length > 0) {
         painelCredenciais.classList.remove("hidden");
         const linhasCredenciais = credenciaisInstituicoes.map(credencial => {
             const linha = document.createElement("tr");
@@ -49,12 +51,72 @@ if (!ehAdministrador) {
             return linha;
         });
         tabelaCredenciais.replaceChildren(...linhasCredenciais);
-
-        confirmarCredenciais.addEventListener("click", () => {
-            localStorage.removeItem("credenciaisInstituicoesDoaBem");
-            painelCredenciais.classList.add("hidden");
-        });
     }
+
+    renderizarCredenciaisInstituicoes(JSON.parse(
+        localStorage.getItem("credenciaisInstituicoesDoaBem") || "[]"
+    ));
+
+    confirmarCredenciais.addEventListener("click", () => {
+        localStorage.removeItem("credenciaisInstituicoesDoaBem");
+        painelCredenciais.classList.add("hidden");
+    });
+
+    const formRedefinirSenhas = document.getElementById("formRedefinirSenhasInstituicoes");
+    const campoNovaSenha = document.getElementById("novaSenhaInstituicoes");
+    const statusRedefinirSenhas = document.getElementById("statusRedefinirSenhasInstituicoes");
+
+    formRedefinirSenhas.addEventListener("submit", evento => {
+        evento.preventDefault();
+
+        const instituicoes = window.instituicoesDoaBem;
+        if (!Array.isArray(instituicoes)) {
+            statusRedefinirSenhas.textContent = "Não foi possível carregar as instituições deste navegador.";
+            return;
+        }
+
+        const idsInstituicoes = new Set(instituicoes.map(instituicao => instituicao.id));
+        const contasInstituicoes = usuarios.filter(usuario =>
+            idsInstituicoes.has(usuario.instituicaoId)
+            && usuario.tipoConta === "beneficiario"
+            && usuario.tipoPessoa === "juridico"
+        );
+
+        if (contasInstituicoes.length === 0) {
+            statusRedefinirSenhas.textContent = "Nenhuma conta institucional foi encontrada para atualizar.";
+            return;
+        }
+
+        if (!window.confirm(`Redefinir a senha de ${contasInstituicoes.length} contas institucionais?`)) {
+            return;
+        }
+
+        const novaSenha = campoNovaSenha.value;
+        contasInstituicoes.forEach(usuario => {
+            usuario.senha = novaSenha;
+        });
+
+        const novasCredenciais = contasInstituicoes.map(usuario => ({
+            instituicaoId: usuario.instituicaoId,
+            nome: usuario.nome,
+            email: usuario.email,
+            contatoEmail: usuario.contatoEmail,
+            senha: novaSenha
+        }));
+
+        try {
+            localStorage.setItem("usuariosDoaBem", JSON.stringify(usuarios));
+            localStorage.setItem("credenciaisInstituicoesDoaBem", JSON.stringify(novasCredenciais));
+        } catch (erro) {
+            console.error("Falha ao salvar as senhas das instituições no armazenamento local.", erro);
+            statusRedefinirSenhas.textContent = "Não foi possível salvar as senhas no armazenamento local. Recarregue o painel e confira os acessos.";
+            return;
+        }
+
+        renderizarCredenciaisInstituicoes(novasCredenciais);
+        campoNovaSenha.value = "";
+        statusRedefinirSenhas.textContent = `Senha redefinida para ${contasInstituicoes.length} contas institucionais. As credenciais atualizadas estão listadas acima.`;
+    });
 
     const filtroBusca = document.getElementById("filtroBusca");
     const filtroConta = document.getElementById("filtroConta");

@@ -150,13 +150,24 @@ nav > a:hover {
 }
 
 .footer {
-    padding: 5px 8vw 5px;
+    padding: 12px 8vw 8px;
     background: var(--green-soft);
     color: var(--white);
 }
 
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-brand .brand {
+    justify-content: center;
+}
+
 .footer-brand strong {
-    font-size: 18px;
+    display: none;
 }
 
 .brand-mark {
@@ -166,19 +177,21 @@ nav > a:hover {
 
 .footer-brand p {
     color: var(--green-pastel);
-    font-size: 16px;
-    max-width: 320px;
+    font-size: 13px;
+    max-width: none;
+    margin: 4px auto 0;
 }
 
 .footer-bottom {
     border-top: 1px solid var(--pink-pastel);
-    margin-top: 32px;
-    padding-top: 17px;
+    margin-top: 9px;
+    padding-top: 6px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     gap: 15px;
     color: var(--green-pastel);
-    font-size: 14px;
+    font-size: 12px;
+    text-align: center;
 }
 
 .toast {
@@ -237,11 +250,12 @@ nav > a:hover {
     }
 
     .footer {
-        padding: 38px 24px 18px;
+        padding: 12px 24px 8px;
     }
 
     .footer-bottom {
         flex-direction: column;
+        gap: 4px;
     }
 }
 /* eu */

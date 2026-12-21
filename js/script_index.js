@@ -207,16 +207,40 @@ const usuariosPlataforma = usuarios.filter(
     usuario => usuario.perfil !== "admin" && usuario.tipoConta !== "admin"
 );
 const totaisUsuarios = {
-    usuarios: usuariosPlataforma.length,
     doadores: usuariosPlataforma.filter(usuario => usuario.tipoConta === "doador").length,
     beneficiarios: usuariosPlataforma.filter(usuario => usuario.tipoConta === "beneficiario").length
 };
+function contarDoacoesConfirmadas() {
+    const doacoes = JSON.parse(localStorage.getItem("doacoesDoaBem") || "[]");
+    return doacoes.filter(doacao => doacao.status === "recebida").length;
+}
+
+const totaisContadores = { ...totaisUsuarios };
+if (window.CAMPANHAS_DOABEM) {
+    totaisContadores.campanhas = window.CAMPANHAS_DOABEM.length;
+}
+totaisContadores.doacoesConfirmadas = contarDoacoesConfirmadas();
 
 numerosContador.forEach(numero => {
-    const total = totaisUsuarios[numero.dataset.contador];
+    const total = totaisContadores[numero.dataset.contador];
     if (total !== undefined) {
         numero.dataset.final = total;
     }
+});
+
+window.addEventListener("storage", event => {
+    if (event.key !== "doacoesDoaBem") {
+        return;
+    }
+
+    const contadorDoacoes = document.querySelector('[data-contador="doacoesConfirmadas"]');
+    if (!contadorDoacoes) {
+        return;
+    }
+
+    const total = contarDoacoesConfirmadas();
+    contadorDoacoes.dataset.final = total;
+    contadorDoacoes.textContent = total.toLocaleString("pt-BR");
 });
 
 function iniciarContador(elemento) {
