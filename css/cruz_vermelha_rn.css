@@ -1,0 +1,60 @@
+.cvbrn-container .inst-hero {
+  background-image: none;
+  padding-right: 2.5rem;
+  border-color: #efcaca;
+  border-left: 5px solid #b71c1c;
+}
+
+.cvbrn-container .inst-badge {
+  background-color: #b71c1c;
+}
+
+.cvbrn-container .stat-card {
+  border-color: #efcaca;
+}
+
+.cvbrn-container .stat-number {
+  color: #b71c1c;
+}
+
+.cvbrn-container .pillar-card {
+  border-color: #f2dddd;
+}
+
+.cvbrn-container .pillar-card:nth-child(even) {
+  border-top-color: #c62828;
+}
+
+.cvbrn-container .campaign-banner {
+  background-color: #8e1b1b;
+}
+
+.cvbrn-container .campaign-banner h2 {
+  color: #fff;
+}
+
+.cvbrn-location {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+}
+
+.cvbrn-location .campaign-map {
+  margin-top: 0;
+}
+
+.cvbrn-location .campaign-map iframe {
+  min-height: 320px;
+}
+
+.cvbrn-address-note {
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .cvbrn-location {
+    grid-template-columns: 1fr;
+  }
+
+  .cvbrn-location .campaign-map iframe {
+    min-height: 280px;
+  }
+}

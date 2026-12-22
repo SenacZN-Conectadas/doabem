@@ -21,6 +21,8 @@ href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&fami
 rel="stylesheet" />
 
 <link rel="stylesheet" href="../css/responsivo.css" />
+<link rel="stylesheet" href="../css/acessibilidade.css" />
+<script src="../js/acessibilidade.js" defer></script>
 </head>
 
 
@@ -59,7 +61,7 @@ rel="stylesheet" />
 
 <a href="cadastro.html" class="btn btn-outline btn-small" id="loginNav">
 
-Cadastrar
+Entrar
 
 </a>
 
@@ -312,6 +314,16 @@ Tecnologia que conecta pessoas. Solidariedade que transforma vidas.
 
 </footer>
 
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget("https://vlibras.gov.br/app");
+</script>
 </body>
 
 

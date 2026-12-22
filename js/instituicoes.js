@@ -52,6 +52,23 @@
             }
         },
         {
+            id: "cruz-vermelha-rn",
+            nome: "Cruz Vermelha Brasileira – RN",
+            descricao: "Filial estadual da Cruz Vermelha Brasileira com foco em assistência humanitária, prevenção, capacitação e voluntariado no Rio Grande do Norte.",
+            localidade: "Natal / RN",
+            tiposDoacao: ["Alimentos", "Vestuário", "Saúde", "Higiene", "Outros"],
+            campanhas: ["Emergência", "Saúde"],
+            pagina: "instituicao_cruz_vermelha_rn.html",
+            contato: {
+                endereco: "Rua Doutor Manoel Augusto Bezerra de Araújo, 65 — Ponta Negra, Natal/RN, CEP 59090-430",
+                email: "presidencia@cvbrn.org",
+                telefone: "(84) 3201-6400",
+                whatsapp: "(84) 98803-4133",
+                instagram: "@cruzvermelhabrasileirarn",
+                site: "https://cvbrn.org"
+            }
+        },
+        {
             id: "durval-paiva",
             nome: "Casa de Apoio à Criança com Câncer Durval Paiva",
             descricao: "Instituição de Natal/RN referência no cuidado infantojuvenil, que conta com apoio de vestuário, itens de higiene e solidariedade para crianças e acompanhantes.",

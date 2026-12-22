@@ -14,6 +14,8 @@
   />
   <link rel="stylesheet" href="../css/campanha_seguro.css" />
   <script src="../js/campanha_seguro.js" defer></script>
+<link rel="stylesheet" href="../css/acessibilidade.css" />
+<script src="../js/acessibilidade.js" defer></script>
 </head>
 
 <body>
@@ -36,7 +38,7 @@
       <a href="sobre_nos.html">Sobre Nós</a>
       <span id="navUser" class="nav-user"></span>
       <a href="cadastro.html" class="btn btn-outline btn-small" id="loginNav">
-        Cadastrar
+        Entrar
       </a>
       <button class="btn btn-primary btn-small hidden" id="logoutNav">
         Sair
@@ -258,5 +260,15 @@
       <span>© 2026 Doa Bem</span><span>Feito com ♡ e tecnologia.</span>
     </div>
   </footer>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper>
+    <div class="vw-plugin-top-wrapper"></div>
+  </div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+  new window.VLibras.Widget("https://vlibras.gov.br/app");
+</script>
 </body>
 </html>

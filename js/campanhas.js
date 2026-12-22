@@ -27,7 +27,7 @@ window.CAMPANHAS_DOABEM = [
     local: "Postos parceiros",
     resumo: "Sabonetes, escovas, itens de higiene pessoal e primeiros socorros.",
     imagem: "../assets/higiene.jpeg",
-    pagina: "campanha_saude_higiene.html"
+    pagina: "campanha_higiene.html"
   },
   {
     id: 4,
@@ -37,7 +37,7 @@ window.CAMPANHAS_DOABEM = [
     local: "Escolas públicas",
     resumo: "Cadernos, estojos, livros e material escolar para o ano letivo.",
     imagem: "../assets/educacao.jpeg",
-    pagina: "campanha_educacao.html"
+    pagina: "campanha_escolar.html"
   },
   {
     id: 5,
@@ -57,6 +57,6 @@ window.CAMPANHAS_DOABEM = [
     local: "Áreas de risco",
     resumo: "Lonas, colchões e auxílio imediato após chuvas ou incêndios.",
     imagem: "../assets/emergencia.jpeg",
-    pagina: "campanha_moradia_emergencia.html"
+    pagina: "campanha_seguro.html"
   }
 ];

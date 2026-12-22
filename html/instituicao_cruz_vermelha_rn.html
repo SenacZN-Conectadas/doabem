@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cruz Vermelha Brasileira – RN | Doa Bem</title>
+    <meta
+      name="description"
+      content="Conheça a Cruz Vermelha Brasileira no Rio Grande do Norte, suas ações de assistência, prevenção e voluntariado, e veja os canais oficiais."
+    />
+    <link rel="stylesheet" href="../css/estilo_index.css" />
+    <link rel="stylesheet" href="../css/maos_solidarias.css" />
+    <link rel="stylesheet" href="../css/cruz_vermelha_rn.css" />
+    <script src="../js/auth.js" defer></script>
+    <script src="../js/instituicoes.js" defer></script>
+    <script src="../js/script_index.js" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/responsivo.css" />
+    <link rel="stylesheet" href="../css/acessibilidade.css" />
+    <script src="../js/acessibilidade.js" defer></script>
+  </head>
+  <body>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <header class="topbar">
+      <a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+        <img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+        <span>Doa Bem</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">☰</button>
+      <nav id="mainNav">
+        <a href="../index.html">Início</a>
+        <a href="campanhas.html">Campanhas</a>
+        <a href="fale-conosco.html">Fale Conosco</a>
+        <a href="sobre_nos.html">Sobre Nós</a>
+        <a href="dashboard.html" id="dashboardNav" class="hidden">Dashboard</a>
+        <span id="navUser" class="nav-user"></span>
+        <a href="login.html" class="btn btn-outline btn-small" id="loginNav">Entrar</a>
+        <button class="btn btn-primary btn-small hidden" id="logoutNav">Sair</button>
+      </nav>
+    </header>
+
+    <main id="app" class="inst-container cvbrn-container">
+      <section class="inst-hero" aria-labelledby="cvbrn-title">
+        <span class="inst-badge">Natal / RN • Assistência humanitária</span>
+        <h1 id="cvbrn-title">Cruz Vermelha Brasileira – RN</h1>
+        <p>
+          A filial do Rio Grande do Norte integra o movimento humanitário da Cruz Vermelha
+          Brasileira. Seu trabalho destaca assistência, prevenção e voluntariado, além de
+          capacitações em primeiros socorros e atendimento pré-hospitalar.
+        </p>
+        <div class="inst-actions">
+          <a
+            href="login.html?acao=doar&amp;instituicao=cruz-vermelha-rn"
+            data-ajuda-agora
+            data-instituicao-id="cruz-vermelha-rn"
+            class="btn btn-primary"
+          >Quero ajudar agora</a>
+          <a
+            href="https://www.instagram.com/cruzvermelhabrasileirarn/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >Acompanhar a filial</a>
+        </div>
+      </section>
+
+      <section class="inst-stats" aria-label="Frentes de atuação">
+        <div class="stat-card">
+          <span class="stat-number">Assistência</span>
+          <span class="stat-label">Ações de apoio humanitário a pessoas em situação de vulnerabilidade</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">Prevenção</span>
+          <span class="stat-label">Capacitação em primeiros socorros e atendimento pré-hospitalar</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-number">Voluntariado</span>
+          <span class="stat-label">Participação comunitária para fortalecer as ações da filial</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="atuacao-title">
+        <h2 class="section-title" id="atuacao-title">Conheça a atuação da filial</h2>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <h3>🤝 Assistência humanitária</h3>
+            <p>
+              A Cruz Vermelha atua para prevenir e aliviar o sofrimento humano. A filial
+              potiguar mobiliza pessoas e voluntários em torno desse propósito.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <h3>⛑️ Cursos e prevenção</h3>
+            <p>
+              Entre as capacitações divulgadas nos canais da filial estão Atendimento
+              Pré-Hospitalar (APH) e primeiros socorros para a Lei Lucas.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <h3>🌟 Voluntariado</h3>
+            <p>
+              A filial destaca o voluntariado como parte essencial do trabalho e convida
+              pessoas a contribuírem com tempo, habilidades e participação.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="como-ajudar" aria-labelledby="ajuda-title">
+        <h2 class="section-title" id="ajuda-title">Como ajudar</h2>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <h3>🙌 Seja voluntário</h3>
+            <p>
+              Consulte a filial sobre oportunidades, etapas de ingresso e atividades
+              voluntárias disponíveis no Rio Grande do Norte.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <h3>📚 Conheça os cursos</h3>
+            <p>
+              Confira nos canais oficiais as próximas turmas, conteúdos e condições das
+              capacitações oferecidas.
+            </p>
+          </article>
+          <article class="pillar-card">
+            <h3>📣 Divulgue o trabalho</h3>
+            <p>
+              Acompanhe e compartilhe as informações publicadas pela filial para que
+              mais pessoas conheçam suas ações e formas de participação.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="campaign-banner cvbrn-location" aria-labelledby="localizacao-title">
+        <div>
+          <h2 id="localizacao-title">Endereço e localização</h2>
+          <div class="campaign-details">
+            <p>
+              <strong>Endereço cadastral:</strong><br />
+              Rua Doutor Manoel Augusto Bezerra de Araújo, 65 — Ponta Negra,
+              Natal/RN, CEP 59090-430
+            </p>
+            <p class="cvbrn-address-note">
+              O endereço acima consta em cadastro público. Como canais antigos podem exibir
+              outro local, confirme o endereço e o atendimento por telefone ou WhatsApp
+              antes de se deslocar.
+            </p>
+            <a
+              class="btn btn-light"
+              href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Doutor+Manoel+Augusto+Bezerra+de+Ara%C3%BAjo%2C+65%2C+Ponta+Negra%2C+Natal%2C+RN%2C+59090-430"
+              target="_blank"
+              rel="noopener noreferrer"
+            >Abrir rota no Google Maps</a>
+          </div>
+        </div>
+        <div class="campaign-map">
+          <iframe
+            title="Mapa do endereço cadastral da Cruz Vermelha Brasileira no bairro Ponta Negra, Natal/RN"
+            src="https://www.google.com/maps?q=Rua%20Doutor%20Manoel%20Augusto%20Bezerra%20de%20Ara%C3%BAjo%2C%2065%2C%20Ponta%20Negra%2C%20Natal%2C%20RN%2C%2059090-430&amp;output=embed"
+            width="100%"
+            height="300"
+            style="border:0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+        </div>
+      </section>
+
+      <section aria-labelledby="canais-title">
+        <h2 class="section-title" id="canais-title">Canais oficiais e contato</h2>
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h4>Telefone e e-mail</h4>
+            <a href="tel:+558432016400">📞 Telefone: (84) 3201-6400</a>
+            <a href="tel:+5584988034133">📱 WhatsApp: (84) 98803-4133</a>
+            <a href="mailto:presidencia@cvbrn.org">✉️ presidencia@cvbrn.org</a>
+          </div>
+          <div class="contact-box">
+            <h4>Redes e site</h4>
+            <a
+              href="https://www.instagram.com/cruzvermelhabrasileirarn/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >📸 Instagram: @cruzvermelhabrasileirarn</a>
+            <a href="https://cvbrn.org" target="_blank" rel="noopener noreferrer">
+              🌐 Site oficial: cvbrn.org
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html" data-view="home" aria-label="Doa Bem - início">
+          <img src="../assets/logo_DoaBem.png" alt="Logo Doa Bem" />
+          <span>Doa Bem</span>
+        </a>
+        <strong>Doa Bem</strong>
+        <p>Tecnologia que conecta pessoas. Solidariedade que transforma vidas.</p>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Doa Bem</span><span>Feito com ♡ e tecnologia.</span>
+      </div>
+    </footer>
+
+    <div vw class="enabled">
+      <div vw-access-button class="active"></div>
+      <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+      </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+      new window.VLibras.Widget("https://vlibras.gov.br/app");
+    </script>
+  </body>
+</html>

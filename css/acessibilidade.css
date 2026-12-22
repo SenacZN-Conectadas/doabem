@@ -1,0 +1,71 @@
+.accessibility-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.accessibility-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  border: 1px solid var(--line, #dce5df);
+  border-radius: 7px;
+  padding: 8px;
+  background: var(--white, #fff);
+  color: var(--green, #185b35);
+  font: inherit;
+  cursor: pointer;
+}
+
+.accessibility-tool svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.accessibility-tool:hover,
+.accessibility-tool:focus-visible,
+.accessibility-tool.is-active {
+  background: var(--green, #185b35);
+  color: var(--white, #fff);
+}
+
+.accessibility-tool:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.accessibility-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 650px) {
+  .accessibility-tools {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-self: stretch;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .accessibility-tool {
+    width: 100%;
+    max-width: 100%;
+    height: 48px;
+  }
+}

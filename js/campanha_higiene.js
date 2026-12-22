@@ -13,8 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const modalFechar = document.getElementById("campModalFechar");
 
   const ROTAS_INSTITUICOES = {
-    // Quando a página da Cruz Vermelha estiver pronta, adicione aqui:
-    // "cruz-vermelha-rn": "cruz_vermelha_rn.html",
+    "cruz-vermelha-rn": "instituicao_cruz_vermelha_rn.html",
   };
 
   const EM_CONSTRUCAO = new Set([
