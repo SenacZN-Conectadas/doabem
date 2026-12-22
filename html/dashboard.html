@@ -51,6 +51,7 @@
     <nav class="dashboard-menu" aria-label="Menu do painel administrativo">
       <a href="#resumoDashboard">Visão geral</a>
       <a href="#mensagensContato">Mensagens recebidas <span id="contadorMensagensContato" class="dashboard-menu-contador">0</span></a>
+      <a href="#painelDoacoes">Doações</a>
       <a href="#painelUsuarios">Usuários</a>
     </nav>
 
@@ -111,6 +112,47 @@
       </div>
       <p id="statusMensagensContato" class="dashboard-mensagem" role="status" aria-live="polite"></p>
       <div id="listaMensagensContato" class="dashboard-lista-mensagens" aria-live="polite"></div>
+    </section>
+
+    <section id="painelDoacoes" class="dashboard-painel dashboard-painel-doacoes">
+      <div class="dashboard-painel-cabecalho">
+        <div>
+          <span class="dashboard-etiqueta">ACOMPANHAMENTO</span>
+          <h2>Doações realizadas e pendentes</h2>
+          <p>Consulte quem doou, quem vai receber, a data e os detalhes de cada doação.</p>
+          <p class="dashboard-aviso-seguranca">As doações ficam salvas localmente neste navegador; este protótipo ainda não sincroniza dados com um servidor.</p>
+        </div>
+      </div>
+      <div class="dashboard-filtros dashboard-filtros-doacoes">
+        <label class="dashboard-filtro" for="filtroBuscaDoacao">
+          <span>Buscar doador, beneficiário ou item</span>
+          <input id="filtroBuscaDoacao" type="search" placeholder="Nome, tipo ou descrição" />
+        </label>
+        <label class="dashboard-filtro" for="filtroStatusDoacao">
+          <span>Situação</span>
+          <select id="filtroStatusDoacao">
+            <option value="">Todas</option>
+            <option value="pendente">Pendentes</option>
+            <option value="recebida">Realizadas (recebidas)</option>
+          </select>
+        </label>
+      </div>
+      <div class="dashboard-tabela-wrapper">
+        <table class="dashboard-tabela dashboard-tabela-doacoes" aria-label="Lista de doações">
+          <thead>
+            <tr>
+              <th scope="col">Doador</th>
+              <th scope="col">Beneficiário</th>
+              <th scope="col">Data</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">O que doou</th>
+              <th scope="col">Situação</th>
+            </tr>
+          </thead>
+          <tbody id="doacoesTabela"></tbody>
+        </table>
+      </div>
+      <p id="mensagemTabelaDoacoes" class="dashboard-mensagem" role="status" aria-live="polite"></p>
     </section>
 
     <section id="painelCredenciaisInstituicoes" class="dashboard-painel hidden">

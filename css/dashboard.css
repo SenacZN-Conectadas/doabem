@@ -151,6 +151,39 @@
     scroll-margin-top: 96px;
 }
 
+.dashboard-painel-doacoes {
+    margin-bottom: 30px;
+    scroll-margin-top: 96px;
+}
+
+.dashboard-painel-doacoes .dashboard-etiqueta {
+    margin-bottom: 10px;
+}
+
+.dashboard-filtros-doacoes {
+    grid-template-columns: minmax(220px, 2fr) minmax(180px, 1fr);
+}
+
+.dashboard-tabela-doacoes {
+    min-width: 850px;
+}
+
+.dashboard-doacao-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: #fff3d6;
+    color: #72500c;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.dashboard-doacao-status.recebida {
+    background: var(--green-pastel);
+    color: var(--green-dark);
+}
+
 .dashboard-mensagens-cabecalho {
     display: flex;
     align-items: flex-end;
@@ -491,6 +524,10 @@
         grid-template-columns: 1fr;
         padding-right: 16px;
         padding-left: 16px;
+    }
+
+    .dashboard-filtros-doacoes {
+        grid-template-columns: 1fr;
     }
 
     .dashboard-reset-form {

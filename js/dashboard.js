@@ -173,6 +173,141 @@ if (!ehAdministrador) {
 
     atualizarMensagensContato();
 
+    const filtroBuscaDoacao = document.getElementById("filtroBuscaDoacao");
+    const filtroStatusDoacao = document.getElementById("filtroStatusDoacao");
+    const tabelaDoacoes = document.getElementById("doacoesTabela");
+    const mensagemTabelaDoacoes = document.getElementById("mensagemTabelaDoacoes");
+
+    function lerDoacoes() {
+        try {
+            const doacoes = JSON.parse(localStorage.getItem("doacoesDoaBem") || "[]");
+            if (!Array.isArray(doacoes)) {
+                throw new TypeError("O armazenamento de doações não contém uma lista.");
+            }
+            return { doacoes, erro: false };
+        } catch (erro) {
+            console.error("Não foi possível carregar as doações do armazenamento local.", erro);
+            return { doacoes: [], erro: true };
+        }
+    }
+
+    function formatarDataDoacao(data) {
+        if (!data) {
+            return "Não informada";
+        }
+        if (/^\d{2}\/\d{2}\/\d{4}$/.test(data)) {
+            return data;
+        }
+        const dataValida = new Date(data);
+        return Number.isNaN(dataValida.getTime())
+            ? data
+            : dataValida.toLocaleDateString("pt-BR");
+    }
+
+    function criarCelulaDoacao(conteudo) {
+        const celula = document.createElement("td");
+        celula.textContent = conteudo || "—";
+        return celula;
+    }
+
+    function renderizarDoacoes() {
+        const { doacoes, erro } = lerDoacoes();
+        const termoBusca = filtroBuscaDoacao.value.trim().toLocaleLowerCase("pt-BR");
+        const statusSelecionado = filtroStatusDoacao.value;
+        const usuariosPorId = new Map(usuariosPlataforma.map(usuario => [
+            String(usuario.id),
+            usuario
+        ]));
+        const doacoesFiltradas = doacoes.filter(doacao => {
+            if (!doacao || typeof doacao !== "object") {
+                return false;
+            }
+            const doador = doacao.doadorNome
+                || usuariosPorId.get(String(doacao.doadorId))?.nome
+                || "";
+            const beneficiario = doacao.destinatarioNome
+                || doacao.beneficiarioNome
+                || usuariosPorId.get(String(doacao.beneficiarioId || doacao.destinatarioId))?.nome
+                || "";
+            const textoBusca = [
+                doador,
+                beneficiario,
+                doacao.tipoDoacao,
+                doacao.detalhes
+            ].filter(Boolean).join(" ").toLocaleLowerCase("pt-BR");
+            const status = doacao.status || "";
+
+            return (!termoBusca || textoBusca.includes(termoBusca))
+                && (!statusSelecionado
+                    || (statusSelecionado === "recebida"
+                        ? status === "recebida"
+                        : status === "pendente" || status === "registrada"));
+        }).reverse();
+
+        tabelaDoacoes.replaceChildren();
+        if (doacoesFiltradas.length === 0) {
+            const linha = document.createElement("tr");
+            const celula = document.createElement("td");
+            celula.colSpan = 6;
+            celula.textContent = erro
+                ? "Não foi possível carregar as doações deste navegador."
+                : doacoes.length === 0
+                    ? "Ainda não há doações registradas."
+                    : "Nenhuma doação encontrada com esses filtros.";
+            linha.append(celula);
+            tabelaDoacoes.append(linha);
+            mensagemTabelaDoacoes.textContent = erro ? "O armazenamento local retornou um formato inválido." : "";
+            return;
+        }
+
+        doacoesFiltradas.forEach(doacao => {
+            const linha = document.createElement("tr");
+            const status = doacao.status || "";
+            const rotuloStatus = status === "recebida"
+                ? "Recebida"
+                : status === "pendente"
+                    ? "Pendente"
+                    : status === "registrada"
+                        ? "Registrada (não confirmada)"
+                        : "Não informado";
+            const celulaStatus = document.createElement("td");
+            const etiquetaStatus = document.createElement("span");
+            etiquetaStatus.className = `dashboard-doacao-status${status === "recebida" ? " recebida" : ""}`;
+            etiquetaStatus.textContent = rotuloStatus;
+            celulaStatus.append(etiquetaStatus);
+
+            linha.append(
+                criarCelulaDoacao(
+                    doacao.doadorNome
+                    || usuariosPorId.get(String(doacao.doadorId))?.nome
+                    || "Não informado"
+                ),
+                criarCelulaDoacao(
+                    doacao.destinatarioNome
+                    || doacao.beneficiarioNome
+                    || usuariosPorId.get(String(doacao.beneficiarioId || doacao.destinatarioId))?.nome
+                    || "Não informado"
+                ),
+                criarCelulaDoacao(formatarDataDoacao(doacao.dataDoacao)),
+                criarCelulaDoacao(doacao.tipoDoacao),
+                criarCelulaDoacao(doacao.detalhes),
+                celulaStatus
+            );
+            tabelaDoacoes.append(linha);
+        });
+
+        mensagemTabelaDoacoes.textContent = `Exibindo ${doacoesFiltradas.length.toLocaleString("pt-BR")} de ${doacoes.length.toLocaleString("pt-BR")} doações.`;
+    }
+
+    filtroBuscaDoacao.addEventListener("input", renderizarDoacoes);
+    filtroStatusDoacao.addEventListener("change", renderizarDoacoes);
+    window.addEventListener("storage", evento => {
+        if (evento.key === "doacoesDoaBem") {
+            renderizarDoacoes();
+        }
+    });
+    renderizarDoacoes();
+
     const painelCredenciais = document.getElementById("painelCredenciaisInstituicoes");
     const tabelaCredenciais = document.getElementById("credenciaisInstituicoesTabela");
     const confirmarCredenciais = document.getElementById("confirmarCredenciaisInstituicoes");
